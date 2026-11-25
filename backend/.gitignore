@@ -1,2 +1,16 @@
+# Backend dependencies
 node_modules/
+
+# Secrets & Environment Configuration
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test output
+coverage/

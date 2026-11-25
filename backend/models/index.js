@@ -20,6 +20,10 @@ const Rubric = require("./Rubric");
 const CreditApproval = require("./CreditApproval");
 const InsuranceRecord = require("./InsuranceRecord");
 const SafetyDeclaration = require("./SafetyDeclaration");
+const EmailVerification = require("./EmailVerification");
+const EmployerAccessRequest = require("./EmployerAccessRequest");
+const StaffAccessRequest = require("./StaffAccessRequest");
+const AccountInvitation = require("./AccountInvitation");
 
 module.exports = {
     User,
@@ -43,5 +47,9 @@ module.exports = {
     Rubric,
     CreditApproval,
     InsuranceRecord,
-    SafetyDeclaration
+    SafetyDeclaration,
+    EmailVerification,
+    EmployerAccessRequest,
+    StaffAccessRequest,
+    AccountInvitation
 };

@@ -54,6 +54,17 @@ const demoStudentSchema = new mongoose.Schema(
             max: [10, "CGPA cannot exceed 10.0"]
         },
 
+        currentCgpa: {
+            type: Number,
+            min: [0, "CGPA cannot be negative"],
+            max: [10, "CGPA cannot exceed 10.0"]
+        },
+
+        department: {
+            type: String,
+            trim: true
+        },
+
         academicStatus: {
             type: String,
             enum: {

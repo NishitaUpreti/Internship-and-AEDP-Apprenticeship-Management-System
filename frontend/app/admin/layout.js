@@ -1,13 +1,14 @@
-import Sidebar from "../components/Sidebar";
+import DashboardLayout from "../components/DashboardLayout";
+
+export const metadata = {
+  title: "Administrative & Executive Suite | WorkLedger",
+  description: "Institutional governance, NEP compliance analytics, and system audit trail with WorkLedger.",
+};
 
 export default function AdminLayout({ children }) {
-    return (
-        <div className="flex min-h-screen">
-            <Sidebar />
-
-            <main className="flex-1 p-8">
-                {children}
-            </main>
-        </div>
-    );
+  return (
+    <DashboardLayout requiredRole={["ADMIN", "HOD", "DEAN"]}>
+      {children}
+    </DashboardLayout>
+  );
 }

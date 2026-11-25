@@ -31,12 +31,10 @@ const ROLE_USER_TYPE_MAP = {
 };
 
 // Roles that can be self-registered via public signup
-// Note: Administrative roles (ADMIN, HOD, DEAN, INTERNSHIP_COORDINATOR) cannot be self-assigned
+// CRITICAL SECURITY ENFORCEMENT: Only STUDENT accounts may self-register publicly.
+// Employers, Supervisors, Faculty, and Admin must be authorized through admin approval/invitation.
 const ALLOWED_PUBLIC_SIGNUP_ROLES = [
-    "STUDENT",
-    "EMPLOYER_ADMIN",
-    "INDUSTRY_SUPERVISOR",
-    "FACULTY_SUPERVISOR"
+    "STUDENT"
 ];
 
 // Friendly alias mappings (e.g., from frontend select dropdowns)
@@ -53,7 +51,7 @@ const ROLE_ALIASES = {
 
 /**
  * Normalizes input role string to canonical enum value if allowed for public signup.
- * Returns null if role is not recognized or not permitted.
+ * Returns null if role is not recognized or not permitted for public self-registration.
  */
 function normalizeSignupRole(inputRole) {
     if (!inputRole || typeof inputRole !== "string") {

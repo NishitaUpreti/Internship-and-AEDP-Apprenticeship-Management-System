@@ -19,8 +19,15 @@ const connectDB = async (customUri) => {
         process.exit(1);
     }
 
+    const options = {
+        maxPoolSize: process.env.MONGODB_MAX_POOL_SIZE ? parseInt(process.env.MONGODB_MAX_POOL_SIZE, 10) : 20,
+        minPoolSize: process.env.MONGODB_MIN_POOL_SIZE ? parseInt(process.env.MONGODB_MIN_POOL_SIZE, 10) : 2,
+        serverSelectionTimeoutMS: 10000,
+        socketTimeoutMS: 45000
+    };
+
     try {
-        const connection = await mongoose.connect(uri);
+        const connection = await mongoose.connect(uri, options);
 
         console.log("MongoDB connected successfully!");
         console.log(`Host: ${connection.connection.host}`);

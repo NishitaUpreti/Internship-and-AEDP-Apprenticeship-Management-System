@@ -1,6 +1,18 @@
 const jwt = require("jsonwebtoken");
 
-const JWT_SECRET = process.env.JWT_SECRET || "internship_aedp_jwt_super_secret_key_2026_secure";
+const DEFAULT_SECRET = "internship_aedp_jwt_super_secret_key_2026_secure";
+
+function getJwtSecret() {
+    const secret = process.env.JWT_SECRET;
+    if (!secret) {
+        if (process.env.NODE_ENV === "production") {
+            throw new Error("FATAL CONFIGURATION ERROR: JWT_SECRET environment variable must be set in production mode. Fallback secrets are prohibited.");
+        }
+        return DEFAULT_SECRET;
+    }
+    return secret;
+}
+
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || "7d";
 
 /**
@@ -16,8 +28,8 @@ function generateToken(user) {
         userType: user.userType
     };
 
-    return jwt.sign(payload, JWT_SECRET, {
-        expiresIn: JWT_EXPIRES_IN
+    return jwt.sign(payload, getJwtSecret(), {
+        expiresIn: process.env.JWT_EXPIRES_IN || JWT_EXPIRES_IN
     });
 }
 
@@ -27,7 +39,7 @@ function generateToken(user) {
  * @returns {Object} Decoded payload
  */
 function verifyToken(token) {
-    return jwt.verify(token, JWT_SECRET);
+    return jwt.verify(token, getJwtSecret());
 }
 
 module.exports = {

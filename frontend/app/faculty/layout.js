@@ -1,13 +1,14 @@
-import Sidebar from "../components/Sidebar";
+import DashboardLayout from "../components/DashboardLayout";
+
+export const metadata = {
+  title: "Faculty Supervisor Dashboard | WorkLedger",
+  description: "Oversee academic internships, review tripartite agreements, and approve NEP credits with WorkLedger.",
+};
 
 export default function FacultyLayout({ children }) {
-    return (
-        <div className="flex flex-col md:flex-row min-h-screen">
-            <Sidebar />
-
-            <main className="flex-1 p-4 md:p-8">
-                {children}
-            </main>
-        </div>
-    );
+  return (
+    <DashboardLayout requiredRole="FACULTY_SUPERVISOR">
+      {children}
+    </DashboardLayout>
+  );
 }

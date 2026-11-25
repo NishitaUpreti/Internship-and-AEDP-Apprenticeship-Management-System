@@ -41,6 +41,16 @@ const applicationSchema = new mongoose.Schema(
             trim: true
         },
 
+        resumeId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Resume"
+        },
+
+        resumeFileName: {
+            type: String,
+            trim: true
+        },
+
         coverNote: {
             type: String,
             trim: true,

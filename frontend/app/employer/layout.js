@@ -1,12 +1,14 @@
-import Sidebar from "../components/Sidebar";
+import DashboardLayout from "../components/DashboardLayout";
+
+export const metadata = {
+  title: "Employer Dashboard | WorkLedger",
+  description: "Post opportunities, review student applicants, and manage active interns with WorkLedger.",
+};
+
 export default function EmployerLayout({ children }) {
-    return (
-         <div className="flex flex-col md:flex-row min-h-screen">
-            <Sidebar />
-        
-            <main className="flex-1 p-4 md:p-8">
-                {children}
-            </main>
-        </div>
-    );
+  return (
+    <DashboardLayout requiredRole="EMPLOYER_ADMIN">
+      {children}
+    </DashboardLayout>
+  );
 }

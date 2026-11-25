@@ -47,11 +47,11 @@ async function authenticate(req, res, next) {
             });
         }
 
-        // Verify account is active
-        if (!user.isActive) {
+        // Verify account is active and approved
+        if (!user.isActive || user.accountStatus === "PENDING_APPROVAL" || user.accountStatus === "REJECTED" || user.accountStatus === "SUSPENDED") {
             return res.status(403).json({
                 success: false,
-                message: "Account is inactive or blocked. Please contact an administrator."
+                message: "Account is inactive, suspended, or awaiting administrative approval. Access denied."
             });
         }
 
@@ -132,13 +132,19 @@ function requirePermission(requiredPermission) {
 
 /**
  * Role Tampering Prevention Middleware
- * Prevents users from escalating privileges or altering their own role/userType via normal requests
+ * Prevents users from escalating privileges, self-assigning roles, or altering security fields
  */
 function preventRoleTampering(req, res, next) {
-    if (req.body && (req.body.role !== undefined || req.body.userType !== undefined)) {
+    if (req.body && (
+        req.body.role !== undefined ||
+        req.body.userType !== undefined ||
+        req.body.accountStatus !== undefined ||
+        req.body.isActive !== undefined ||
+        req.body.uid !== undefined
+    )) {
         return res.status(403).json({
             success: false,
-            message: "Security violation: Modifying your own role or user type through normal requests is not permitted."
+            message: "Security violation: Modifying account roles, privilege levels, or system identity attributes is not permitted."
         });
     }
     next();

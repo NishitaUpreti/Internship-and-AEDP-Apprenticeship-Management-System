@@ -1,13 +1,14 @@
-import Sidebar from "../components/Sidebar";
+import DashboardLayout from "../components/DashboardLayout";
+
+export const metadata = {
+  title: "Industry Supervisor Dashboard | WorkLedger",
+  description: "Monitor assigned student interns, verify logged work hours, and submit evaluations with WorkLedger.",
+};
 
 export default function SupervisorLayout({ children }) {
-    return (
-        <div className="flex flex-col md:flex-row min-h-screen">
-            <Sidebar />
-
-            <main className="flex-1 p-4 md:p-8">
-                {children}
-            </main>
-        </div>
-    );
+  return (
+    <DashboardLayout requiredRole="INDUSTRY_SUPERVISOR">
+      {children}
+    </DashboardLayout>
+  );
 }

@@ -79,9 +79,34 @@ const userSchema = new mongoose.Schema(
             default: true
         },
 
+        accountStatus: {
+            type: String,
+            enum: ["ACTIVE", "PENDING_APPROVAL", "SUSPENDED", "REJECTED"],
+            default: "ACTIVE"
+        },
+
         lastLogin: {
             type: Date,
             default: null
+        },
+
+        uid: {
+            type: String,
+            unique: true,
+            sparse: true,
+            trim: true,
+            uppercase: true
+        },
+
+        registrationNumber: {
+            type: String,
+            trim: true
+        },
+
+        cgpa: {
+            type: Number,
+            min: [0, "CGPA cannot be negative"],
+            max: [10, "CGPA cannot exceed 10.0"]
         }
     },
     {
@@ -94,10 +119,59 @@ userSchema.index({ role: 1 });
 userSchema.index({ userType: 1 });
 userSchema.index({ universityId: 1 });
 
+// Static helper to generate enterprise UIDs across all 8 roles
+userSchema.statics.generateNextUid = async function (role, registrationNumber) {
+    if (role === "STUDENT" && registrationNumber) {
+        return `STU-${String(registrationNumber).trim().toUpperCase()}`;
+    }
+    const rolePrefixes = {
+        STUDENT: "STU",
+        EMPLOYER_ADMIN: "EMP",
+        INDUSTRY_SUPERVISOR: "INS",
+        FACULTY_SUPERVISOR: "FAC",
+        ADMIN: "ADM",
+        HOD: "HOD",
+        DEAN: "DEA",
+        INTERNSHIP_COORDINATOR: "COORD"
+    };
+    const prefix = rolePrefixes[role] || "USR";
+
+    // Find all users with this prefix to get the highest numerical suffix
+    const regex = new RegExp(`^${prefix}-\\d+$`);
+    const users = await this.find({ uid: regex }).select("uid").lean();
+    let maxNum = 0;
+    for (const u of users) {
+        if (u.uid) {
+            const parts = u.uid.split("-");
+            const num = parseInt(parts[1], 10);
+            if (!isNaN(num) && num > maxNum) {
+                maxNum = num;
+            }
+        }
+    }
+    return `${prefix}-${String(maxNum + 1).padStart(6, "0")}`;
+};
+
+// Pre-validate hook to automatically assign UIDs and synchronize registration numbers
+userSchema.pre("validate", async function () {
+    if (this.role === "STUDENT") {
+        if (!this.registrationNumber && this.universityId) {
+            this.registrationNumber = this.universityId;
+        } else if (!this.universityId && this.registrationNumber) {
+            this.universityId = this.registrationNumber;
+        }
+    }
+
+    if (!this.uid) {
+        const regNo = this.registrationNumber || this.universityId;
+        this.uid = await this.constructor.generateNextUid(this.role, this.role === "STUDENT" ? regNo : null);
+    }
+});
+
 // Method to verify password against stored passwordHash
 userSchema.methods.comparePassword = async function (candidatePassword) {
     if (!this.passwordHash) {
-        throw new Error("Password hash not selected in query");
+        return false;
     }
     return bcrypt.compare(candidatePassword, this.passwordHash);
 };

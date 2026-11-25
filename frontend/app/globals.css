@@ -1,26 +1,65 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #e8e3e0;
-    --foreground: #ea9041;
-  }
+  --background: #101D2C;
+  --foreground: #FFFFFF;
+  --card: #18232F;
+  --border: #293746;
+  --brand-teal: #16A99C;
+  --brand-cyan: #55D6D0;
+  --brand-orange: #FF7900;
+  --text-muted: #A8BBCB;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ─── Global interaction polish ─────────────────────────────────────────────── */
+
+/* Smooth pointer cursor on all interactive elements */
+button,
+[role="button"],
+a,
+select,
+label[for] {
+  cursor: pointer;
+}
+
+/* Disabled elements: no pointer */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Consistent focus ring across all focusable elements (keyboard nav) */
+:focus-visible {
+  outline: 2px solid rgb(249 115 22 / 0.6); /* orange-500/60 */
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Remove default outline — we apply our own via :focus-visible */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ─── Table row hover ────────────────────────────────────────────────────────── */
+/* Provides a consistent subtle row highlight across all dashboard tables.    */
+/* Each <tr> already carries hover:bg-[#1f242c] via Tailwind; this is a      */
+/* fallback for tables that don't use Tailwind hover utilities.               */
+tbody tr {
+  transition: background-color 150ms ease;
+}
+
+/* ─── Card hover baseline ───────────────────────────────────────────────────── */
+/* Opportunity cards, applicant cards, stat cards all share these transitions. */
+/* Individual component classes override specifics (border color, shadow).    */
+.card-hover {
+  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
 }

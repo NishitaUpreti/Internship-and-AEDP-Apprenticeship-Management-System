@@ -1,13 +1,14 @@
-import Sidebar from "../components/Sidebar";
+import DashboardLayout from "../components/DashboardLayout";
+
+export const metadata = {
+  title: "Internship Coordinator Dashboard | WorkLedger",
+  description: "Department placement monitoring, supervisor assignment, and accreditation compliance with WorkLedger.",
+};
 
 export default function CoordinatorLayout({ children }) {
-    return (
-        <div className="flex flex-col md:flex-row min-h-screen">
-            <Sidebar />
-
-            <main className="flex-1 p-4 md:p-8">
-                {children}
-            </main>
-        </div>
-    );
+  return (
+    <DashboardLayout requiredRole="INTERNSHIP_COORDINATOR">
+      {children}
+    </DashboardLayout>
+  );
 }

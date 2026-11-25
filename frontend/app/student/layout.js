@@ -1,15 +1,14 @@
-// import React from 'react'
-import Sidebar from "../components/Sidebar"
+import DashboardLayout from "../components/DashboardLayout";
 
-export default function StudentLayout({ children }){
+export const metadata = {
+  title: "Student Dashboard | WorkLedger",
+  description: "Manage applications, track verified internship hours, and review academic credit mappings with WorkLedger.",
+};
+
+export default function StudentLayout({ children }) {
   return (
-    <div className="flex flex-col md:flex-row min-h-screen">
-        <Sidebar/>
-        <main className="flex-1 p-4 md:p-8">
-                {children}
-        </main>
-    </div>
-  )
+    <DashboardLayout requiredRole="STUDENT">
+      {children}
+    </DashboardLayout>
+  );
 }
-
-

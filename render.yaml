@@ -1,0 +1,30 @@
+# ==============================================================================
+# WorkLedger — Render Infrastructure as Code (render.yaml)
+# Blueprints for zero-friction cloud deployment of the WorkLedger Backend API
+# ==============================================================================
+
+services:
+  - type: web
+    name: workledger-api
+    runtime: node
+    plan: starter
+    rootDir: backend
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false

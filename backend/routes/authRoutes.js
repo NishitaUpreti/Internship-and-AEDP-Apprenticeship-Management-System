@@ -7,10 +7,32 @@ const {
     preventRoleTampering
 } = require("../middleware/auth");
 const { demoRateLimiter } = require("../middleware/demoRateLimiter");
+const { otpRateLimiter } = require("../middleware/otpRateLimiter");
 
-// Public Authentication Endpoints (Issue 1 & Issue 2)
+// Public Authentication Endpoints
 router.post("/signup", authController.signup);
+router.post("/register/student", authController.signupStudent);
 router.post("/login", authController.login);
+
+// Account Invitation & Secure Activation Endpoints
+router.get("/invitation-details", authController.getInvitationDetails);
+router.post("/activate-account", authController.activateAccount);
+
+// University-Based Student Verification & OTP Endpoints
+router.post(
+    "/student/initiate-verification",
+    otpRateLimiter({ maxRequests: 5, windowMs: 10 * 60 * 1000 }),
+    authController.initiateStudentVerification
+);
+router.post(
+    "/student/verify-otp",
+    otpRateLimiter({ maxRequests: 10, windowMs: 10 * 60 * 1000 }),
+    authController.verifyStudentOtp
+);
+router.get(
+    "/student/verified-details",
+    authController.getVerifiedStudentDetails
+);
 
 // Simulated University Demo Endpoints (Rate-limited to prevent enumeration)
 router.post(
