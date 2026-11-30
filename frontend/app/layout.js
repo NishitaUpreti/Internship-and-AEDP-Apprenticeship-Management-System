@@ -12,8 +12,22 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="h-full bg-[#101D2C]">
-      <body className="min-h-screen flex flex-col bg-[#101D2C] text-gray-100 antialiased font-sans">
+    <html lang="en" className="h-full bg-[var(--wl-bg)]" suppressHydrationWarning>
+      <head>
+        <meta name="color-scheme" content="light dark" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var s=localStorage.getItem("color-scheme");var m=document.querySelector('meta[name="color-scheme"]');var d=s==="light"||s==="dark"?s:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=d;document.documentElement.style.colorScheme=d;if(m)m.setAttribute("content",s==="light"||s==="dark"?s:"light dark");}catch(e){}`,
+          }}
+        />
+      </head>
+      <body className="min-h-screen flex flex-col bg-[var(--wl-bg)] text-[var(--wl-text)] antialiased font-sans">
         {children}
       </body>
     </html>

@@ -3,6 +3,7 @@
 import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
+import ThemeToggle from "../components/ThemeToggle";
 import { WorkLedgerIcon } from "../components/WorkLedgerLogo";
 
 function ActivationForm() {
@@ -122,23 +123,22 @@ function ActivationForm() {
   };
 
   return (
-    <div className="bg-[#101D2C] min-h-screen flex items-center justify-center p-4">
-      <div className="bg-[#18232F] p-8 rounded-2xl w-full max-w-lg my-8 shadow-2xl border border-[#293746]">
+    <div className="wl-dot-bg min-h-screen flex items-center justify-center p-4 text-[var(--wl-text)]">
+      <div className="bg-[var(--wl-auth-card)] backdrop-blur-xl p-8 rounded-2xl w-full max-w-lg my-8 shadow-2xl border border-[var(--wl-border)] relative">
+        <div className="absolute top-5 right-5">
+          <ThemeToggle className="p-2 rounded-lg border border-[var(--wl-border)] bg-[var(--wl-surface)] hover:border-[#FF6B00] text-[var(--wl-text-secondary)] hover:text-[var(--wl-text)] transition-colors cursor-pointer" />
+        </div>
+
         {/* Platform Branding */}
         <div className="flex flex-col items-center mb-6">
-          <Link href="/" className="flex flex-col items-center gap-2 mb-2 group">
-            <WorkLedgerIcon size={52} className="group-hover:scale-105 transition-transform" />
-            <div className="text-center mt-1">
-              <span className="text-white text-2xl font-extrabold tracking-tight">
-                Work<span className="text-[#55D6D0]">Ledger</span>
-              </span>
-              <span className="text-[#16A99C] text-[10px] uppercase font-bold tracking-[0.16em] block mt-0.5">
-                Verified Work. Earned Credit.
-              </span>
-            </div>
+          <Link href="/" className="flex items-center gap-2.5 mb-2 group">
+            <WorkLedgerIcon size={34} className="group-hover:scale-105 transition-transform" />
+            <span className="text-[var(--wl-text)] text-2xl font-extrabold tracking-tight">
+              Work<span className="text-[#FF6B00]">Ledger</span>
+            </span>
           </Link>
-          <h1 className="text-white text-xl font-bold text-center mt-3">Activate Your Account</h1>
-          <p className="text-[#A8BBCB] text-xs text-center mt-0.5">
+          <h1 className="text-[var(--wl-text)] text-xl font-bold text-center mt-1">Activate Your Account</h1>
+          <p className="text-[var(--wl-text-muted)] text-xs text-center mt-0.5">
             Institutional Access &amp; Credential Setup
           </p>
         </div>
@@ -146,23 +146,23 @@ function ActivationForm() {
         {/* Loading State */}
         {isLoadingDetails && (
           <div className="py-12 flex flex-col items-center justify-center space-y-3">
-            <span className="w-8 h-8 border-2 border-teal-400 border-t-transparent rounded-full animate-spin"></span>
-            <p className="text-xs text-gray-300">Validating activation security token...</p>
+            <span className="w-8 h-8 border-2 border-[#FF6B00] border-t-transparent rounded-full animate-spin"></span>
+            <p className="text-xs text-[var(--wl-text-secondary)]">Validating activation security token...</p>
           </div>
         )}
 
         {/* Load Error State */}
         {!isLoadingDetails && loadError && (
-          <div className="p-5 rounded-xl bg-red-950/60 border border-red-800 text-center space-y-3">
-            <div className="w-10 h-10 rounded-full bg-red-900/50 text-red-300 text-lg flex items-center justify-center mx-auto">
+          <div className="p-5 rounded-xl bg-red-500/10 border border-red-500/30 text-center space-y-3">
+            <div className="w-10 h-10 rounded-full bg-red-500/15 text-red-500 text-lg flex items-center justify-center mx-auto">
               ✕
             </div>
-            <h3 className="text-sm font-bold text-red-200">Activation Link Invalid</h3>
-            <p className="text-xs text-red-300 leading-relaxed">{loadError}</p>
+            <h3 className="text-sm font-bold text-red-500">Activation Link Invalid</h3>
+            <p className="text-xs text-red-500/90 leading-relaxed">{loadError}</p>
             <div className="pt-2">
               <Link
                 href="/login"
-                className="inline-block px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white text-xs font-semibold rounded-lg transition"
+                className="inline-block px-4 py-2 bg-[var(--wl-surface-alt)] hover:opacity-90 text-[var(--wl-text)] border border-[var(--wl-border)] text-xs font-semibold rounded-lg transition"
               >
                 Return to Login
               </Link>
@@ -174,38 +174,38 @@ function ActivationForm() {
         {!isLoadingDetails && !loadError && invitationData && (
           <form onSubmit={handleActivate} className="space-y-5">
             {/* Pre-Approved Account Details Card */}
-            <div className="p-4 rounded-xl bg-[#121c27] border border-teal-500/40 shadow-sm space-y-3">
+            <div className="p-4 rounded-xl bg-[var(--wl-input-bg)] border border-[#FF6B00]/40 shadow-sm space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#55D6D0] flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--wl-accent-text)] flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#FF6B00] animate-pulse"></span>
                   Approved Credential Profile
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 bg-teal-900/40 text-teal-300 rounded border border-teal-700/50">
+                <span className="text-[10px] font-mono px-2 py-0.5 bg-[#FF6B00]/15 text-[var(--wl-accent-text)] rounded border border-[#FF6B00]/30">
                   VERIFIED
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 text-xs bg-[#0b1219] p-3 rounded-lg border border-teal-900/30">
+              <div className="grid grid-cols-2 gap-2 text-xs bg-[var(--wl-surface)] p-3 rounded-lg border border-[var(--wl-border)]">
                 <div>
-                  <span className="text-gray-400 block text-[10px]">Authorized Role</span>
-                  <strong className="text-white text-xs">
+                  <span className="text-[var(--wl-text-muted)] block text-[10px]">Authorized Role</span>
+                  <strong className="text-[var(--wl-text)] text-xs">
                     {roleLabels[invitationData.role] || invitationData.role}
                   </strong>
                 </div>
                 <div>
-                  <span className="text-gray-400 block text-[10px]">Official Email</span>
-                  <strong className="text-gray-200 text-xs font-mono break-all">{invitationData.email}</strong>
+                  <span className="text-[var(--wl-text-muted)] block text-[10px]">Official Email</span>
+                  <strong className="text-[var(--wl-text-secondary)] text-xs font-mono break-all">{invitationData.email}</strong>
                 </div>
                 {invitationData.metadata?.companyName && (
                   <div className="col-span-2 pt-1">
-                    <span className="text-gray-400 block text-[10px]">Organization</span>
-                    <strong className="text-white text-xs">{invitationData.metadata.companyName}</strong>
+                    <span className="text-[var(--wl-text-muted)] block text-[10px]">Organization</span>
+                    <strong className="text-[var(--wl-text)] text-xs">{invitationData.metadata.companyName}</strong>
                   </div>
                 )}
                 {invitationData.metadata?.department && (
                   <div className="col-span-2 pt-1">
-                    <span className="text-gray-400 block text-[10px]">Department</span>
-                    <strong className="text-white text-xs">{invitationData.metadata.department}</strong>
+                    <span className="text-[var(--wl-text-muted)] block text-[10px]">Department</span>
+                    <strong className="text-[var(--wl-text)] text-xs">{invitationData.metadata.department}</strong>
                   </div>
                 )}
               </div>
@@ -214,7 +214,7 @@ function ActivationForm() {
             {/* Password Creation Inputs */}
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[var(--wl-text-secondary)] mb-1.5">
                   Set Your Account Password
                 </label>
                 <input
@@ -223,12 +223,12 @@ function ActivationForm() {
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full p-3 text-sm rounded-lg bg-[#10161d] text-white border border-gray-700 focus:border-teal-500 outline-none transition"
+                  className="w-full p-3 text-sm rounded-lg bg-[var(--wl-input-bg)] text-[var(--wl-text)] border border-[var(--wl-border)] focus:border-[#FF6B00] outline-none transition placeholder:text-[var(--wl-text-subtle)]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[var(--wl-text-secondary)] mb-1.5">
                   Confirm Password
                 </label>
                 <input
@@ -237,19 +237,19 @@ function ActivationForm() {
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full p-3 text-sm rounded-lg bg-[#10161d] text-white border border-gray-700 focus:border-teal-500 outline-none transition"
+                  className="w-full p-3 text-sm rounded-lg bg-[var(--wl-input-bg)] text-[var(--wl-text)] border border-[var(--wl-border)] focus:border-[#FF6B00] outline-none transition placeholder:text-[var(--wl-text-subtle)]"
                 />
               </div>
             </div>
 
             {submitError && (
-              <div className="p-3 bg-red-950/60 border border-red-800 rounded-lg text-xs text-red-300">
+              <div className="p-3 bg-red-500/10 border border-red-500/30 rounded-lg text-xs text-red-500">
                 {submitError}
               </div>
             )}
 
             {submitSuccess && (
-              <div className="p-3 bg-emerald-950/60 border border-emerald-800 rounded-lg text-xs text-emerald-300">
+              <div className="p-3 bg-emerald-500/10 border border-emerald-500/30 rounded-lg text-xs text-emerald-500">
                 {submitSuccess}
               </div>
             )}
@@ -257,7 +257,7 @@ function ActivationForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3 bg-gradient-to-r from-teal-600 to-[#16A99C] hover:from-teal-700 hover:to-teal-800 text-white font-semibold rounded-lg transition disabled:opacity-50 cursor-pointer shadow-md flex items-center justify-center gap-2 text-sm"
+              className="w-full py-3 bg-[#FF6B00] hover:bg-[#FF6B00]/90 text-white font-semibold rounded-lg transition disabled:opacity-50 cursor-pointer shadow-md shadow-[#FF6B00]/20 flex items-center justify-center gap-2 text-sm"
             >
               {isSubmitting ? (
                 <>
@@ -271,9 +271,9 @@ function ActivationForm() {
           </form>
         )}
 
-        <p className="text-gray-400 text-xs text-center mt-6">
+        <p className="text-[var(--wl-text-muted)] text-xs text-center mt-6">
           Already have an active account?{" "}
-          <Link href="/login" className="text-teal-400 hover:text-teal-300 font-semibold">
+          <Link href="/login" className="text-[var(--wl-accent-text)] hover:underline font-semibold">
             Sign In
           </Link>
         </p>
@@ -284,7 +284,7 @@ function ActivationForm() {
 
 export default function ActivatePage() {
   return (
-    <Suspense fallback={<div className="bg-[#101D2C] min-h-screen flex items-center justify-center text-white text-xs">Loading...</div>}>
+    <Suspense fallback={<div className="bg-[var(--wl-bg)] min-h-screen flex items-center justify-center text-[var(--wl-text)] text-xs">Loading...</div>}>
       <ActivationForm />
     </Suspense>
   );

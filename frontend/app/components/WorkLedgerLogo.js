@@ -19,15 +19,15 @@ export function WorkLedgerIcon({ size = 36, className = "" }) {
     >
       <defs>
         <linearGradient id="wlCompCapTop" x1="4" y1="5" x2="44" y2="25" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#16A99C" />
-          <stop offset="100%" stopColor="#55D6D0" />
+          <stop offset="0%" stopColor="#FF6B00" />
+          <stop offset="100%" stopColor="#FF9E44" />
         </linearGradient>
         <linearGradient id="wlCompCapLeft" x1="4" y1="15" x2="24" y2="25" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#0F7B71" />
-          <stop offset="100%" stopColor="#16A99C" />
+          <stop offset="0%" stopColor="#CC5200" />
+          <stop offset="100%" stopColor="#FF6B00" />
         </linearGradient>
         <linearGradient id="wlCompCheck" x1="22" y1="33" x2="35" y2="23" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#55D6D0" />
+          <stop offset="0%" stopColor="#FF7A1A" />
           <stop offset="100%" stopColor="#FFFFFF" />
         </linearGradient>
       </defs>
@@ -35,8 +35,8 @@ export function WorkLedgerIcon({ size = 36, className = "" }) {
       {/* Skull Cap Band / Lower Base */}
       <path
         d="M12 21.5V27.5C12 32.2 16.8 35.8 24 35.8C31.2 35.8 36 32.2 36 27.5V21.5"
-        fill="#18232F"
-        stroke="#293746"
+        fill="#1C1C1C"
+        stroke="#303030"
         strokeWidth="1.6"
         strokeLinejoin="round"
       />
@@ -44,7 +44,7 @@ export function WorkLedgerIcon({ size = 36, className = "" }) {
       {/* Inner Depth Shadow */}
       <path
         d="M12.5 22C15.5 25.2 24 26.8 24 26.8C24 26.8 32.5 25.2 35.5 22V27.2C35.5 31.2 31 34.2 24 34.2C17 34.2 12.5 31.2 12.5 27.2V22Z"
-        fill="#101D2C"
+        fill="#111111"
       />
 
       {/* Graduation Cap Rhombus (Right Facet) */}
@@ -59,18 +59,18 @@ export function WorkLedgerIcon({ size = 36, className = "" }) {
       {/* Mortarboard Button */}
       <ellipse cx="24" cy="14.8" rx="2" ry="1.2" fill="#FFFFFF" />
 
-      {/* Tassel Cord & Hanging Fob in Orange Accent */}
+      {/* Tassel Cord & Hanging Fob */}
       <path
         d="M24 14.8C18 15.2 6.5 17.5 5.5 21.5V30"
-        stroke="#FF7900"
+        stroke="#FFB36B"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="5.5" cy="30" r="1.6" fill="#FF7900" />
+      <circle cx="5.5" cy="30" r="1.6" fill="#FF6B00" />
 
       {/* Prominent Integrated Verification Checkmark Badge */}
-      <circle cx="28" cy="28.5" r="9.5" fill="#101D2C" stroke="#293746" strokeWidth="1.8" />
+      <circle cx="28" cy="28.5" r="9.5" fill="#141414" stroke="#FF6B00" strokeWidth="1.8" />
       <path
         d="M22.5 28.5L26.5 32.5L34 23.5"
         stroke="url(#wlCompCheck)"
@@ -117,18 +117,18 @@ export default function WorkLedgerLogo({
 
       {variant !== "icon" && (
         <div className="flex flex-col text-left leading-none">
-          <span className={`${currentText.name} font-extrabold tracking-tight text-white flex items-center`}>
-            Work<span className="text-[#55D6D0]">Ledger</span>
+          <span className={`${currentText.name} font-extrabold tracking-tight text-[var(--wl-text)] flex items-center`}>
+            Work<span className="text-[#FF6B00]">Ledger</span>
           </span>
 
           {variant === "full" && showSubtitle && (
-            <span className={`${currentText.sub} font-semibold uppercase tracking-[0.14em] text-[#A8BBCB] mt-1 block`}>
+            <span className={`${currentText.sub} font-semibold uppercase tracking-[0.14em] text-[var(--wl-text-muted)] mt-1 block`}>
               INTERNSHIP &amp; ACADEMIC CREDIT MANAGEMENT
             </span>
           )}
 
           {showTagline && (
-            <span className="text-[10px] text-teal-400 font-medium tracking-wide mt-0.5 block">
+            <span className="text-[10px] text-[var(--wl-accent-text)] font-medium tracking-wide mt-0.5 block">
               Verified Work. Earned Credit.
             </span>
           )}

@@ -99,8 +99,8 @@ export const ROLE_NAVIGATION = {
 
 function renderNavIcon(name, active) {
   const cls = active
-    ? "text-[#FF7900]"
-    : "text-[#A8BBCB] group-hover:text-white";
+    ? "text-[#FF6B00]"
+    : "text-[var(--wl-text-muted)] group-hover:text-[var(--wl-text)]";
   const base = `w-5 h-5 ${cls} transition-colors duration-200 shrink-0`;
 
   switch (name) {
@@ -241,44 +241,35 @@ export default function Sidebar({
 
   const navContent = (
     <div className="flex flex-col h-full justify-between">
-      {/* Header / Brand */}
+      {/* Header / Brand (click to collapse/expand sidebar) */}
       <div>
-        <div className={`p-4 border-b border-gray-800/80 flex items-center ${isCollapsed ? "justify-center" : "justify-between"}`}>
+        <button
+          type="button"
+          onClick={onToggleCollapse}
+          title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          className={`w-full h-16 px-4 border-b border-[var(--wl-border)] flex items-center hover:bg-[var(--wl-surface-alt)] transition-colors cursor-pointer text-left ${
+            isCollapsed ? "justify-center" : "justify-start"
+          }`}
+        >
           {!isCollapsed ? (
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 min-w-0">
               <WorkLedgerIcon size={30} />
-              <div>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-teal-400 block leading-tight">
+              <div className="min-w-0">
+                <span className="text-[10px] uppercase font-bold tracking-wider text-[var(--wl-accent-text)] block leading-tight truncate">
                   {roleLabels[effectiveRole] || "WorkLedger"}
                 </span>
-                <h2 className="text-sm font-extrabold text-white truncate tracking-tight">
-                  Work<span className="text-[#55D6D0]">Ledger</span>
+                <h2 className="text-sm font-extrabold text-[var(--wl-text)] truncate tracking-tight">
+                  Work<span className="text-[#FF6B00]">Ledger</span>
                 </h2>
               </div>
             </div>
           ) : (
-            <div className="py-0.5" title="WorkLedger">
+            <div className="py-0.5">
               <WorkLedgerIcon size={26} />
             </div>
           )}
-          {onToggleCollapse && (
-            <button
-              type="button"
-              onClick={onToggleCollapse}
-              className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none transition"
-              title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            >
-              <svg
-                className={`w-4 h-4 transition-transform duration-200 ${isCollapsed ? "rotate-180" : ""}`}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
-              </svg>
-            </button>
-          )}
-        </div>
+        </button>
 
         {/* Navigation list */}
         <nav className="p-3 space-y-0.5" aria-label="Sidebar navigation">
@@ -314,17 +305,17 @@ export default function Sidebar({
                 className={[
                   "group relative flex items-center gap-3 px-3 py-2.5 rounded-xl",
                   "text-xs font-medium transition-all duration-200 cursor-pointer select-none",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7900]/50",
+                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF6B00]/50",
                   isActive
-                    ? "bg-[#321B10] text-[#FF7900] font-bold border border-[#FF7900]/40 shadow-sm"
-                    : "text-[#A8BBCB] hover:text-white hover:bg-orange-500/10 hover:border-l-2 hover:border-[#FF7900]/40",
+                    ? "bg-[var(--wl-active-nav-bg)] text-[var(--wl-accent-text)] font-bold border border-[#FF6B00]/40 shadow-sm"
+                    : "text-[var(--wl-text-secondary)] hover:text-[var(--wl-text)] hover:bg-[#FF6B00]/10 hover:border-l-2 hover:border-[#FF6B00]/40",
                   isCollapsed ? "justify-center" : "",
                 ].join(" ")}
                 title={isCollapsed ? item.label : undefined}
               >
                 {/* Left accent bar — expanded sidebar only */}
                 {isActive && !isCollapsed && (
-                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-6 rounded-r-full bg-[#FF7900] shadow-sm shadow-[#FF7900]/60" />
+                  <span className="absolute left-0 top-1/2 -translate-y-1/2 w-1.5 h-6 rounded-r-full bg-[#FF6B00] shadow-sm shadow-[#FF6B00]/60" />
                 )}
 
                 {renderNavIcon(item.icon, isActive)}
@@ -335,7 +326,7 @@ export default function Sidebar({
 
                 {/* Dot indicator for collapsed sidebar */}
                 {isActive && isCollapsed && (
-                  <span className="absolute -right-1 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#FF7900] shadow-sm shadow-[#FF7900]/60" />
+                  <span className="absolute -right-1 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-[#FF6B00] shadow-sm shadow-[#FF6B00]/60" />
                 )}
               </Link>
             );
@@ -344,28 +335,28 @@ export default function Sidebar({
       </div>
 
       {/* Footer / User Scope badge */}
-      <div className={`p-4 border-t border-gray-800/80 ${isCollapsed ? "text-center" : ""}`}>
+      <div className={`p-4 border-t border-[var(--wl-border)] ${isCollapsed ? "text-center" : ""}`}>
         {!isCollapsed ? (
-          <div className="bg-[#101D2C] p-2.5 rounded-xl border border-[#293746]">
+          <div className="bg-[var(--wl-recessed)] p-2.5 rounded-xl border border-[var(--wl-border)]">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] text-gray-500 font-semibold uppercase tracking-wider">
+              <span className="text-[10px] text-[var(--wl-text-muted)] font-semibold uppercase tracking-wider">
                 Active Role
               </span>
               <span className="w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-emerald-500/20" />
             </div>
-            <p className="text-xs font-bold text-white truncate">
+            <p className="text-xs font-bold text-[var(--wl-text)] truncate">
               {currentUser?.name || "Active Session"}
             </p>
             <div className="flex items-center justify-between text-[10px] font-mono mt-0.5">
-              <span className="text-orange-400 truncate">{effectiveRole}</span>
+              <span className="text-[var(--wl-accent-text)] truncate">{effectiveRole}</span>
               {currentUser?.uid && (
-                <span className="text-teal-400 font-semibold">{currentUser.uid}</span>
+                <span className="text-[var(--wl-text-muted)] font-semibold">{currentUser.uid}</span>
               )}
             </div>
           </div>
         ) : (
           <div
-            className="w-8 h-8 mx-auto rounded-lg bg-orange-600/20 border border-orange-500/30 flex items-center justify-center text-orange-400 text-xs font-bold"
+            className="w-8 h-8 mx-auto rounded-lg bg-[#FF6B00]/15 border border-[#FF6B00]/30 flex items-center justify-center text-[var(--wl-accent-text)] text-xs font-bold"
             title={effectiveRole}
           >
             {effectiveRole[0]}
@@ -379,11 +370,11 @@ export default function Sidebar({
     <>
       {/* Desktop sidebar */}
       <aside
-        className={`hidden md:block bg-[#161a1e] border-r border-gray-800/80 transition-all duration-300 flex-shrink-0 ${
+        className={`hidden md:block bg-[var(--wl-surface)] border-r border-[var(--wl-border)] transition-all duration-300 flex-shrink-0 ${
           isCollapsed ? "w-[4.5rem]" : "w-64"
         }`}
       >
-        <div className="sticky top-[3.75rem] h-[calc(100vh-3.75rem)] overflow-y-auto">
+        <div className="sticky top-0 h-screen overflow-y-auto">
           {navContent}
         </div>
       </aside>
@@ -398,7 +389,7 @@ export default function Sidebar({
 
       {/* Mobile drawer */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 w-64 bg-[#161a1e] z-50 border-r border-gray-800 shadow-2xl transition-transform duration-300 md:hidden ${
+        className={`fixed top-0 bottom-0 left-0 w-64 bg-[var(--wl-surface)] z-50 border-r border-[var(--wl-border)] shadow-2xl transition-transform duration-300 md:hidden ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >

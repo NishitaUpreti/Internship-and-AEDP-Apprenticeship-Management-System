@@ -5,9 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { clearAuth, getRoleDashboardPath } from "../../lib/api";
 import { useCurrentUser } from "../../lib/useCurrentUser";
-import WorkLedgerLogo from "./WorkLedgerLogo";
+import ThemeToggle from "./ThemeToggle";
 
-export default function Navbar({ onToggleSidebar, isSidebarCollapsed }) {
+export default function Navbar() {
   const router = useRouter();
   const user = useCurrentUser();
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -39,21 +39,21 @@ export default function Navbar({ onToggleSidebar, isSidebarCollapsed }) {
   const getRoleBadgeColor = (role) => {
     switch (role) {
       case "STUDENT":
-        return "bg-blue-900/60 text-blue-300 border-blue-700/50";
+        return "bg-blue-500/15 text-blue-500 border-blue-500/30";
       case "EMPLOYER_ADMIN":
-        return "bg-emerald-900/60 text-emerald-300 border-emerald-700/50";
+        return "bg-emerald-500/15 text-emerald-500 border-emerald-500/30";
       case "INDUSTRY_SUPERVISOR":
-        return "bg-purple-900/60 text-purple-300 border-purple-700/50";
+        return "bg-purple-500/15 text-purple-500 border-purple-500/30";
       case "FACULTY_SUPERVISOR":
-        return "bg-cyan-900/60 text-cyan-300 border-cyan-700/50";
+        return "bg-cyan-500/15 text-cyan-500 border-cyan-500/30";
       case "INTERNSHIP_COORDINATOR":
-        return "bg-amber-900/60 text-amber-300 border-amber-700/50";
+        return "bg-amber-500/15 text-amber-500 border-amber-500/30";
       case "ADMIN":
       case "DEAN":
       case "HOD":
-        return "bg-rose-900/60 text-rose-300 border-rose-700/50";
+        return "bg-rose-500/15 text-rose-500 border-rose-500/30";
       default:
-        return "bg-gray-800 text-gray-300 border-gray-700";
+        return "bg-[var(--wl-surface-alt)] text-[var(--wl-text-secondary)] border-[var(--wl-border)]";
     }
   };
 
@@ -65,41 +65,12 @@ export default function Navbar({ onToggleSidebar, isSidebarCollapsed }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#161a1e] border-b border-gray-800 shadow-md">
-      <div className="flex items-center justify-between px-4 sm:px-6 py-3">
-        {/* Left: Hamburger & Brand Logo */}
-        <div className="flex items-center gap-3">
-          {onToggleSidebar && (
-            <button
-              type="button"
-              onClick={onToggleSidebar}
-              className="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-orange-500 transition"
-              aria-label="Toggle navigation menu"
-              title={isSidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            >
-              <svg
-                className="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M4 6h16M4 12h16M4 18h16"
-                />
-              </svg>
-            </button>
-          )}
-
-          <WorkLedgerLogo variant="full" size="md" showSubtitle={true} href="/" />
-        </div>
-
-        {/* Center: Search Bar */}
-        <div className="hidden md:flex flex-1 max-w-md mx-6">
+    <header className="sticky top-0 z-40 h-16 bg-[var(--wl-header)] backdrop-blur-md border-b border-[var(--wl-border)] shadow-sm">
+      <div className="h-full flex items-center justify-between gap-4 px-4 sm:px-6">
+        {/* Left: Search Bar */}
+        <div className="flex flex-1 max-w-md">
           <div className="relative w-full">
-            <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+            <span className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-[var(--wl-text-muted)]">
               <svg
                 className="w-4 h-4"
                 fill="none"
@@ -119,13 +90,15 @@ export default function Navbar({ onToggleSidebar, isSidebarCollapsed }) {
               placeholder="Search opportunities, students, records..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-1.5 text-xs rounded-lg bg-[#1c2127] text-gray-200 border border-gray-700/80 placeholder-gray-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition"
+              className="w-full pl-9 pr-4 py-1.5 text-xs rounded-lg bg-[var(--wl-surface)] text-[var(--wl-text)] border border-[var(--wl-border)] placeholder:text-[var(--wl-text-subtle)] focus:outline-none focus:border-[#FF6B00] focus:ring-1 focus:ring-[#FF6B00] transition"
             />
           </div>
         </div>
 
-        {/* Right: Notifications & User Profile */}
-        <div className="flex items-center gap-3">
+        {/* Right: Theme Toggle, Notifications & User Profile */}
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <ThemeToggle className="p-2 rounded-lg border border-[var(--wl-border)] bg-[var(--wl-surface)] hover:border-[#FF6B00] text-[var(--wl-text-secondary)] hover:text-[var(--wl-text)] transition-colors cursor-pointer" />
+
           {user ? (
             <>
               {/* Notifications bell */}
@@ -133,7 +106,7 @@ export default function Navbar({ onToggleSidebar, isSidebarCollapsed }) {
                 <button
                   type="button"
                   onClick={() => setNotificationsOpen((prev) => !prev)}
-                  className="relative p-2 rounded-lg text-gray-400 hover:text-white hover:bg-[#20252b] transition"
+                  className="relative p-2 rounded-lg text-[var(--wl-text-muted)] hover:text-[var(--wl-text)] hover:bg-[var(--wl-surface-alt)] transition"
                   aria-label="View notifications"
                 >
                   <svg
@@ -149,21 +122,21 @@ export default function Navbar({ onToggleSidebar, isSidebarCollapsed }) {
                       d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
                     />
                   </svg>
-                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-orange-500 ring-2 ring-[#161a1e]"></span>
+                  <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#FF6B00] ring-2 ring-[var(--wl-bg)]"></span>
                 </button>
 
                 {notificationsOpen && (
-                  <div className="absolute right-0 mt-2 w-72 rounded-xl bg-[#1c2127] border border-gray-700/80 shadow-2xl py-2 z-50 animate-in fade-in zoom-in-95">
-                    <div className="px-4 py-2 border-b border-gray-700 flex justify-between items-center">
-                      <span className="text-xs font-semibold text-white">Notifications</span>
-                      <span className="text-[10px] text-orange-400 font-medium">1 new</span>
+                  <div className="absolute right-0 mt-2 w-72 rounded-xl bg-[var(--wl-surface)] border border-[var(--wl-border)] shadow-2xl py-2 z-50 animate-in fade-in zoom-in-95">
+                    <div className="px-4 py-2 border-b border-[var(--wl-border)] flex justify-between items-center">
+                      <span className="text-xs font-semibold text-[var(--wl-text)]">Notifications</span>
+                      <span className="text-[10px] text-[var(--wl-accent-text)] font-medium">1 new</span>
                     </div>
-                    <div className="px-4 py-3 text-xs text-gray-300 hover:bg-[#242b33] cursor-pointer transition">
-                      <p className="font-medium text-white">System Notice</p>
-                      <p className="text-[11px] text-gray-400 mt-0.5">
+                    <div className="px-4 py-3 text-xs text-[var(--wl-text-secondary)] hover:bg-[var(--wl-surface-alt)] cursor-pointer transition">
+                      <p className="font-medium text-[var(--wl-text)]">System Notice</p>
+                      <p className="text-[11px] text-[var(--wl-text-muted)] mt-0.5">
                         Connected to WorkLedger Internship and Academic Credit System.
                       </p>
-                      <span className="text-[9px] text-gray-500 mt-1 block">Just now</span>
+                      <span className="text-[9px] text-[var(--wl-text-subtle)] mt-1 block">Just now</span>
                     </div>
                   </div>
                 )}
@@ -174,14 +147,14 @@ export default function Navbar({ onToggleSidebar, isSidebarCollapsed }) {
                 <button
                   type="button"
                   onClick={() => setDropdownOpen((prev) => !prev)}
-                  className="flex items-center gap-2.5 p-1.5 rounded-lg hover:bg-[#20252b] transition focus:outline-none"
+                  className="flex items-center gap-2.5 p-1.5 rounded-lg hover:bg-[var(--wl-surface-alt)] transition focus:outline-none"
                   aria-expanded={dropdownOpen}
                 >
-                  <div className="w-8 h-8 rounded-full bg-orange-600 flex items-center justify-center text-white text-xs font-bold ring-2 ring-orange-500/30">
+                  <div className="w-8 h-8 rounded-full bg-[#FF6B00] flex items-center justify-center text-white text-xs font-bold ring-2 ring-[#FF6B00]/30">
                     {getInitials(user.name)}
                   </div>
                   <div className="hidden lg:block text-left">
-                    <p className="text-xs font-semibold text-white leading-tight">
+                    <p className="text-xs font-semibold text-[var(--wl-text)] leading-tight">
                       {user.name || "Authenticated User"}
                     </p>
                     <span
@@ -193,7 +166,7 @@ export default function Navbar({ onToggleSidebar, isSidebarCollapsed }) {
                     </span>
                   </div>
                   <svg
-                    className={`w-3.5 h-3.5 text-gray-400 transition-transform ${
+                    className={`w-3.5 h-3.5 text-[var(--wl-text-muted)] transition-transform ${
                       dropdownOpen ? "rotate-180" : ""
                     }`}
                     fill="none"
@@ -210,12 +183,12 @@ export default function Navbar({ onToggleSidebar, isSidebarCollapsed }) {
                 </button>
 
                 {dropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-56 rounded-xl bg-[#1c2127] border border-gray-700/80 shadow-2xl py-2 z-50">
-                    <div className="px-4 py-2 border-b border-gray-700/80">
-                      <p className="text-xs font-semibold text-white truncate">
+                  <div className="absolute right-0 mt-2 w-56 rounded-xl bg-[var(--wl-surface)] border border-[var(--wl-border)] shadow-2xl py-2 z-50">
+                    <div className="px-4 py-2 border-b border-[var(--wl-border)]">
+                      <p className="text-xs font-semibold text-[var(--wl-text)] truncate">
                         {user.name}
                       </p>
-                      <p className="text-[11px] text-gray-400 truncate">
+                      <p className="text-[11px] text-[var(--wl-text-muted)] truncate">
                         {user.email}
                       </p>
                       <span
@@ -231,10 +204,10 @@ export default function Navbar({ onToggleSidebar, isSidebarCollapsed }) {
                       <Link
                         href={getRoleDashboardPath(user.role)}
                         onClick={() => setDropdownOpen(false)}
-                        className="flex items-center gap-2 px-4 py-2 text-xs text-gray-300 hover:text-white hover:bg-orange-600/20 transition"
+                        className="flex items-center gap-2 px-4 py-2 text-xs text-[var(--wl-text-secondary)] hover:text-[var(--wl-text)] hover:bg-[#FF6B00]/15 transition"
                       >
                         <svg
-                          className="w-4 h-4 text-orange-400"
+                          className="w-4 h-4 text-[#FF6B00]"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -252,10 +225,10 @@ export default function Navbar({ onToggleSidebar, isSidebarCollapsed }) {
                       <Link
                         href="/"
                         onClick={() => setDropdownOpen(false)}
-                        className="flex items-center gap-2 px-4 py-2 text-xs text-gray-300 hover:text-white hover:bg-gray-800 transition"
+                        className="flex items-center gap-2 px-4 py-2 text-xs text-[var(--wl-text-secondary)] hover:text-[var(--wl-text)] hover:bg-[var(--wl-surface-alt)] transition"
                       >
                         <svg
-                          className="w-4 h-4 text-gray-400"
+                          className="w-4 h-4 text-[var(--wl-text-muted)]"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -271,11 +244,11 @@ export default function Navbar({ onToggleSidebar, isSidebarCollapsed }) {
                       </Link>
                     </div>
 
-                    <div className="border-t border-gray-700/80 pt-1">
+                    <div className="border-t border-[var(--wl-border)] pt-1">
                       <button
                         type="button"
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-2 px-4 py-2 text-xs text-red-400 hover:bg-red-950/40 hover:text-red-300 transition text-left"
+                        className="w-full flex items-center gap-2 px-4 py-2 text-xs text-red-500 hover:bg-red-500/10 transition text-left"
                       >
                         <svg
                           className="w-4 h-4"
@@ -301,13 +274,13 @@ export default function Navbar({ onToggleSidebar, isSidebarCollapsed }) {
             <div className="flex items-center gap-2">
               <Link
                 href="/login"
-                className="px-3.5 py-1.5 text-xs text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg transition"
+                className="px-3.5 py-1.5 text-xs text-[var(--wl-text-secondary)] hover:text-[var(--wl-text)] hover:bg-[var(--wl-surface-alt)] rounded-lg transition"
               >
                 Sign In
               </Link>
               <Link
                 href="/signup"
-                className="px-3.5 py-1.5 text-xs bg-orange-600 hover:bg-orange-700 text-white font-semibold rounded-lg shadow transition"
+                className="px-3.5 py-1.5 text-xs bg-[#FF6B00] hover:bg-[#FF6B00]/90 text-white font-semibold rounded-lg shadow transition"
               >
                 Sign Up
               </Link>

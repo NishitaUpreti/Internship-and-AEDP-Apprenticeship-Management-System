@@ -110,18 +110,18 @@ export default function OpportunityFormModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="opportunity-form-title"
-        className="bg-[#161a1e] border border-[#2a323d] rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-8 text-gray-100 my-8"
+        className="bg-[var(--wl-surface)] border border-[var(--wl-border)] rounded-2xl w-full max-w-2xl max-h-[92vh] overflow-y-auto shadow-2xl p-6 sm:p-8 text-[var(--wl-text)] my-8"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-[#262e38] pb-4 mb-6">
-          <h2 id="opportunity-form-title" className="text-xl font-bold text-white">
+        <div className="flex items-center justify-between border-b border-[var(--wl-border)] pb-4 mb-6">
+          <h2 id="opportunity-form-title" className="text-xl font-bold text-[var(--wl-text)]">
             {isEditing ? "Edit Opportunity Posting" : "Create New Opportunity"}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close form dialog"
-            className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-[#252b33]"
+            className="p-2 text-[var(--wl-text-muted)] hover:text-[var(--wl-text)] rounded-lg hover:bg-[var(--wl-surface-alt)]"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -130,7 +130,7 @@ export default function OpportunityFormModal({
         </div>
 
         {errorMessage && (
-          <div className="mb-4 p-3 bg-rose-950/50 border border-rose-800 rounded-xl text-rose-300 text-xs">
+          <div className="mb-4 p-3 bg-rose-500/15 border border-rose-500/30 rounded-xl text-rose-500 text-xs">
             {errorMessage}
           </div>
         )}
@@ -138,7 +138,7 @@ export default function OpportunityFormModal({
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
           {/* Title */}
           <div>
-            <label className="block uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+            <label className="block uppercase font-bold text-[var(--wl-text-muted)] tracking-wider mb-1.5">
               Opportunity Title *
             </label>
             <input
@@ -147,20 +147,20 @@ export default function OpportunityFormModal({
               value={formData.title}
               onChange={(e) => handleChange("title", e.target.value)}
               placeholder="e.g. Full Stack Developer Intern"
-              className="w-full px-3.5 py-2.5 bg-[#14181d] border border-[#2e3742] rounded-xl text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-orange-500"
+              className="w-full px-3.5 py-2.5 bg-[var(--wl-recessed)] border border-[var(--wl-border)] rounded-xl text-sm text-[var(--wl-text)] placeholder:text-[var(--wl-text-subtle)] focus:outline-none focus:border-orange-500"
             />
           </div>
 
           {/* Type & Status */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+              <label className="block uppercase font-bold text-[var(--wl-text-muted)] tracking-wider mb-1.5">
                 Opportunity Program
               </label>
               <select
                 value={formData.type}
                 onChange={(e) => handleChange("type", e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-[#14181d] border border-[#2e3742] rounded-xl text-sm text-gray-100 focus:outline-none focus:border-orange-500"
+                className="w-full px-3.5 py-2.5 bg-[var(--wl-recessed)] border border-[var(--wl-border)] rounded-xl text-sm text-[var(--wl-text)] focus:outline-none focus:border-orange-500"
               >
                 <option value="INTERNSHIP">Internship</option>
                 <option value="APPRENTICESHIP">AEDP Apprenticeship</option>
@@ -168,13 +168,13 @@ export default function OpportunityFormModal({
               </select>
             </div>
             <div>
-              <label className="block uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+              <label className="block uppercase font-bold text-[var(--wl-text-muted)] tracking-wider mb-1.5">
                 Posting Status
               </label>
               <select
                 value={formData.status}
                 onChange={(e) => handleChange("status", e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-[#14181d] border border-[#2e3742] rounded-xl text-sm text-gray-100 focus:outline-none focus:border-orange-500"
+                className="w-full px-3.5 py-2.5 bg-[var(--wl-recessed)] border border-[var(--wl-border)] rounded-xl text-sm text-[var(--wl-text)] focus:outline-none focus:border-orange-500"
               >
                 <option value="OPEN">Open (Accepting Applicants)</option>
                 <option value="DRAFT">Draft (Not Visible to Students)</option>
@@ -185,7 +185,7 @@ export default function OpportunityFormModal({
 
           {/* Description */}
           <div>
-            <label className="block uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+            <label className="block uppercase font-bold text-[var(--wl-text-muted)] tracking-wider mb-1.5">
               Role Description & Key Responsibilities *
             </label>
             <textarea
@@ -194,20 +194,20 @@ export default function OpportunityFormModal({
               value={formData.description}
               onChange={(e) => handleChange("description", e.target.value)}
               placeholder="Outline project deliverables, day-to-day tasks, mentorship provided..."
-              className="w-full px-3.5 py-2.5 bg-[#14181d] border border-[#2e3742] rounded-xl text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-orange-500"
+              className="w-full px-3.5 py-2.5 bg-[var(--wl-recessed)] border border-[var(--wl-border)] rounded-xl text-sm text-[var(--wl-text)] placeholder:text-[var(--wl-text-subtle)] focus:outline-none focus:border-orange-500"
             />
           </div>
 
           {/* Work Mode & Location */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
-              <label className="block uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+              <label className="block uppercase font-bold text-[var(--wl-text-muted)] tracking-wider mb-1.5">
                 Work Mode
               </label>
               <select
                 value={formData.locationType}
                 onChange={(e) => handleChange("locationType", e.target.value)}
-                className="w-full px-3.5 py-2 bg-[#14181d] border border-[#2e3742] rounded-xl text-sm text-gray-100 focus:outline-none focus:border-orange-500"
+                className="w-full px-3.5 py-2 bg-[var(--wl-recessed)] border border-[var(--wl-border)] rounded-xl text-sm text-[var(--wl-text)] focus:outline-none focus:border-orange-500"
               >
                 <option value="ON_SITE">On-Site</option>
                 <option value="HYBRID">Hybrid</option>
@@ -215,7 +215,7 @@ export default function OpportunityFormModal({
               </select>
             </div>
             <div>
-              <label className="block uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+              <label className="block uppercase font-bold text-[var(--wl-text-muted)] tracking-wider mb-1.5">
                 City
               </label>
               <input
@@ -223,11 +223,11 @@ export default function OpportunityFormModal({
                 value={formData.city}
                 onChange={(e) => handleChange("city", e.target.value)}
                 placeholder="e.g. Pune"
-                className="w-full px-3.5 py-2 bg-[#14181d] border border-[#2e3742] rounded-xl text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-orange-500"
+                className="w-full px-3.5 py-2 bg-[var(--wl-recessed)] border border-[var(--wl-border)] rounded-xl text-sm text-[var(--wl-text)] placeholder:text-[var(--wl-text-subtle)] focus:outline-none focus:border-orange-500"
               />
             </div>
             <div>
-              <label className="block uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+              <label className="block uppercase font-bold text-[var(--wl-text-muted)] tracking-wider mb-1.5">
                 State
               </label>
               <input
@@ -235,7 +235,7 @@ export default function OpportunityFormModal({
                 value={formData.state}
                 onChange={(e) => handleChange("state", e.target.value)}
                 placeholder="e.g. Maharashtra"
-                className="w-full px-3.5 py-2 bg-[#14181d] border border-[#2e3742] rounded-xl text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-orange-500"
+                className="w-full px-3.5 py-2 bg-[var(--wl-recessed)] border border-[var(--wl-border)] rounded-xl text-sm text-[var(--wl-text)] placeholder:text-[var(--wl-text-subtle)] focus:outline-none focus:border-orange-500"
               />
             </div>
           </div>
@@ -243,7 +243,7 @@ export default function OpportunityFormModal({
           {/* Compensation & Duration */}
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
             <div>
-              <label className="block uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+              <label className="block uppercase font-bold text-[var(--wl-text-muted)] tracking-wider mb-1.5">
                 Stipend (INR)
               </label>
               <input
@@ -251,17 +251,17 @@ export default function OpportunityFormModal({
                 min="0"
                 value={formData.stipendAmount}
                 onChange={(e) => handleChange("stipendAmount", e.target.value)}
-                className="w-full px-3.5 py-2 bg-[#14181d] border border-[#2e3742] rounded-xl text-sm text-gray-100 focus:outline-none focus:border-orange-500"
+                className="w-full px-3.5 py-2 bg-[var(--wl-recessed)] border border-[var(--wl-border)] rounded-xl text-sm text-[var(--wl-text)] focus:outline-none focus:border-orange-500"
               />
             </div>
             <div>
-              <label className="block uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+              <label className="block uppercase font-bold text-[var(--wl-text-muted)] tracking-wider mb-1.5">
                 Frequency
               </label>
               <select
                 value={formData.stipendFrequency}
                 onChange={(e) => handleChange("stipendFrequency", e.target.value)}
-                className="w-full px-3.5 py-2 bg-[#14181d] border border-[#2e3742] rounded-xl text-sm text-gray-100 focus:outline-none focus:border-orange-500"
+                className="w-full px-3.5 py-2 bg-[var(--wl-recessed)] border border-[var(--wl-border)] rounded-xl text-sm text-[var(--wl-text)] focus:outline-none focus:border-orange-500"
               >
                 <option value="MONTHLY">Monthly</option>
                 <option value="LUMPSUM">Lumpsum</option>
@@ -269,7 +269,7 @@ export default function OpportunityFormModal({
               </select>
             </div>
             <div>
-              <label className="block uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+              <label className="block uppercase font-bold text-[var(--wl-text-muted)] tracking-wider mb-1.5">
                 Duration (Weeks)
               </label>
               <input
@@ -277,11 +277,11 @@ export default function OpportunityFormModal({
                 min="1"
                 value={formData.durationWeeks}
                 onChange={(e) => handleChange("durationWeeks", e.target.value)}
-                className="w-full px-3.5 py-2 bg-[#14181d] border border-[#2e3742] rounded-xl text-sm text-gray-100 focus:outline-none focus:border-orange-500"
+                className="w-full px-3.5 py-2 bg-[var(--wl-recessed)] border border-[var(--wl-border)] rounded-xl text-sm text-[var(--wl-text)] focus:outline-none focus:border-orange-500"
               />
             </div>
             <div>
-              <label className="block uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+              <label className="block uppercase font-bold text-[var(--wl-text-muted)] tracking-wider mb-1.5">
                 Openings
               </label>
               <input
@@ -289,7 +289,7 @@ export default function OpportunityFormModal({
                 min="1"
                 value={formData.openings}
                 onChange={(e) => handleChange("openings", e.target.value)}
-                className="w-full px-3.5 py-2 bg-[#14181d] border border-[#2e3742] rounded-xl text-sm text-gray-100 focus:outline-none focus:border-orange-500"
+                className="w-full px-3.5 py-2 bg-[var(--wl-recessed)] border border-[var(--wl-border)] rounded-xl text-sm text-[var(--wl-text)] focus:outline-none focus:border-orange-500"
               />
             </div>
           </div>
@@ -297,7 +297,7 @@ export default function OpportunityFormModal({
           {/* Requirements: Skills & Min CGPA */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="sm:col-span-2">
-              <label className="block uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+              <label className="block uppercase font-bold text-[var(--wl-text-muted)] tracking-wider mb-1.5">
                 Required Skills (Comma separated)
               </label>
               <input
@@ -305,11 +305,11 @@ export default function OpportunityFormModal({
                 value={formData.skills}
                 onChange={(e) => handleChange("skills", e.target.value)}
                 placeholder="e.g. React, Node.js, Python, Git"
-                className="w-full px-3.5 py-2 bg-[#14181d] border border-[#2e3742] rounded-xl text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-orange-500"
+                className="w-full px-3.5 py-2 bg-[var(--wl-recessed)] border border-[var(--wl-border)] rounded-xl text-sm text-[var(--wl-text)] placeholder:text-[var(--wl-text-subtle)] focus:outline-none focus:border-orange-500"
               />
             </div>
             <div>
-              <label className="block uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+              <label className="block uppercase font-bold text-[var(--wl-text-muted)] tracking-wider mb-1.5">
                 Min. CGPA (Optional)
               </label>
               <input
@@ -320,30 +320,30 @@ export default function OpportunityFormModal({
                 value={formData.minCgpa}
                 onChange={(e) => handleChange("minCgpa", e.target.value)}
                 placeholder="e.g. 7.5"
-                className="w-full px-3.5 py-2 bg-[#14181d] border border-[#2e3742] rounded-xl text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-orange-500"
+                className="w-full px-3.5 py-2 bg-[var(--wl-recessed)] border border-[var(--wl-border)] rounded-xl text-sm text-[var(--wl-text)] placeholder:text-[var(--wl-text-subtle)] focus:outline-none focus:border-orange-500"
               />
             </div>
           </div>
 
           {/* Deadline */}
           <div>
-            <label className="block uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+            <label className="block uppercase font-bold text-[var(--wl-text-muted)] tracking-wider mb-1.5">
               Application Deadline
             </label>
             <input
               type="date"
               value={formData.applicationDeadline}
               onChange={(e) => handleChange("applicationDeadline", e.target.value)}
-              className="w-full px-3.5 py-2 bg-[#14181d] border border-[#2e3742] rounded-xl text-sm text-gray-100 focus:outline-none focus:border-orange-500"
+              className="w-full px-3.5 py-2 bg-[var(--wl-recessed)] border border-[var(--wl-border)] rounded-xl text-sm text-[var(--wl-text)] focus:outline-none focus:border-orange-500"
             />
           </div>
 
           {/* Actions */}
-          <div className="flex justify-end gap-3 pt-4 border-t border-[#262e38]">
+          <div className="flex justify-end gap-3 pt-4 border-t border-[var(--wl-border)]">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 text-xs font-semibold text-gray-400 hover:text-white bg-[#14181d] hover:bg-[#252b33] border border-[#2e3742] rounded-xl transition-colors"
+              className="px-4 py-2.5 text-xs font-semibold text-[var(--wl-text-muted)] hover:text-[var(--wl-text)] bg-[var(--wl-recessed)] hover:bg-[var(--wl-surface-alt)] border border-[var(--wl-border)] rounded-xl transition-colors"
             >
               Cancel
             </button>
