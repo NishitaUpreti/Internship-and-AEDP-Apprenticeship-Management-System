@@ -575,15 +575,15 @@ export default function StudentDashboard() {
       {/* Welcome Banner */}
       <div
         id="dashboard"
-        className={`p-6 rounded-2xl bg-gradient-to-r from-[#18232F] via-[#1c2430] to-[#291e17] border transition-all duration-200 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 scroll-mt-20 ${
+        className={`p-6 rounded-2xl bg-gradient-to-r from-[#171717] via-[#141414] to-[#1e1610] border transition-all duration-200 shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 scroll-mt-20 ${
           activeSection === "" || activeSection === "dashboard"
-            ? "border-[#FF7900]/50 ring-1 ring-[#FF7900]/30 shadow-orange-950/20 shadow-xl"
-            : "border-[#293746]"
+            ? "border-[#FF7900]/50 ring-1 ring-[#FF7900]/30 shadow-[#FF7900]/5 shadow-xl"
+            : "border-[#303030]"
         }`}
       >
         <div>
           <div className="flex items-center gap-2 mb-1.5">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] uppercase font-bold tracking-wider text-[#FF8F33] bg-[#321B10] border border-[#FF7900]/40">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] uppercase font-bold tracking-wider text-[#FF8C24] bg-[#FF7900]/15] border border-[#FF7900]/40">
               <span className="w-1.5 h-1.5 rounded-full bg-[#FF7900] animate-pulse"></span>
               Student Workspace
             </span>
@@ -591,10 +591,10 @@ export default function StudentDashboard() {
           <h1 className="text-2xl font-extrabold text-white">
             Welcome back, {user?.name || "Student"}!
           </h1>
-          <p className="text-xs text-[#A8BBCB] mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <p className="text-xs text-[#A1A1A1] mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1">
             {user?.uid && (
               <span>
-                UID: <span className="text-[#FF8F33] font-mono font-bold">{user.uid}</span>
+                UID: <span className="text-[#FF8C24] font-mono font-bold">{user.uid}</span>
               </span>
             )}
             <span>
@@ -602,7 +602,7 @@ export default function StudentDashboard() {
             </span>
             {(user?.cgpa || user?.currentCgpa || user?.academicDetails?.cgpa) && (
               <span>
-                CGPA: <span className="text-[#55D6D0] font-mono font-bold">{user?.cgpa || user?.currentCgpa || user?.academicDetails?.cgpa}</span>
+                CGPA: <span className="text-[#FF7900] font-mono font-bold">{user?.cgpa || user?.currentCgpa || user?.academicDetails?.cgpa}</span>
               </span>
             )}
             <span>
@@ -611,14 +611,14 @@ export default function StudentDashboard() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
-          <div className="px-3.5 py-2 rounded-xl bg-[#101D2C] border border-teal-500/40 text-[#55D6D0] text-xs font-semibold flex items-center gap-2 shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-[#16A99C] animate-pulse"></span>
+          <div className="px-3.5 py-2 rounded-xl bg-[#111111] border border-[#FF7900]/30 text-[#FF7900] text-xs font-semibold flex items-center gap-2 shadow-sm">
+            <span className="w-2 h-2 rounded-full bg-[#FF7900] animate-pulse"></span>
             Academic Status: ACTIVE
           </div>
           <button
             type="button"
             onClick={() => navigateToSection("opportunities")}
-            className="px-4 py-2 bg-[#FF7900] hover:bg-[#FF8F33] text-white text-xs font-bold rounded-xl shadow-lg transition-all flex items-center gap-1.5"
+            className="px-4 py-2 bg-[#FF7900] hover:bg-[#FF8C24] text-white text-xs font-bold rounded-xl shadow-lg transition-all flex items-center gap-1.5"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -640,11 +640,11 @@ export default function StudentDashboard() {
               navigateToSection("applications");
             }
           }}
-          className="p-5 rounded-xl bg-[#18232F] border border-[#293746] border-l-4 border-l-[#FF7900] hover:border-[#FF7900]/60 hover:bg-[#1e2a38] transition-all cursor-pointer group shadow-lg select-none"
+          className="p-5 rounded-xl bg-[#171717] border border-[#303030] border-l-4 border-l-[#FF7900] hover:border-[#FF7900]/60 hover:bg-[#202020] transition-all cursor-pointer group shadow-lg select-none"
         >
-          <span className="text-[11px] text-[#A8BBCB] font-semibold uppercase tracking-wider block group-hover:text-[#FF8F33] transition-colors">Active Applications</span>
+          <span className="text-[11px] text-[#A1A1A1] font-semibold uppercase tracking-wider block group-hover:text-[#FF8C24] transition-colors">Active Applications</span>
           <p className="text-3xl font-black text-[#FF7900] mt-1.5">{stats.activeApplications}</p>
-          <span className="text-[11px] text-[#A8BBCB] mt-1.5 block group-hover:text-white transition-colors">In review by employers &rarr;</span>
+          <span className="text-[11px] text-[#A1A1A1] mt-1.5 block group-hover:text-white transition-colors">In review by employers &rarr;</span>
         </div>
         <div
           role="button"
@@ -656,13 +656,13 @@ export default function StudentDashboard() {
               navigateToSection("hours");
             }
           }}
-          className="p-5 rounded-xl bg-[#18232F] border border-[#293746] border-l-4 border-l-[#16A99C] hover:border-[#16A99C]/60 hover:bg-[#1e2a38] transition-all cursor-pointer group shadow-lg select-none"
+          className="p-5 rounded-xl bg-[#171717] border border-[#303030] border-l-4 border-l-[#FF7900] hover:border-[#FF7900]/60 hover:bg-[#202020] transition-all cursor-pointer group shadow-lg select-none"
         >
-          <span className="text-[11px] text-[#A8BBCB] font-semibold uppercase tracking-wider block group-hover:text-[#55D6D0] transition-colors">Verified Work Hours</span>
-          <p className="text-3xl font-black text-[#16A99C] mt-1.5">
-            {stats.verifiedHours} <span className="text-xs text-[#A8BBCB] font-normal">/ {stats.totalLoggedHours} total hrs</span>
+          <span className="text-[11px] text-[#A1A1A1] font-semibold uppercase tracking-wider block group-hover:text-[#FF7900] transition-colors">Verified Work Hours</span>
+          <p className="text-3xl font-black text-[#FF7900] mt-1.5">
+            {stats.verifiedHours} <span className="text-xs text-[#A1A1A1] font-normal">/ {stats.totalLoggedHours} total hrs</span>
           </p>
-          <span className="text-[11px] text-[#A8BBCB] mt-1.5 block group-hover:text-white transition-colors">Validated by industry mentor &rarr;</span>
+          <span className="text-[11px] text-[#A1A1A1] mt-1.5 block group-hover:text-white transition-colors">Validated by industry mentor &rarr;</span>
         </div>
         <div
           role="button"
@@ -674,13 +674,13 @@ export default function StudentDashboard() {
               navigateToSection("credits");
             }
           }}
-          className="p-5 rounded-xl bg-[#18232F] border border-[#293746] border-l-4 border-l-[#55D6D0] hover:border-[#55D6D0]/60 hover:bg-[#1e2a38] transition-all cursor-pointer group shadow-lg select-none"
+          className="p-5 rounded-xl bg-[#171717] border border-[#303030] border-l-4 border-l-[#FF7900] hover:border-[#FF7900]/60 hover:bg-[#202020] transition-all cursor-pointer group shadow-lg select-none"
         >
-          <span className="text-[11px] text-[#A8BBCB] font-semibold uppercase tracking-wider block group-hover:text-[#55D6D0] transition-colors">NEP Credits Earned</span>
-          <p className="text-3xl font-black text-[#55D6D0] mt-1.5">
-            {stats.creditsEarned} <span className="text-xs text-[#A8BBCB] font-normal">/ 12</span>
+          <span className="text-[11px] text-[#A1A1A1] font-semibold uppercase tracking-wider block group-hover:text-[#FF7900] transition-colors">NEP Credits Earned</span>
+          <p className="text-3xl font-black text-[#FF7900] mt-1.5">
+            {stats.creditsEarned} <span className="text-xs text-[#A1A1A1] font-normal">/ 12</span>
           </p>
-          <span className="text-[11px] text-[#A8BBCB] mt-1.5 block group-hover:text-white transition-colors">Degree requirement &rarr;</span>
+          <span className="text-[11px] text-[#A1A1A1] mt-1.5 block group-hover:text-white transition-colors">Degree requirement &rarr;</span>
         </div>
         <div
           role="button"
@@ -696,29 +696,29 @@ export default function StudentDashboard() {
               b?.scrollIntoView({ behavior: "smooth", block: "start" });
             }
           }}
-          className="p-5 rounded-xl bg-[#18232F] border border-[#293746] border-l-4 border-l-amber-500 hover:border-amber-400/60 hover:bg-[#1e2a38] transition-all cursor-pointer group shadow-lg select-none"
+          className="p-5 rounded-xl bg-[#171717] border border-[#303030] border-l-4 border-l-amber-500 hover:border-amber-400/60 hover:bg-[#202020] transition-all cursor-pointer group shadow-lg select-none"
         >
-          <span className="text-[11px] text-[#A8BBCB] font-semibold uppercase tracking-wider block group-hover:text-amber-300 transition-colors">Tripartite Agreement</span>
+          <span className="text-[11px] text-[#A1A1A1] font-semibold uppercase tracking-wider block group-hover:text-amber-300 transition-colors">Tripartite Agreement</span>
           <span className={`inline-block px-2.5 py-1 rounded-lg text-xs font-bold mt-2 ${
             stats.agreementStatus === "EXECUTED"
               ? "bg-emerald-950/60 text-emerald-300 border border-emerald-700/60"
               : stats.agreementStatus === "PENDING_SIGNATURE"
-              ? "bg-[#321B10] text-[#FF8F33] border border-[#FF7900]/40"
-              : "bg-[#101D2C] text-[#A8BBCB] border border-[#293746]"
+              ? "bg-[#FF7900]/15] text-[#FF8C24] border border-[#FF7900]/40"
+              : "bg-[#111111] text-[#A1A1A1] border border-[#303030]"
           }`}>
             {stats.agreementStatus === "EXECUTED" ? "Fully Executed (Active)" : stats.agreementStatus === "PENDING_SIGNATURE" ? "Pending Signatures" : "Not Initiated"}
           </span>
-          <span className="text-[11px] text-[#A8BBCB] mt-1.5 block group-hover:text-white transition-colors">University - Employer - Student &rarr;</span>
+          <span className="text-[11px] text-[#A1A1A1] mt-1.5 block group-hover:text-white transition-colors">University - Employer - Student &rarr;</span>
         </div>
       </div>
 
       {/* Tripartite Agreements Sign-off Banner if pending */}
       {agreements.length > 0 && agreements.some((a) => a.status === "PENDING_SIGNATURE") && (
-        <div id="agreement-banner" className="p-5 rounded-2xl bg-gradient-to-r from-[#291e17] via-[#1f1915] to-[#18232F] border border-[#FF7900]/50 shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-mt-20">
+        <div id="agreement-banner" className="p-5 rounded-2xl bg-gradient-to-r from-[#1e1610] via-[#141414] to-[#171717] border border-[#FF7900]/50 shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-mt-20">
           <div>
-            <span className="text-xs font-bold text-[#FF8F33] uppercase tracking-wider bg-[#321B10] px-2.5 py-0.5 rounded-full border border-[#FF7900]/40">Action Required</span>
+            <span className="text-xs font-bold text-[#FF8C24] uppercase tracking-wider bg-[#FF7900]/15] px-2.5 py-0.5 rounded-full border border-[#FF7900]/40">Action Required</span>
             <h3 className="text-base font-bold text-white mt-1.5">Tripartite Agreement Ready for Your Digital Signature</h3>
-            <p className="text-xs text-[#A8BBCB] mt-0.5">
+            <p className="text-xs text-[#A1A1A1] mt-0.5">
               Review terms and digitally sign to formalize your accredited industrial placement.
             </p>
           </div>
@@ -729,7 +729,7 @@ export default function StudentDashboard() {
                 key={agr._id}
                 type="button"
                 onClick={() => handleSignAgreement(agr._id)}
-                className="px-5 py-2.5 text-xs font-bold text-white bg-[#FF7900] hover:bg-[#FF8F33] rounded-xl shadow-lg transition-all"
+                className="px-5 py-2.5 text-xs font-bold text-white bg-[#FF7900] hover:bg-[#FF8C24] rounded-xl shadow-lg transition-all"
               >
                 Sign Agreement Now
               </button>
@@ -742,18 +742,18 @@ export default function StudentDashboard() {
         id="opportunities"
         className={`p-6 rounded-2xl border transition-all duration-200 scroll-mt-20 ${
           activeSection === "opportunities"
-            ? "bg-[#18232F] border-[#FF7900]/50 ring-1 ring-[#FF7900]/30 shadow-orange-950/20 shadow-xl"
-            : "bg-[#18232F] border-[#293746]"
+            ? "bg-[#171717] border-[#FF7900]/50 ring-1 ring-[#FF7900]/30 shadow-[#FF7900]/5 shadow-xl"
+            : "bg-[#171717] border-[#303030]"
         }`}
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
           <div>
             <h2 className="text-lg font-bold text-white">Available Opportunities</h2>
-            <p className="text-xs text-[#A8BBCB]">
+            <p className="text-xs text-[#A1A1A1]">
               Browse accredited industry internships and AEDP apprenticeship openings
             </p>
           </div>
-          <span className="text-xs font-bold px-3 py-1 bg-[#321B10] text-[#FF8F33] border border-[#FF7900]/40 rounded-full w-fit">
+          <span className="text-xs font-bold px-3 py-1 bg-[#FF7900]/15] text-[#FF8C24] border border-[#FF7900]/40 rounded-full w-fit">
             {totalOpportunities} Active Openings
           </span>
         </div>
@@ -771,7 +771,7 @@ export default function StudentDashboard() {
             <p className="text-sm">Loading available opportunities...</p>
           </div>
         ) : opportunities.length === 0 ? (
-          <div className="py-16 text-center text-gray-400 border border-dashed border-[#2e3742] rounded-xl p-8">
+          <div className="py-16 text-center text-gray-400 border border-dashed border-[#303030] rounded-xl p-8">
             <svg className="w-12 h-12 mx-auto text-gray-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
             </svg>
@@ -806,18 +806,18 @@ export default function StudentDashboard() {
         id="applications"
         className={`p-6 rounded-2xl border transition-all duration-200 scroll-mt-20 ${
           activeSection === "applications"
-            ? "bg-[#18232F] border-[#FF7900]/50 ring-1 ring-[#FF7900]/30 shadow-orange-950/20 shadow-xl"
-            : "bg-[#18232F] border-[#293746]"
+            ? "bg-[#171717] border-[#FF7900]/50 ring-1 ring-[#FF7900]/30 shadow-[#FF7900]/5 shadow-xl"
+            : "bg-[#171717] border-[#303030]"
         }`}
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
             <h2 className="text-lg font-bold text-white">My Applications & Placement Status</h2>
-            <p className="text-xs text-[#A8BBCB]">
+            <p className="text-xs text-[#A1A1A1]">
               Track your real-time review stages, interview shortlists, and formal offers
             </p>
           </div>
-          <span className="text-xs font-mono font-bold text-[#55D6D0] bg-[#101D2C] px-3 py-1.5 rounded-lg border border-[#293746]">
+          <span className="text-xs font-mono font-bold text-[#FF7900] bg-[#111111] px-3 py-1.5 rounded-lg border border-[#303030]">
             {applications.length} Submissions
           </span>
         </div>
@@ -825,20 +825,20 @@ export default function StudentDashboard() {
         {loadingApplications ? (
           <div className="py-12 text-center text-gray-400">
             <div className="w-6 h-6 border-2 border-[#FF7900] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
-            <span className="text-xs text-[#A8BBCB]">Fetching your submissions...</span>
+            <span className="text-xs text-[#A1A1A1]">Fetching your submissions...</span>
           </div>
         ) : applications.length === 0 ? (
-          <div className="p-8 text-center border border-dashed border-[#293746] rounded-xl text-xs text-[#A8BBCB] bg-[#101D2C]/40">
+          <div className="p-8 text-center border border-dashed border-[#303030] rounded-xl text-xs text-[#A1A1A1] bg-[#111111]/40">
             <p className="font-semibold text-white">No active applications currently submitted.</p>
-            <p className="text-[11px] mt-1 text-[#A8BBCB]">
+            <p className="text-[11px] mt-1 text-[#A1A1A1]">
               Select an opportunity from the list above and click &ldquo;Apply&rdquo; to begin your internship journey.
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-[#293746]">
+          <div className="overflow-x-auto rounded-xl border border-[#303030]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-[#101D2C] border-b border-[#293746] text-[#A8BBCB] uppercase tracking-wider text-[11px]">
+                <tr className="bg-[#111111] border-b border-[#303030] text-[#A1A1A1] uppercase tracking-wider text-[11px]">
                   <th className="py-3 px-3.5">Role &amp; Organization</th>
                   <th className="py-3 px-3.5">Type</th>
                   <th className="py-3 px-3.5">Applied On</th>
@@ -847,24 +847,24 @@ export default function StudentDashboard() {
                   <th className="py-3 px-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#293746] bg-[#18232F]">
+              <tbody className="divide-y divide-[#303030] bg-[#171717]">
                 {applications.map((app) => {
                   const opp = app.opportunityId || {};
                   const employer = opp.employerId || {};
                   const isWithdrawn = app.status === "WITHDRAWN";
 
                   return (
-                    <tr key={app._id} className="hover:bg-[#1e2a38] transition-colors">
+                    <tr key={app._id} className="hover:bg-[#202020] transition-colors">
                       <td className="py-3.5 px-3.5">
                         <div className="font-bold text-white">{opp.title || "Opportunity"}</div>
-                        <div className="text-[#A8BBCB] text-[11px]">
+                        <div className="text-[#A1A1A1] text-[11px]">
                           {employer.companyName || employer.name || "Partner Organization"}
                         </div>
                       </td>
                       <td className="py-3.5 px-3.5 text-gray-200 font-medium">
                         {opp.type === "APPRENTICESHIP" ? "AEDP Apprenticeship" : opp.type || "Internship"}
                       </td>
-                      <td className="py-3.5 px-3.5 text-[#A8BBCB]">
+                      <td className="py-3.5 px-3.5 text-[#A1A1A1]">
                         {new Date(app.appliedAt || app.createdAt).toLocaleDateString("en-IN", {
                           day: "numeric",
                           month: "short",
@@ -879,7 +879,7 @@ export default function StudentDashboard() {
                           <button
                             type="button"
                             onClick={() => handleDownloadResume(app.resumeId, app.resumeFileName)}
-                            className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] text-[#55D6D0] hover:text-white bg-[#101D2C] hover:bg-[#1f2b3a] border border-teal-500/40 rounded-lg transition-colors font-medium"
+                            className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] text-[#FF7900] hover:text-white bg-[#111111] hover:bg-[#202020] border border-[#FF7900]/30 rounded-lg transition-colors font-medium"
                             title={app.resumeFileName}
                           >
                             <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -888,7 +888,7 @@ export default function StudentDashboard() {
                             <span className="truncate max-w-[80px]">{app.resumeFileName || "Resume"}</span>
                           </button>
                         ) : (
-                          <span className="text-[11px] text-[#A8BBCB] italic">Not uploaded</span>
+                          <span className="text-[11px] text-[#A1A1A1] italic">Not uploaded</span>
                         )}
                       </td>
                       <td className="py-3.5 px-3.5 text-right">
@@ -906,7 +906,7 @@ export default function StudentDashboard() {
                           <button
                             type="button"
                             onClick={() => handleViewOffer(app)}
-                            className="px-3 py-1.5 text-xs font-bold text-white bg-[#FF7900] hover:bg-[#FF8F33] rounded-lg shadow transition-all flex items-center gap-1.5 ml-auto"
+                            className="px-3 py-1.5 text-xs font-bold text-white bg-[#FF7900] hover:bg-[#FF8C24] rounded-lg shadow transition-all flex items-center gap-1.5 ml-auto"
                           >
                             <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -916,7 +916,7 @@ export default function StudentDashboard() {
                         ) : app.status === "ACCEPTED" ? (
                           <span className="text-xs font-bold text-emerald-400">Offer Accepted</span>
                         ) : (
-                          <span className="text-[11px] text-[#A8BBCB]">In Screening</span>
+                          <span className="text-[11px] text-[#A1A1A1]">In Screening</span>
                         )}
                       </td>
                     </tr>
@@ -933,34 +933,34 @@ export default function StudentDashboard() {
         id="hours"
         className={`p-6 rounded-2xl border transition-all duration-200 scroll-mt-20 ${
           activeSection === "hours"
-            ? "bg-[#18232F] border-[#FF7900]/50 ring-1 ring-[#FF7900]/30 shadow-orange-950/20 shadow-xl"
-            : "bg-[#18232F] border-[#293746]"
+            ? "bg-[#171717] border-[#FF7900]/50 ring-1 ring-[#FF7900]/30 shadow-[#FF7900]/5 shadow-xl"
+            : "bg-[#171717] border-[#303030]"
         }`}
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
           <div>
             <h2 className="text-lg font-bold text-white">Log Work Hours & Attendance</h2>
-            <p className="text-xs text-[#A8BBCB]">
+            <p className="text-xs text-[#A1A1A1]">
               Submit daily or weekly verified work hours for industrial supervisor endorsement
             </p>
           </div>
-          <div className="text-xs font-mono text-gray-200 bg-[#101D2C] px-3.5 py-1.5 rounded-xl border border-[#293746] shadow-sm">
-            Total Logged: <strong className="text-[#FF7900]">{stats.totalLoggedHours}h</strong> (Verified: <strong className="text-[#16A99C]">{stats.verifiedHours}h</strong>)
+          <div className="text-xs font-mono text-gray-200 bg-[#111111] px-3.5 py-1.5 rounded-xl border border-[#303030] shadow-sm">
+            Total Logged: <strong className="text-[#FF7900]">{stats.totalLoggedHours}h</strong> (Verified: <strong className="text-[#FF7900]">{stats.verifiedHours}h</strong>)
           </div>
         </div>
 
         {/* Hour Submission Form */}
-        <form onSubmit={handleLogHoursSubmit} className="bg-[#101D2C] border border-[#293746] rounded-xl p-5 mb-6 text-xs space-y-4 shadow-md">
+        <form onSubmit={handleLogHoursSubmit} className="bg-[#111111] border border-[#303030] rounded-xl p-5 mb-6 text-xs space-y-4 shadow-md">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <label className="block uppercase font-bold text-[#A8BBCB] tracking-wider mb-1.5">
+              <label className="block uppercase font-bold text-[#A1A1A1] tracking-wider mb-1.5">
                 Placement Agreement *
               </label>
               <select
                 required
                 value={hourForm.agreementId}
                 onChange={(e) => setHourForm((prev) => ({ ...prev, agreementId: e.target.value }))}
-                className="w-full px-3 py-2 bg-[#18232F] border border-[#293746] rounded-lg text-white focus:outline-none focus:border-[#FF7900] focus:ring-1 focus:ring-[#FF7900]"
+                className="w-full px-3 py-2 bg-[#171717] border border-[#303030] rounded-lg text-white focus:outline-none focus:border-[#FF7900] focus:ring-1 focus:ring-[#FF7900]"
               >
                 {agreements.length === 0 ? (
                   <option value="">No active agreements</option>
@@ -978,7 +978,7 @@ export default function StudentDashboard() {
             </div>
 
             <div>
-              <label className="block uppercase font-bold text-[#A8BBCB] tracking-wider mb-1.5">
+              <label className="block uppercase font-bold text-[#A1A1A1] tracking-wider mb-1.5">
                 Date Worked *
               </label>
               <input
@@ -987,12 +987,12 @@ export default function StudentDashboard() {
                 max={new Date().toISOString().split("T")[0]}
                 value={hourForm.date}
                 onChange={(e) => setHourForm((prev) => ({ ...prev, date: e.target.value }))}
-                className="w-full px-3 py-2 bg-[#18232F] border border-[#293746] rounded-lg text-white focus:outline-none focus:border-[#FF7900] focus:ring-1 focus:ring-[#FF7900]"
+                className="w-full px-3 py-2 bg-[#171717] border border-[#303030] rounded-lg text-white focus:outline-none focus:border-[#FF7900] focus:ring-1 focus:ring-[#FF7900]"
               />
             </div>
 
             <div>
-              <label className="block uppercase font-bold text-[#A8BBCB] tracking-wider mb-1.5">
+              <label className="block uppercase font-bold text-[#A1A1A1] tracking-wider mb-1.5">
                 Hours (Max 24) *
               </label>
               <input
@@ -1003,13 +1003,13 @@ export default function StudentDashboard() {
                 step="0.5"
                 value={hourForm.hours}
                 onChange={(e) => setHourForm((prev) => ({ ...prev, hours: e.target.value }))}
-                className="w-full px-3 py-2 bg-[#18232F] border border-[#293746] rounded-lg text-white focus:outline-none focus:border-[#FF7900] focus:ring-1 focus:ring-[#FF7900]"
+                className="w-full px-3 py-2 bg-[#171717] border border-[#303030] rounded-lg text-white focus:outline-none focus:border-[#FF7900] focus:ring-1 focus:ring-[#FF7900]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block uppercase font-bold text-[#A8BBCB] tracking-wider mb-1.5">
+            <label className="block uppercase font-bold text-[#A1A1A1] tracking-wider mb-1.5">
               Task Description & Learning Deliverables *
             </label>
             <input
@@ -1018,7 +1018,7 @@ export default function StudentDashboard() {
               placeholder="e.g. Implemented REST API endpoint for user profile update and resolved unit test cases."
               value={hourForm.description}
               onChange={(e) => setHourForm((prev) => ({ ...prev, description: e.target.value }))}
-              className="w-full px-3.5 py-2 bg-[#18232F] border border-[#293746] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#FF7900] focus:ring-1 focus:ring-[#FF7900]"
+              className="w-full px-3.5 py-2 bg-[#171717] border border-[#303030] rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-[#FF7900] focus:ring-1 focus:ring-[#FF7900]"
             />
           </div>
 
@@ -1026,7 +1026,7 @@ export default function StudentDashboard() {
             <button
               type="submit"
               disabled={isSubmittingHours || agreements.length === 0}
-              className="px-6 py-2.5 bg-[#FF7900] hover:bg-[#FF8F33] disabled:opacity-50 text-white font-bold rounded-xl shadow-lg transition-all flex items-center gap-2"
+              className="px-6 py-2.5 bg-[#FF7900] hover:bg-[#FF8C24] disabled:opacity-50 text-white font-bold rounded-xl shadow-lg transition-all flex items-center gap-2"
             >
               {isSubmittingHours ? "Logging..." : "Submit Hours"}
             </button>
@@ -1035,17 +1035,17 @@ export default function StudentDashboard() {
 
         {/* Hour Logs Table */}
         {hourLogs.length === 0 ? (
-          <div className="p-8 text-center border border-dashed border-[#293746] rounded-xl text-xs text-[#A8BBCB] bg-[#101D2C]/40">
+          <div className="p-8 text-center border border-dashed border-[#303030] rounded-xl text-xs text-[#A1A1A1] bg-[#111111]/40">
             <p className="font-semibold text-white">No work hours logged yet.</p>
-            <p className="text-[11px] mt-1 text-[#A8BBCB]">
+            <p className="text-[11px] mt-1 text-[#A1A1A1]">
               Submit your first shift using the form above once your agreement is in place.
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto rounded-xl border border-[#293746]">
+          <div className="overflow-x-auto rounded-xl border border-[#303030]">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="bg-[#101D2C] border-b border-[#293746] text-[#A8BBCB] uppercase tracking-wider text-[11px]">
+                <tr className="bg-[#111111] border-b border-[#303030] text-[#A1A1A1] uppercase tracking-wider text-[11px]">
                   <th className="py-2.5 px-3.5">Date</th>
                   <th className="py-2.5 px-3.5">Hours</th>
                   <th className="py-2.5 px-3.5">Description</th>
@@ -1053,16 +1053,16 @@ export default function StudentDashboard() {
                   <th className="py-2.5 px-3.5">Supervisor Verification & Feedback</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#293746] bg-[#18232F]">
+              <tbody className="divide-y divide-[#303030] bg-[#171717]">
                 {hourLogs.map((log) => (
-                  <tr key={log._id} className="hover:bg-[#1e2a38] transition-colors align-top">
+                  <tr key={log._id} className="hover:bg-[#202020] transition-colors align-top">
                     <td className="py-3 px-3.5 text-gray-200 whitespace-nowrap">
                       {new Date(log.date).toLocaleDateString()}
                     </td>
                     <td className="py-3 px-3.5 font-bold text-white whitespace-nowrap">
                       {log.hours} hrs
                     </td>
-                    <td className="py-3 px-3.5 text-[#A8BBCB] max-w-xs break-words">
+                    <td className="py-3 px-3.5 text-[#A1A1A1] max-w-xs break-words">
                       {log.description || "Shift work"}
                     </td>
                     <td className="py-3 px-3.5 whitespace-nowrap">
@@ -1073,7 +1073,7 @@ export default function StudentDashboard() {
                               ? "bg-emerald-950/60 text-emerald-300 border border-emerald-800/60"
                               : log.status === "REJECTED"
                               ? "bg-rose-950/60 text-rose-300 border border-rose-800/60"
-                              : "bg-[#321B10] text-[#FF8F33] border border-[#FF7900]/40"
+                              : "bg-[#FF7900]/15] text-[#FF8C24] border border-[#FF7900]/40"
                           }`}
                         >
                           {log.status}
@@ -1165,22 +1165,22 @@ export default function StudentDashboard() {
         id="credits"
         className={`p-6 rounded-2xl border transition-all duration-200 scroll-mt-20 ${
           activeSection === "credits"
-            ? "bg-[#18232F] border-[#FF7900]/50 ring-1 ring-[#FF7900]/30 shadow-orange-950/20 shadow-xl"
-            : "bg-[#18232F] border-[#293746]"
+            ? "bg-[#171717] border-[#FF7900]/50 ring-1 ring-[#FF7900]/30 shadow-[#FF7900]/5 shadow-xl"
+            : "bg-[#171717] border-[#303030]"
         }`}
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
             <h2 className="text-lg font-bold text-white">NEP Academic Credit Mapping</h2>
-            <p className="text-xs text-[#A8BBCB]">
+            <p className="text-xs text-[#A1A1A1]">
               Conversion of verified industrial training hours into university course credits
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-xs font-mono text-gray-200 bg-[#101D2C] px-3.5 py-1.5 rounded-xl border border-[#293746] shadow-sm">
-              Verified: <strong className="text-[#16A99C]">{stats.verifiedHours}h</strong> / Total Logged: <strong className="text-[#FF7900]">{stats.totalLoggedHours}h</strong>
+            <span className="text-xs font-mono text-gray-200 bg-[#111111] px-3.5 py-1.5 rounded-xl border border-[#303030] shadow-sm">
+              Verified: <strong className="text-[#FF7900]">{stats.verifiedHours}h</strong> / Total Logged: <strong className="text-[#FF7900]">{stats.totalLoggedHours}h</strong>
             </span>
-            <span className="text-xs font-bold px-3 py-1.5 bg-[#321B10] text-[#FF8F33] border border-[#FF7900]/40 rounded-xl shadow-sm">
+            <span className="text-xs font-bold px-3 py-1.5 bg-[#FF7900]/15] text-[#FF8C24] border border-[#FF7900]/40 rounded-xl shadow-sm">
               {stats.creditsEarned} Credits Awarded
             </span>
           </div>
@@ -1232,35 +1232,35 @@ export default function StudentDashboard() {
             const isEligible = stats.verifiedHours >= t.minHours;
 
             return (
-              <div key={t.tier} className="bg-[#101D2C] border border-[#293746] hover:border-[#FF7900]/40 rounded-xl p-4.5 flex flex-col justify-between shadow-md transition-all">
+              <div key={t.tier} className="bg-[#111111] border border-[#303030] hover:border-[#FF7900]/40 rounded-xl p-4.5 flex flex-col justify-between shadow-md transition-all">
                 <div>
                   <div className="flex justify-between items-center">
-                    <span className="text-[11px] text-[#A8BBCB] uppercase font-bold tracking-wider">{t.tier}: {t.minHours}h</span>
+                    <span className="text-[11px] text-[#A1A1A1] uppercase font-bold tracking-wider">{t.tier}: {t.minHours}h</span>
                     {isApproved && (
                       <span className="text-[10px] font-bold text-emerald-300 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-700/60">
                         Awarded ✓
                       </span>
                     )}
                     {isPending && (
-                      <span className="text-[10px] font-bold text-[#FF8F33] bg-[#321B10] px-2 py-0.5 rounded border border-[#FF7900]/40">
+                      <span className="text-[10px] font-bold text-[#FF8C24] bg-[#FF7900]/15] px-2 py-0.5 rounded border border-[#FF7900]/40">
                         In Review
                       </span>
                     )}
                   </div>
                   <p className="text-lg font-extrabold text-white mt-1.5">{t.title}</p>
-                  <p className="text-xs text-[#A8BBCB] mt-1">{t.desc}</p>
+                  <p className="text-xs text-[#A1A1A1] mt-1">{t.desc}</p>
                 </div>
 
                 <div className="mt-4">
-                  <div className="flex justify-between text-[11px] text-[#A8BBCB] mb-1.5 font-medium">
+                  <div className="flex justify-between text-[11px] text-[#A1A1A1] mb-1.5 font-medium">
                     <span>Progress</span>
-                    <span className={isEligible ? "text-[#55D6D0] font-bold" : "text-gray-300"}>
+                    <span className={isEligible ? "text-[#FF7900] font-bold" : "text-gray-300"}>
                       {Math.min(stats.verifiedHours, t.minHours)} / {t.minHours}h
                     </span>
                   </div>
-                  <div className="w-full h-2 bg-[#18232F] rounded-full overflow-hidden mb-3 border border-[#293746]">
+                  <div className="w-full h-2 bg-[#171717] rounded-full overflow-hidden mb-3 border border-[#303030]">
                     <div
-                      className={`h-full transition-all duration-300 ${isEligible ? "bg-gradient-to-r from-[#16A99C] to-[#55D6D0]" : "bg-[#FF7900]"}`}
+                      className={`h-full transition-all duration-300 ${isEligible ? "bg-gradient-to-r from-[#FF7900] to-[#FF7900]" : "bg-[#FF7900]"}`}
                       style={{ width: `${Math.min(100, Math.round((stats.verifiedHours / t.minHours) * 100))}%` }}
                     />
                   </div>
@@ -1277,7 +1277,7 @@ export default function StudentDashboard() {
                     <button
                       type="button"
                       disabled
-                      className="w-full py-2 text-xs font-bold bg-[#321B10] text-[#FF8F33] border border-[#FF7900]/40 rounded-xl cursor-default"
+                      className="w-full py-2 text-xs font-bold bg-[#FF7900]/15] text-[#FF8C24] border border-[#FF7900]/40 rounded-xl cursor-default"
                     >
                       Awaiting Faculty Approval
                     </button>
@@ -1286,7 +1286,7 @@ export default function StudentDashboard() {
                       type="button"
                       disabled={isClaimingCredit || !isEligible || !mappingId}
                       onClick={() => handleClaimCredit(mappingId)}
-                      className="w-full py-2 text-xs font-bold bg-[#FF7900] hover:bg-[#FF8F33] disabled:opacity-40 text-white rounded-xl shadow transition-all disabled:cursor-not-allowed"
+                      className="w-full py-2 text-xs font-bold bg-[#FF7900] hover:bg-[#FF8C24] disabled:opacity-40 text-white rounded-xl shadow transition-all disabled:cursor-not-allowed"
                     >
                       {isEligible ? `Claim ${t.credits} Credits` : `Need ${t.minHours} Verified Hrs`}
                     </button>
@@ -1299,21 +1299,21 @@ export default function StudentDashboard() {
 
         {/* Existing Credit Claims */}
         {creditSummary?.approvals && creditSummary.approvals.length > 0 && (
-          <div className="border-t border-[#293746] pt-4">
-            <h4 className="text-xs uppercase font-bold text-[#A8BBCB] tracking-wider mb-2">
+          <div className="border-t border-[#303030] pt-4">
+            <h4 className="text-xs uppercase font-bold text-[#A1A1A1] tracking-wider mb-2">
               Credit Endorsement History
             </h4>
             <div className="space-y-2">
               {creditSummary.approvals.map((claim) => (
-                <div key={claim._id} className="bg-[#101D2C] border border-[#293746] rounded-xl p-3.5 text-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                <div key={claim._id} className="bg-[#111111] border border-[#303030] rounded-xl p-3.5 text-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="font-bold text-white">{claim.credits} NEP Credits</span>
-                      <span className="text-[11px] text-[#A8BBCB] font-mono">
+                      <span className="text-[11px] text-[#A1A1A1] font-mono">
                         ({claim.creditMappingId?.name || "NEP Academic Scheme"})
                       </span>
                     </div>
-                    <span className="text-[#A8BBCB] block text-[11px] mt-0.5">
+                    <span className="text-[#A1A1A1] block text-[11px] mt-0.5">
                       {claim.status === "APPROVED"
                         ? `Approved by ${claim.approvedBy?.name || "Faculty Mentor"}`
                         : claim.status === "REJECTED"
@@ -1332,7 +1332,7 @@ export default function StudentDashboard() {
                         ? "bg-emerald-950/60 text-emerald-300 border border-emerald-800/60"
                         : claim.status === "REJECTED"
                         ? "bg-rose-950/60 text-rose-300 border border-rose-800/60"
-                        : "bg-[#321B10] text-[#FF8F33] border border-[#FF7900]/40"
+                        : "bg-[#FF7900]/15] text-[#FF8C24] border border-[#FF7900]/40"
                     }`}
                   >
                     {claim.status}
@@ -1349,33 +1349,33 @@ export default function StudentDashboard() {
         id="evaluations"
         className={`p-6 rounded-2xl border transition-all duration-200 scroll-mt-20 ${
           activeSection === "evaluations"
-            ? "bg-[#18232F] border-[#FF7900]/50 ring-1 ring-[#FF7900]/30 shadow-orange-950/20 shadow-xl"
-            : "bg-[#18232F] border-[#293746]"
+            ? "bg-[#171717] border-[#FF7900]/50 ring-1 ring-[#FF7900]/30 shadow-[#FF7900]/5 shadow-xl"
+            : "bg-[#171717] border-[#303030]"
         }`}
       >
         <h2 className="text-lg font-bold text-white mb-1">Supervisor Performance Evaluations</h2>
-        <p className="text-xs text-[#A8BBCB] mb-4">Official workplace assessment rubrics submitted by your industry mentor</p>
+        <p className="text-xs text-[#A1A1A1] mb-4">Official workplace assessment rubrics submitted by your industry mentor</p>
         {evaluations.length === 0 ? (
-          <div className="p-8 text-center border border-dashed border-[#293746] rounded-xl text-xs text-[#A8BBCB] bg-[#101D2C]/40">
+          <div className="p-8 text-center border border-dashed border-[#303030] rounded-xl text-xs text-[#A1A1A1] bg-[#111111]/40">
             <p className="font-semibold text-white">No evaluations submitted yet.</p>
-            <p className="text-[11px] mt-1 text-[#A8BBCB]">
+            <p className="text-[11px] mt-1 text-[#A1A1A1]">
               Evaluations will be recorded by your industry supervisor during mid-term and final reviews.
             </p>
           </div>
         ) : (
           <div className="space-y-3">
             {evaluations.map((ev) => (
-              <div key={ev._id} className="bg-[#101D2C] border border-[#293746] rounded-xl p-4.5 text-xs shadow-md">
+              <div key={ev._id} className="bg-[#111111] border border-[#303030] rounded-xl p-4.5 text-xs shadow-md">
                 <div className="flex justify-between items-center mb-2">
                   <span className="font-bold text-white text-sm">
-                    Score: <strong className="text-[#16A99C] text-base">{ev.score}/100</strong>
+                    Score: <strong className="text-[#FF7900] text-base">{ev.score}/100</strong>
                   </span>
-                  <span className="text-[#A8BBCB] text-[11px]">
+                  <span className="text-[#A1A1A1] text-[11px]">
                     Evaluator: {ev.evaluatorId?.name || "Supervisor"}
                   </span>
                 </div>
                 {ev.remarks && (
-                  <p className="text-gray-200 bg-[#18232F] p-3 rounded-lg border border-[#293746]">
+                  <p className="text-gray-200 bg-[#171717] p-3 rounded-lg border border-[#303030]">
                     &ldquo;{ev.remarks}&rdquo;
                   </p>
                 )}
@@ -1390,33 +1390,33 @@ export default function StudentDashboard() {
         id="certificates"
         className={`p-6 rounded-2xl border transition-all duration-200 scroll-mt-20 ${
           activeSection === "certificates"
-            ? "bg-[#18232F] border-[#FF7900]/50 ring-1 ring-[#FF7900]/30 shadow-orange-950/20 shadow-xl"
-            : "bg-[#18232F] border-[#293746]"
+            ? "bg-[#171717] border-[#FF7900]/50 ring-1 ring-[#FF7900]/30 shadow-[#FF7900]/5 shadow-xl"
+            : "bg-[#171717] border-[#303030]"
         }`}
       >
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 mb-4">
           <div>
             <h2 className="text-lg font-bold text-white flex items-center gap-2">
               <span>My Official Certificates</span>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#321B10] text-[#FF8F33] border border-[#FF7900]/40">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#FF7900]/15] text-[#FF8C24] border border-[#FF7900]/40">
                 {certificates.length} Issued
               </span>
             </h2>
-            <p className="text-xs text-[#A8BBCB] mt-0.5">
+            <p className="text-xs text-[#A1A1A1] mt-0.5">
               Verified certificates of internship completion with digital verification QR codes
             </p>
           </div>
         </div>
 
         {certificates.length === 0 ? (
-          <div className="p-8 text-center border border-dashed border-[#293746] rounded-xl text-xs text-[#A8BBCB] bg-[#101D2C]/40">
-            <div className="w-12 h-12 rounded-full bg-[#101D2C] border border-[#293746] flex items-center justify-center mx-auto mb-3 text-teal-400">
+          <div className="p-8 text-center border border-dashed border-[#303030] rounded-xl text-xs text-[#A1A1A1] bg-[#111111]/40">
+            <div className="w-12 h-12 rounded-full bg-[#111111] border border-[#303030] flex items-center justify-center mx-auto mb-3 text-[#FF7900]">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z" />
               </svg>
             </div>
             <p className="font-semibold text-white">No Certificate Issued Yet</p>
-            <p className="text-[11px] mt-1 text-[#A8BBCB] max-w-md mx-auto">
+            <p className="text-[11px] mt-1 text-[#A1A1A1] max-w-md mx-auto">
               Your official Certificate of Internship Completion will become available here once your tripartite agreement is executed, minimum 60 working hours are verified, and your supervisor submits the final evaluation.
             </p>
           </div>
@@ -1427,11 +1427,11 @@ export default function StudentDashboard() {
               return (
                 <div
                   key={cert._id}
-                  className="p-5 rounded-xl bg-[#101D2C] border border-[#293746] hover:border-[#FF7900]/50 transition-all flex flex-col justify-between shadow-lg"
+                  className="p-5 rounded-xl bg-[#111111] border border-[#303030] hover:border-[#FF7900]/50 transition-all flex flex-col justify-between shadow-lg"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="font-mono text-xs font-bold text-[#55D6D0] bg-[#18232F] px-2.5 py-1 rounded-lg border border-[#293746]">
+                      <span className="font-mono text-xs font-bold text-[#FF7900] bg-[#171717] px-2.5 py-1 rounded-lg border border-[#303030]">
                         {cert.certificateNumber}
                       </span>
                       <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-950/60 text-emerald-300 border border-emerald-700/50">
@@ -1442,35 +1442,35 @@ export default function StudentDashboard() {
                     <h3 className="text-base font-bold text-white mt-2">
                       {meta.internshipTitle || "Internship Program"}
                     </h3>
-                    <p className="text-xs text-[#55D6D0] font-medium">
+                    <p className="text-xs text-[#FF7900] font-medium">
                       {meta.employerName || "Industry Partner"}
                     </p>
 
-                    <div className="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-[#293746]/80 text-center">
+                    <div className="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-[#303030]/80 text-center">
                       <div>
-                        <span className="text-[10px] uppercase text-[#A8BBCB] block">Hours</span>
+                        <span className="text-[10px] uppercase text-[#A1A1A1] block">Hours</span>
                         <span className="text-sm font-bold text-white">{meta.totalHoursVerified || 0} hrs</span>
                       </div>
                       <div>
-                        <span className="text-[10px] uppercase text-[#A8BBCB] block">Credits</span>
+                        <span className="text-[10px] uppercase text-[#A1A1A1] block">Credits</span>
                         <span className="text-sm font-bold text-[#FF7900]">{meta.creditsEarned || 0} Cr</span>
                       </div>
                       <div>
-                        <span className="text-[10px] uppercase text-[#A8BBCB] block">Rating</span>
-                        <span className="text-sm font-bold text-[#55D6D0]">{meta.evaluationScore > 0 ? `${meta.evaluationScore}/100` : "Pass"}</span>
+                        <span className="text-[10px] uppercase text-[#A1A1A1] block">Rating</span>
+                        <span className="text-sm font-bold text-[#FF7900]">{meta.evaluationScore > 0 ? `${meta.evaluationScore}/100` : "Pass"}</span>
                       </div>
                     </div>
 
-                    <p className="text-[11px] text-[#A8BBCB] mt-3">
+                    <p className="text-[11px] text-[#A1A1A1] mt-3">
                       Issued On: <span className="text-gray-300 font-medium">{new Date(cert.issuedAt || cert.createdAt).toLocaleDateString()}</span>
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-[#293746]">
+                  <div className="flex flex-wrap items-center gap-2 mt-4 pt-3 border-t border-[#303030]">
                     <button
                       type="button"
                       onClick={() => handleDownloadCertificate(cert.certificateNumber)}
-                      className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#FF7900] hover:bg-[#FF8F33] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-lg"
+                      className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#FF7900] hover:bg-[#FF8C24] text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shadow-lg"
                     >
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -1482,7 +1482,7 @@ export default function StudentDashboard() {
                       href={`/verify-certificate/${cert.certificateNumber}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-2.5 rounded-xl bg-[#18232F] hover:bg-[#202e3e] border border-teal-500/40 text-xs font-semibold text-[#55D6D0] hover:text-white transition"
+                      className="px-3 py-2.5 rounded-xl bg-[#171717] hover:bg-[#202020] border border-[#FF7900]/30 text-xs font-semibold text-[#FF7900] hover:text-white transition"
                     >
                       Verify
                     </a>
@@ -1490,7 +1490,7 @@ export default function StudentDashboard() {
                     <button
                       type="button"
                       onClick={() => setQrModal(cert)}
-                      className="px-2.5 py-2.5 rounded-xl bg-[#18232F] hover:bg-[#202e3e] border border-[#FF7900]/30 text-[#FF8F33] hover:text-white transition text-xs font-medium"
+                      className="px-2.5 py-2.5 rounded-xl bg-[#171717] hover:bg-[#202020] border border-[#FF7900]/30 text-[#FF8C24] hover:text-white transition text-xs font-medium"
                       title="View QR Code Details"
                     >
                       QR Code
@@ -1518,18 +1518,18 @@ export default function StudentDashboard() {
       {/* Offer Review Modal */}
       {offerModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-          <div className="relative w-full max-w-lg bg-[#18232F] border border-[#293746] rounded-2xl shadow-2xl overflow-hidden">
+          <div className="relative w-full max-w-lg bg-[#171717] border border-[#303030] rounded-2xl shadow-2xl overflow-hidden">
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[#293746] bg-gradient-to-r from-[#18232F] via-[#1c2430] to-[#251b14]">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[#303030] bg-gradient-to-r from-[#171717] via-[#141414] to-[#1e1610]">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#321B10] border border-[#FF7900]/40 flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-[#FF7900]/15] border border-[#FF7900]/40 flex items-center justify-center">
                   <svg className="w-5 h-5 text-[#FF7900]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
                 </div>
                 <div>
                   <h2 className="text-base font-bold text-white">Placement Offer</h2>
-                  <p className="text-[11px] text-[#A8BBCB]">Review the terms before accepting or declining</p>
+                  <p className="text-[11px] text-[#A1A1A1]">Review the terms before accepting or declining</p>
                 </div>
               </div>
               <button
@@ -1549,10 +1549,10 @@ export default function StudentDashboard() {
               {offerLoading ? (
                 <div className="py-10 flex flex-col items-center gap-3 text-gray-400">
                   <div className="w-7 h-7 border-2 border-[#FF7900] border-t-transparent rounded-full animate-spin" />
-                  <span className="text-xs text-[#A8BBCB]">Loading offer details…</span>
+                  <span className="text-xs text-[#A1A1A1]">Loading offer details…</span>
                 </div>
               ) : !offerModal.offer ? (
-                <div className="py-8 text-center text-sm text-[#A8BBCB]">
+                <div className="py-8 text-center text-sm text-[#A1A1A1]">
                   No offer document found for this application.
                 </div>
               ) : (
@@ -1620,8 +1620,8 @@ export default function StudentDashboard() {
                     ]
                       .filter(Boolean)
                       .map(({ label, value }) => (
-                        <div key={label} className="flex justify-between gap-4 border-b border-[#293746] pb-2 last:border-0 last:pb-0">
-                          <dt className="text-[#A8BBCB] text-xs uppercase tracking-wider font-semibold w-28 shrink-0">{label}</dt>
+                        <div key={label} className="flex justify-between gap-4 border-b border-[#303030] pb-2 last:border-0 last:pb-0">
+                          <dt className="text-[#A1A1A1] text-xs uppercase tracking-wider font-semibold w-28 shrink-0">{label}</dt>
                           <dd className="text-white text-right font-medium">{value}</dd>
                         </div>
                       ))}
@@ -1629,7 +1629,7 @@ export default function StudentDashboard() {
 
                   {/* Info note */}
                   {offerModal.offer.status === "PENDING" && (
-                    <p className="text-[11px] text-[#FF8F33] bg-[#321B10] border border-[#FF7900]/40 rounded-xl px-3.5 py-2.5">
+                    <p className="text-[11px] text-[#FF8C24] bg-[#FF7900]/15] border border-[#FF7900]/40 rounded-xl px-3.5 py-2.5">
                       Accepting this offer will initiate a tripartite placement agreement between you, the employer, and the institution.
                     </p>
                   )}
@@ -1639,7 +1639,7 @@ export default function StudentDashboard() {
 
             {/* Footer actions */}
             {!offerLoading && offerModal.offer && offerModal.offer.status === "PENDING" && (
-              <div className="px-6 py-4 border-t border-[#293746] flex flex-col sm:flex-row gap-3 justify-end">
+              <div className="px-6 py-4 border-t border-[#303030] flex flex-col sm:flex-row gap-3 justify-end">
                 <button
                   type="button"
                   onClick={() => handleDeclineOffer(offerModal.application._id)}
@@ -1659,7 +1659,7 @@ export default function StudentDashboard() {
                   type="button"
                   onClick={() => handleAcceptOffer(offerModal.application._id)}
                   disabled={offerActionLoading}
-                  className="px-5 py-2 text-xs font-bold text-white bg-[#FF7900] hover:bg-[#FF8F33] rounded-xl shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5"
+                  className="px-5 py-2 text-xs font-bold text-white bg-[#FF7900] hover:bg-[#FF8C24] rounded-xl shadow-lg transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-1.5"
                 >
                   {offerActionLoading ? (
                     <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin inline-block" />
@@ -1679,7 +1679,7 @@ export default function StudentDashboard() {
       {/* QR Code Verification Modal */}
       {qrModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-          <div className="relative w-full max-w-sm bg-[#18232F] border border-[#293746] rounded-2xl p-6 shadow-2xl text-center">
+          <div className="relative w-full max-w-sm bg-[#171717] border border-[#303030] rounded-2xl p-6 shadow-2xl text-center">
             <button
               type="button"
               onClick={() => setQrModal(null)}
@@ -1689,13 +1689,13 @@ export default function StudentDashboard() {
               ✕
             </button>
 
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#55D6D0] block mb-1">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-[#FF7900] block mb-1">
               DIGITAL VERIFICATION QR
             </span>
             <h3 className="text-base font-extrabold text-white mb-1">
               {qrModal.metadata?.internshipTitle || "Internship Certificate"}
             </h3>
-            <p className="text-xs font-mono text-teal-400 mb-4">
+            <p className="text-xs font-mono text-[#FF7900] mb-4">
               {qrModal.certificateNumber}
             </p>
 
@@ -1713,7 +1713,7 @@ export default function StudentDashboard() {
               />
             </div>
 
-            <p className="text-[11px] text-[#A8BBCB] mb-4">
+            <p className="text-[11px] text-[#A1A1A1] mb-4">
               Anyone scanning this code can instantly verify this credential on the WorkLedger public registry.
             </p>
 
@@ -1722,14 +1722,14 @@ export default function StudentDashboard() {
                 href={`/verify-certificate/${qrModal.certificateNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2.5 rounded-xl bg-[#FF7900] hover:bg-[#FF8F33] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-lg"
+                className="px-4 py-2.5 rounded-xl bg-[#FF7900] hover:bg-[#FF8C24] text-white text-xs font-bold transition flex items-center gap-1.5 shadow-lg"
               >
                 Open Verification Page ↗
               </a>
               <button
                 type="button"
                 onClick={() => setQrModal(null)}
-                className="px-4 py-2.5 rounded-xl bg-[#101D2C] hover:bg-[#18232F] border border-[#293746] text-xs font-semibold text-[#A8BBCB] hover:text-white transition"
+                className="px-4 py-2.5 rounded-xl bg-[#111111] hover:bg-[#202020] border border-[#303030] text-xs font-semibold text-[#A1A1A1] hover:text-white transition"
               >
                 Close
               </button>

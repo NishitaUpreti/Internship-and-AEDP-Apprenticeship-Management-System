@@ -284,14 +284,14 @@ export default function AdminDashboard() {
       {/* Dynamic Welcome Banner tailored to Role */}
       <div
         id="dashboard"
-        className={`p-6 rounded-2xl bg-gradient-to-r from-[#1c2229] to-[#161a1e] border shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-mt-20 transition-all ${
+        className={`p-6 rounded-2xl bg-gradient-to-r from-[#171717] to-[#111111] border shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-mt-20 transition-all ${
           activeSection === "" || activeSection === "dashboard"
             ? "border-orange-500/30 ring-1 ring-orange-500/20"
             : "border-gray-800"
         }`}
       >
         <div>
-          <span className={`text-xs uppercase font-bold tracking-wider ${role === "HOD" ? "text-purple-400" : role === "DEAN" ? "text-cyan-400" : "text-rose-400"}`}>
+          <span className={`text-xs uppercase font-bold tracking-wider ${role === "HOD" ? "text-purple-400" : role === "DEAN" ? "text-[#FF7900]" : "text-rose-400"}`}>
             {role === "HOD"
               ? `Department Head Office: ${user?.department || "Academic Department"}`
               : role === "DEAN"
@@ -309,8 +309,8 @@ export default function AdminDashboard() {
             <span>Department: <span className="text-gray-200">{user?.department || "Central Administration"}</span></span>
           </p>
         </div>
-        <div className={`px-3.5 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${role === "HOD" ? "bg-purple-950/60 border-purple-800 text-purple-300" : role === "DEAN" ? "bg-cyan-950/60 border-cyan-800 text-cyan-300" : "bg-rose-950/60 border-rose-800 text-rose-300"}`}>
-          <span className={`w-2 h-2 rounded-full animate-pulse ${role === "HOD" ? "bg-purple-400" : role === "DEAN" ? "bg-cyan-400" : "bg-rose-400"}`}></span>
+        <div className={`px-3.5 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${role === "HOD" ? "bg-purple-950/60 border-purple-800 text-purple-300" : role === "DEAN" ? "bg-blue-950/60 border-blue-800 text-blue-300" : "bg-rose-950/60 border-rose-800 text-rose-300"}`}>
+          <span className={`w-2 h-2 rounded-full animate-pulse ${role === "HOD" ? "bg-purple-400" : role === "DEAN" ? "bg-[#FF7900]" : "bg-rose-400"}`}></span>
           {role === "HOD" ? "Department Oversight: ACTIVE" : role === "DEAN" ? "Executive Governance: ACTIVE" : "System Control: ACTIVE"}
         </div>
       </div>
@@ -464,7 +464,7 @@ export default function AdminDashboard() {
                 <select
                   value={requestStatusFilter}
                   onChange={(e) => setRequestStatusFilter(e.target.value)}
-                  className="bg-[#14181d] border border-gray-700 text-white rounded px-2.5 py-1 text-xs"
+                  className="bg-[#111111] border border-[#303030] text-white rounded px-2.5 py-1 text-xs"
                 >
                   <option value="PENDING">Pending Only</option>
                   <option value="ALL">All Requests</option>
@@ -494,7 +494,7 @@ export default function AdminDashboard() {
                   return (
                     <table className="w-full text-left text-xs border-collapse">
                       <thead>
-                        <tr className="border-b border-[#262e38] text-gray-400 uppercase tracking-wider text-[11px]">
+                        <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
                           <th className="py-2.5 px-3">Company Name</th>
                           <th className="py-2.5 px-3">Contact Person</th>
                           <th className="py-2.5 px-3">Official Email / Phone</th>
@@ -504,7 +504,7 @@ export default function AdminDashboard() {
                           <th className="py-2.5 px-3 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#262e38]">
+                      <tbody className="divide-y divide-[#303030]">
                         {filtered.map((req) => (
                           <tr key={req._id} className="hover:bg-[#1f242c] transition-colors">
                             <td className="py-2.5 px-3 font-semibold text-white">
@@ -514,7 +514,7 @@ export default function AdminDashboard() {
                                   href={req.website}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="block text-[10px] text-teal-400 hover:underline truncate max-w-xs"
+                                  className="block text-[10px] text-[#FF7900] hover:underline truncate max-w-xs"
                                 >
                                   {req.website}
                                 </a>
@@ -564,7 +564,7 @@ export default function AdminDashboard() {
                                     type="button"
                                     disabled={isProcessingRequest}
                                     onClick={() => handleRejectAccessRequest(req._id, req.officialEmail)}
-                                    className="px-2 py-1 rounded text-[10px] font-semibold bg-gray-800 hover:bg-rose-950 hover:text-rose-300 text-gray-300 border border-gray-700 cursor-pointer transition"
+                                    className="px-2 py-1 rounded text-[10px] font-semibold bg-gray-800 hover:bg-rose-950 hover:text-rose-300 text-gray-300 border border-[#303030] cursor-pointer transition"
                                   >
                                     Reject
                                   </button>
@@ -604,7 +604,7 @@ export default function AdminDashboard() {
                   return (
                     <table className="w-full text-left text-xs border-collapse">
                       <thead>
-                        <tr className="border-b border-[#262e38] text-gray-400 uppercase tracking-wider text-[11px]">
+                        <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
                           <th className="py-2.5 px-3">Applicant Name</th>
                           <th className="py-2.5 px-3">Institutional Email</th>
                           <th className="py-2.5 px-3">Requested Role</th>
@@ -615,7 +615,7 @@ export default function AdminDashboard() {
                           <th className="py-2.5 px-3 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#262e38]">
+                      <tbody className="divide-y divide-[#303030]">
                         {filtered.map((req) => (
                           <tr key={req._id} className="hover:bg-[#1f242c] transition-colors">
                             <td className="py-2.5 px-3 font-semibold text-white">{req.fullName}</td>
@@ -670,7 +670,7 @@ export default function AdminDashboard() {
                                     type="button"
                                     disabled={isProcessingRequest}
                                     onClick={() => handleRejectAccessRequest(req._id, req.institutionalEmail)}
-                                    className="px-2 py-1 rounded text-[10px] font-semibold bg-gray-800 hover:bg-rose-950 hover:text-rose-300 text-gray-300 border border-gray-700 cursor-pointer transition"
+                                    className="px-2 py-1 rounded text-[10px] font-semibold bg-gray-800 hover:bg-rose-950 hover:text-rose-300 text-gray-300 border border-[#303030] cursor-pointer transition"
                                   >
                                     Reject
                                   </button>
@@ -710,12 +710,12 @@ export default function AdminDashboard() {
                   placeholder="Search user..."
                   value={userSearch}
                   onChange={(e) => setUserSearch(e.target.value)}
-                  className="bg-[#14181d] border border-gray-700 text-white rounded px-2.5 py-1 text-xs"
+                  className="bg-[#111111] border border-[#303030] text-white rounded px-2.5 py-1 text-xs"
                 />
                 <select
                   value={userRoleFilter}
                   onChange={(e) => setUserRoleFilter(e.target.value)}
-                  className="bg-[#14181d] border border-gray-700 text-white rounded px-2 py-1 text-xs"
+                  className="bg-[#111111] border border-[#303030] text-white rounded px-2 py-1 text-xs"
                 >
                   <option value="">All Roles</option>
                   <option value="STUDENT">Student</option>
@@ -734,7 +734,7 @@ export default function AdminDashboard() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#262e38] text-gray-400 uppercase tracking-wider text-[11px]">
+                  <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
                     <th className="py-2.5 px-3">Name</th>
                     <th className="py-2.5 px-3">Email</th>
                     <th className="py-2.5 px-3">Role</th>
@@ -743,13 +743,13 @@ export default function AdminDashboard() {
                     <th className="py-2.5 px-3">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#262e38]">
+                <tbody className="divide-y divide-[#303030]">
                   {filteredUsers.map((u) => (
                     <tr key={u._id} className="hover:bg-[#1f242c] transition-colors">
                       <td className="py-2.5 px-3 font-semibold text-white">{u.name}</td>
                       <td className="py-2.5 px-3 text-gray-300 font-mono text-[11px]">{u.email}</td>
                       <td className="py-2.5 px-3">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#14181d] border border-gray-700 text-gray-300">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#111111] border border-[#303030] text-gray-300">
                           {u.role}
                         </span>
                       </td>
@@ -767,7 +767,7 @@ export default function AdminDashboard() {
                               e.stopPropagation();
                               handleToggleUserStatus(u._id, u.isActive !== false);
                             }}
-                            className="px-2 py-1 rounded text-[10px] font-semibold bg-gray-800 hover:bg-gray-700 text-gray-300 border border-gray-700 cursor-pointer"
+                            className="px-2 py-1 rounded text-[10px] font-semibold bg-gray-800 hover:bg-gray-700 text-gray-300 border border-[#303030] cursor-pointer"
                           >
                             {u.isActive !== false ? "Deactivate" : "Activate"}
                           </button>
@@ -800,7 +800,7 @@ export default function AdminDashboard() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#262e38] text-gray-400 uppercase tracking-wider text-[11px]">
+                  <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
                     <th className="py-2.5 px-3">Timestamp</th>
                     <th className="py-2.5 px-3">Actor</th>
                     <th className="py-2.5 px-3">Action</th>
@@ -808,7 +808,7 @@ export default function AdminDashboard() {
                     <th className="py-2.5 px-3">Details</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#262e38]">
+                <tbody className="divide-y divide-[#303030]">
                   {auditLogs.map((log) => (
                     <tr key={log._id} className="hover:bg-[#1f242c] transition-colors">
                       <td className="py-2.5 px-3 text-gray-400 font-mono text-[10px]">
@@ -854,7 +854,7 @@ export default function AdminDashboard() {
                     type="text"
                     value={settings.academicYear || ""}
                     onChange={(e) => setSettings({ ...settings, academicYear: e.target.value })}
-                    className="w-full bg-[#14181d] border border-gray-700 text-white rounded px-3 py-2 text-xs"
+                    className="w-full bg-[#111111] border border-[#303030] text-white rounded px-3 py-2 text-xs"
                   />
                 </div>
                 <div>
@@ -863,7 +863,7 @@ export default function AdminDashboard() {
                     type="text"
                     value={settings.currentTerm || ""}
                     onChange={(e) => setSettings({ ...settings, currentTerm: e.target.value })}
-                    className="w-full bg-[#14181d] border border-gray-700 text-white rounded px-3 py-2 text-xs"
+                    className="w-full bg-[#111111] border border-[#303030] text-white rounded px-3 py-2 text-xs"
                   />
                 </div>
               </div>
@@ -874,7 +874,7 @@ export default function AdminDashboard() {
                     type="checkbox"
                     checked={settings.allowStudentSelfRegistration || false}
                     onChange={(e) => setSettings({ ...settings, allowStudentSelfRegistration: e.target.checked })}
-                    className="rounded bg-[#14181d] border-gray-700 text-rose-500"
+                    className="rounded bg-[#111111] border-[#303030] text-rose-500"
                   />
                   <span className="text-gray-300">Allow Student Self-Registration via Institutional Email</span>
                 </label>
@@ -883,7 +883,7 @@ export default function AdminDashboard() {
                     type="checkbox"
                     checked={settings.autoAssignFacultySupervisors || false}
                     onChange={(e) => setSettings({ ...settings, autoAssignFacultySupervisors: e.target.checked })}
-                    className="rounded bg-[#14181d] border-gray-700 text-rose-500"
+                    className="rounded bg-[#111111] border-[#303030] text-rose-500"
                   />
                   <span className="text-gray-300">Enable Automated Faculty Supervisor Balancing</span>
                 </label>
@@ -921,14 +921,14 @@ export default function AdminDashboard() {
             </div>
 
             {pendingCredits.length === 0 ? (
-              <div className="p-8 text-center border border-dashed border-gray-700/80 rounded-xl text-xs text-gray-400">
+              <div className="p-8 text-center border border-dashed border-[#303030]/80 rounded-xl text-xs text-gray-400">
                 No credit approval requests currently pending for {user?.department}.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-[#262e38] text-gray-400 uppercase tracking-wider text-[11px]">
+                    <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
                       <th className="py-2.5 px-3">Student</th>
                       <th className="py-2.5 px-3">Scheme Tier</th>
                       <th className="py-2.5 px-3">Verified Hours</th>
@@ -937,7 +937,7 @@ export default function AdminDashboard() {
                       <th className="py-2.5 px-3">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#262e38]">
+                  <tbody className="divide-y divide-[#303030]">
                     {pendingCredits.map((c) => (
                       <tr key={c._id} className="hover:bg-[#1f242c] transition-colors">
                         <td className="py-2.5 px-3">
@@ -947,7 +947,7 @@ export default function AdminDashboard() {
                         <td className="py-2.5 px-3 text-gray-300">
                           {c.creditMappingId?.name || "NEP Apprenticeship Tier"}
                         </td>
-                        <td className="py-2.5 px-3 font-mono text-cyan-400">
+                        <td className="py-2.5 px-3 font-mono text-[#FF7900]">
                           {c.verifiedHours ?? "—"} hrs
                         </td>
                         <td className="py-2.5 px-3 font-bold text-emerald-400">
@@ -1007,7 +1007,7 @@ export default function AdminDashboard() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {facultyList.map((fac) => (
-                <div key={fac._id} className="p-4 rounded-xl bg-[#14181d] border border-[#262e38]">
+                <div key={fac._id} className="p-4 rounded-xl bg-[#111111] border border-[#303030]">
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-white text-sm">{fac.name}</span>
                     <span className="text-[10px] px-2 py-0.5 rounded bg-gray-800 text-gray-300 font-mono">{fac.universityId}</span>
@@ -1036,15 +1036,15 @@ export default function AdminDashboard() {
             <p className="text-xs text-gray-400 mb-4">Evaluation and credit transfer progress for {user?.department}</p>
             {report && (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-                <div className="bg-[#14181d] p-4 rounded-xl border border-[#262e38]">
+                <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
                   <span className="text-gray-400 block mb-1">Total Verified Student Hours</span>
-                  <span className="text-xl font-bold text-cyan-400">{report.totalVerifiedHours} hrs</span>
+                  <span className="text-xl font-bold text-[#FF7900]">{report.totalVerifiedHours} hrs</span>
                 </div>
-                <div className="bg-[#14181d] p-4 rounded-xl border border-[#262e38]">
+                <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
                   <span className="text-gray-400 block mb-1">Academic Credits Awarded</span>
                   <span className="text-xl font-bold text-emerald-400">{report.approvedCredits} Cr</span>
                 </div>
-                <div className="bg-[#14181d] p-4 rounded-xl border border-[#262e38]">
+                <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
                   <span className="text-gray-400 block mb-1">Accreditation Status</span>
                   <span className="text-xl font-bold text-white">{report.complianceStatus}</span>
                 </div>
@@ -1072,7 +1072,7 @@ export default function AdminDashboard() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#262e38] text-gray-400 uppercase tracking-wider text-[11px]">
+                  <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
                     <th className="py-2.5 px-3">Department</th>
                     <th className="py-2.5 px-3">Total Students</th>
                     <th className="py-2.5 px-3">Placed Students</th>
@@ -1081,14 +1081,14 @@ export default function AdminDashboard() {
                     <th className="py-2.5 px-3">Credits Awarded</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#262e38]">
+                <tbody className="divide-y divide-[#303030]">
                   {analytics.map((d) => (
                     <tr key={d.department} className="hover:bg-[#1f242c] transition-colors">
                       <td className="py-2.5 px-3 font-semibold text-white">{d.department}</td>
                       <td className="py-2.5 px-3 text-gray-300 font-mono">{d.totalStudents}</td>
                       <td className="py-2.5 px-3 text-orange-400 font-mono">{d.placedStudents}</td>
                       <td className="py-2.5 px-3 font-bold text-emerald-400">{d.placementRate}</td>
-                      <td className="py-2.5 px-3 font-mono text-cyan-400">{d.verifiedHours} hrs</td>
+                      <td className="py-2.5 px-3 font-mono text-[#FF7900]">{d.verifiedHours} hrs</td>
                       <td className="py-2.5 px-3 font-bold text-purple-400">{d.creditsAwarded} Cr</td>
                     </tr>
                   ))}
@@ -1112,25 +1112,25 @@ export default function AdminDashboard() {
             {report && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
-                  <div className="bg-[#14181d] p-4 rounded-xl border border-[#262e38]">
+                  <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
                     <span className="text-gray-400 block mb-1">Total Verified Student Hours</span>
-                    <span className="text-xl font-bold text-cyan-400">{report.totalVerifiedHours} hrs</span>
+                    <span className="text-xl font-bold text-[#FF7900]">{report.totalVerifiedHours} hrs</span>
                   </div>
-                  <div className="bg-[#14181d] p-4 rounded-xl border border-[#262e38]">
+                  <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
                     <span className="text-gray-400 block mb-1">Total Credits Awarded</span>
                     <span className="text-xl font-bold text-emerald-400">{report.approvedCredits} Credits</span>
                   </div>
-                  <div className="bg-[#14181d] p-4 rounded-xl border border-[#262e38]">
+                  <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
                     <span className="text-gray-400 block mb-1">Executed Agreements</span>
                     <span className="text-xl font-bold text-orange-400">{report.executedAgreements}</span>
                   </div>
-                  <div className="bg-[#14181d] p-4 rounded-xl border border-[#262e38]">
+                  <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
                     <span className="text-gray-400 block mb-1">Avg Industry Evaluation</span>
                     <span className="text-xl font-bold text-purple-400">{report.averagePerformanceScore} / 100</span>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#14181d] border border-[#262e38]">
+                <div className="p-4 rounded-xl bg-[#111111] border border-[#303030]">
                   <h3 className="text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">NEP Credit Distribution</h3>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                     <div className="p-3 rounded-lg bg-[#181c22] border border-gray-800">
@@ -1166,14 +1166,14 @@ export default function AdminDashboard() {
           >
             <h2 className="text-base font-bold text-white mb-1">Academic Office & Regulatory Governance</h2>
             <p className="text-xs text-gray-400 mb-4">Dean-level oversight of university apprenticeship policy and curricular integration</p>
-            <div className="p-4 rounded-xl bg-[#14181d] border border-[#262e38] text-xs space-y-2">
+            <div className="p-4 rounded-xl bg-[#111111] border border-[#303030] text-xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-gray-300">NEP 2020 Curricular Alignment:</span>
                 <span className="text-emerald-400 font-bold">100% Fully Compliant</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-gray-300">Tripartite Contract Authorization:</span>
-                <span className="text-cyan-400 font-bold">Active & Enforced</span>
+                <span className="text-[#FF7900] font-bold">Active & Enforced</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-gray-300">Academic Bank of Credits (ABC) Transfer:</span>
@@ -1207,14 +1207,14 @@ export default function AdminDashboard() {
           </div>
 
           {placements.length === 0 ? (
-            <div className="p-8 text-center border border-dashed border-gray-700/80 rounded-xl text-xs text-gray-400">
+            <div className="p-8 text-center border border-dashed border-[#303030]/80 rounded-xl text-xs text-gray-400">
               No placement records available.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#262e38] text-gray-400 uppercase tracking-wider text-[11px]">
+                  <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
                     <th className="py-2.5 px-3">Student</th>
                     <th className="py-2.5 px-3">Employer</th>
                     <th className="py-2.5 px-3">Faculty Mentor</th>
@@ -1224,7 +1224,7 @@ export default function AdminDashboard() {
                     <th className="py-2.5 px-3">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#262e38]">
+                <tbody className="divide-y divide-[#303030]">
                   {placements.map((p) => (
                     <tr key={p._id} className="hover:bg-[#1f242c] transition-colors">
                       <td className="py-2.5 px-3">
@@ -1237,7 +1237,7 @@ export default function AdminDashboard() {
                       <td className="py-2.5 px-3 text-gray-300">
                         {p.facultySupervisorId?.name || <span className="text-rose-400 font-semibold">Unassigned</span>}
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-cyan-400">
+                      <td className="py-2.5 px-3 font-mono text-[#FF7900]">
                         {p.verifiedHours ?? 0} hrs
                       </td>
                       <td className="py-2.5 px-3 font-semibold text-emerald-400">

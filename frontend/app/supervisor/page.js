@@ -245,7 +245,7 @@ export default function SupervisorDashboard() {
       {/* Welcome Banner */}
       <div
         id="dashboard"
-        className={`p-6 rounded-2xl bg-gradient-to-r from-[#1c2229] to-[#161a1e] border shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-mt-20 transition-all ${
+        className={`p-6 rounded-2xl bg-gradient-to-r from-[#171717] to-[#111111] border shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-mt-20 transition-all ${
           activeSection === "" || activeSection === "dashboard"
             ? "border-orange-500/30 ring-1 ring-orange-500/20"
             : "border-gray-800"
@@ -284,7 +284,7 @@ export default function SupervisorDashboard() {
               navigateToSection("students");
             }
           }}
-          className="p-4 rounded-xl bg-[#181c22] border border-gray-800 hover:border-orange-500/40 hover:bg-[#1a2027] transition-all cursor-pointer select-none"
+          className="p-4 rounded-xl bg-[#181c22] border border-gray-800 hover:border-orange-500/40 hover:bg-[#202020] transition-all cursor-pointer select-none"
         >
           <span className="text-[11px] text-gray-400 font-medium uppercase tracking-wider block">Assigned Mentees</span>
           <p className="text-2xl font-bold text-purple-400 mt-1">{assignedStudents.length}</p>
@@ -300,7 +300,7 @@ export default function SupervisorDashboard() {
               navigateToSection("hours");
             }
           }}
-          className="p-4 rounded-xl bg-[#181c22] border border-gray-800 hover:border-orange-500/40 hover:bg-[#1a2027] transition-all cursor-pointer select-none"
+          className="p-4 rounded-xl bg-[#181c22] border border-gray-800 hover:border-orange-500/40 hover:bg-[#202020] transition-all cursor-pointer select-none"
         >
           <span className="text-[11px] text-gray-400 font-medium uppercase tracking-wider block">Pending Hour Approvals</span>
           <p className="text-2xl font-bold text-orange-400 mt-1">{stats.pendingHourLogs}</p>
@@ -316,7 +316,7 @@ export default function SupervisorDashboard() {
               navigateToSection("evaluations");
             }
           }}
-          className="p-4 rounded-xl bg-[#181c22] border border-gray-800 hover:border-orange-500/40 hover:bg-[#1a2027] transition-all cursor-pointer select-none"
+          className="p-4 rounded-xl bg-[#181c22] border border-gray-800 hover:border-orange-500/40 hover:bg-[#202020] transition-all cursor-pointer select-none"
         >
           <span className="text-[11px] text-gray-400 font-medium uppercase tracking-wider block">Completed Evaluations</span>
           <p className="text-2xl font-bold text-emerald-400 mt-1">{stats.completedEvaluations}</p>
@@ -352,7 +352,7 @@ export default function SupervisorDashboard() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#262e38] text-gray-400 uppercase tracking-wider text-[11px]">
+                <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
                   <th className="py-3 px-3">Student Name</th>
                   <th className="py-3 px-3">University ID</th>
                   <th className="py-3 px-3">Agreement / Role</th>
@@ -360,7 +360,7 @@ export default function SupervisorDashboard() {
                   <th className="py-3 px-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#262e38]">
+              <tbody className="divide-y divide-[#303030]">
                 {assignedStudents.map(({ student, agreement, status }) => (
                   <tr key={student._id} className="hover:bg-[#1f242c] transition-colors">
                     <td className="py-3 px-3">
@@ -428,7 +428,7 @@ export default function SupervisorDashboard() {
         ) : (
           <div className="space-y-3">
             {pendingHours.map((log) => (
-              <div key={log._id} className="bg-[#14181d] border border-[#262e38] rounded-xl p-4 text-xs space-y-2.5">
+              <div key={log._id} className="bg-[#111111] border border-[#303030] rounded-xl p-4 text-xs space-y-2.5">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#222830] pb-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-bold text-white">{log.studentId?.name || "Student"}</span>
@@ -448,7 +448,7 @@ export default function SupervisorDashboard() {
                 </div>
 
                 {/* Context Row: Employer, Role, Dept, Submitted */}
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#A8BBCB] py-0.5">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#A1A1A1] py-0.5">
                   {log.agreementId?.employerId && (
                     <span className="flex items-center gap-1 text-gray-300">
                       <span className="text-gray-500">Employer:</span>
@@ -503,7 +503,7 @@ export default function SupervisorDashboard() {
                     placeholder="Feedback / Verification remark..."
                     value={remarks[log._id] || ""}
                     onChange={(e) => setRemarks((prev) => ({ ...prev, [log._id]: e.target.value }))}
-                    className="flex-1 px-3 py-1.5 bg-[#1a2027] border border-[#2e3742] rounded-lg text-xs text-gray-200"
+                    className="flex-1 px-3 py-1.5 bg-[#202020] border border-[#303030] rounded-lg text-xs text-gray-200"
                   />
                   <div className="flex gap-2">
                     <button
@@ -548,7 +548,7 @@ export default function SupervisorDashboard() {
         <h2 className="text-base font-bold text-white mb-1">Submit Student Performance Evaluation</h2>
         <p className="text-xs text-gray-400 mb-4">Record official workplace rubric scores for academic credit validation</p>
 
-        <form onSubmit={handleEvalSubmit} className="bg-[#14181d] border border-[#262e38] rounded-xl p-5 text-xs space-y-4">
+        <form onSubmit={handleEvalSubmit} className="bg-[#111111] border border-[#303030] rounded-xl p-5 text-xs space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block uppercase font-bold text-gray-400 tracking-wider mb-1.5">
@@ -559,7 +559,7 @@ export default function SupervisorDashboard() {
                   required
                   value={evalForm.agreementId}
                   onChange={(e) => setEvalForm((prev) => ({ ...prev, agreementId: e.target.value }))}
-                  className="w-full px-3 py-2 bg-[#1a2027] border border-[#2e3742] rounded-lg text-gray-100 focus:outline-none focus:border-purple-500"
+                  className="w-full px-3 py-2 bg-[#202020] border border-[#303030] rounded-lg text-gray-100 focus:outline-none focus:border-purple-500"
                 >
                   <option value="">Select student placement agreement</option>
                   {agreements.map((a) => (
@@ -575,7 +575,7 @@ export default function SupervisorDashboard() {
                   placeholder="Enter Agreement ID"
                   value={evalForm.agreementId}
                   onChange={(e) => setEvalForm((prev) => ({ ...prev, agreementId: e.target.value }))}
-                  className="w-full px-3 py-2 bg-[#1a2027] border border-[#2e3742] rounded-lg text-gray-100"
+                  className="w-full px-3 py-2 bg-[#202020] border border-[#303030] rounded-lg text-gray-100"
                 />
               )}
             </div>
@@ -591,7 +591,7 @@ export default function SupervisorDashboard() {
                 max="100"
                 value={evalForm.score}
                 onChange={(e) => setEvalForm((prev) => ({ ...prev, score: e.target.value }))}
-                className="w-full px-3 py-2 bg-[#1a2027] border border-[#2e3742] rounded-lg text-gray-100"
+                className="w-full px-3 py-2 bg-[#202020] border border-[#303030] rounded-lg text-gray-100"
               />
             </div>
           </div>
@@ -605,7 +605,7 @@ export default function SupervisorDashboard() {
               placeholder="Detail technical competence, attendance diligence, problem solving, and workplace conduct..."
               value={evalForm.remarks}
               onChange={(e) => setEvalForm((prev) => ({ ...prev, remarks: e.target.value }))}
-              className="w-full px-3.5 py-2 bg-[#1a2027] border border-[#2e3742] rounded-lg text-gray-100"
+              className="w-full px-3.5 py-2 bg-[#202020] border border-[#303030] rounded-lg text-gray-100"
             />
           </div>
 

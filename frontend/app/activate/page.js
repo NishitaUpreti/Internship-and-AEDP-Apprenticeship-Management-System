@@ -16,6 +16,7 @@ function ActivationForm() {
 
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [submitSuccess, setSubmitSuccess] = useState("");
@@ -118,27 +119,30 @@ function ActivationForm() {
     INDUSTRY_SUPERVISOR: "Industry Supervisor",
     FACULTY_SUPERVISOR: "Faculty Supervisor",
     STUDENT: "Student",
+    INTERNSHIP_COORDINATOR: "Internship Coordinator",
+    HOD: "Head of Department",
+    DEAN: "Dean of Academic Affairs",
     ADMIN: "Administrator",
   };
 
   return (
-    <div className="bg-[#101D2C] min-h-screen flex items-center justify-center p-4">
-      <div className="bg-[#18232F] p-8 rounded-2xl w-full max-w-lg my-8 shadow-2xl border border-[#293746]">
+    <div className="bg-[#0A0A0A] text-[#F5F5F5] min-h-screen flex items-center justify-center p-4 sm:p-6">
+      <div className="bg-[#171717] p-8 sm:p-10 rounded-3xl w-full max-w-lg my-8 shadow-2xl border border-[#303030]">
         {/* Platform Branding */}
         <div className="flex flex-col items-center mb-6">
           <Link href="/" className="flex flex-col items-center gap-2 mb-2 group">
-            <WorkLedgerIcon size={52} className="group-hover:scale-105 transition-transform" />
+            <WorkLedgerIcon size={48} className="group-hover:scale-105 transition-transform" />
             <div className="text-center mt-1">
-              <span className="text-white text-2xl font-extrabold tracking-tight">
-                Work<span className="text-[#55D6D0]">Ledger</span>
+              <span className="text-[#F5F5F5] text-2xl font-extrabold tracking-tight">
+                Work<span className="text-[#FF7900]">Ledger</span>
               </span>
-              <span className="text-[#16A99C] text-[10px] uppercase font-bold tracking-[0.16em] block mt-0.5">
+              <span className="text-[#FF8C24] text-[10px] uppercase font-bold tracking-[0.16em] block mt-0.5">
                 Verified Work. Earned Credit.
               </span>
             </div>
           </Link>
-          <h1 className="text-white text-xl font-bold text-center mt-3">Activate Your Account</h1>
-          <p className="text-[#A8BBCB] text-xs text-center mt-0.5">
+          <h1 className="text-[#F5F5F5] text-xl font-bold text-center mt-3">Activate Your Account</h1>
+          <p className="text-[#A1A1A1] text-xs text-center mt-0.5">
             Institutional Access &amp; Credential Setup
           </p>
         </div>
@@ -146,15 +150,15 @@ function ActivationForm() {
         {/* Loading State */}
         {isLoadingDetails && (
           <div className="py-12 flex flex-col items-center justify-center space-y-3">
-            <span className="w-8 h-8 border-2 border-teal-400 border-t-transparent rounded-full animate-spin"></span>
-            <p className="text-xs text-gray-300">Validating activation security token...</p>
+            <span className="w-8 h-8 border-2 border-[#FF7900] border-t-transparent rounded-full animate-spin"></span>
+            <p className="text-xs text-[#A1A1A1]">Validating activation security token...</p>
           </div>
         )}
 
         {/* Load Error State */}
         {!isLoadingDetails && loadError && (
-          <div className="p-5 rounded-xl bg-red-950/60 border border-red-800 text-center space-y-3">
-            <div className="w-10 h-10 rounded-full bg-red-900/50 text-red-300 text-lg flex items-center justify-center mx-auto">
+          <div className="p-5 rounded-2xl bg-red-950/40 border border-red-700/60 text-center space-y-3">
+            <div className="w-10 h-10 rounded-full bg-red-900/40 text-red-300 text-lg flex items-center justify-center mx-auto border border-red-700/60">
               ✕
             </div>
             <h3 className="text-sm font-bold text-red-200">Activation Link Invalid</h3>
@@ -162,7 +166,7 @@ function ActivationForm() {
             <div className="pt-2">
               <Link
                 href="/login"
-                className="inline-block px-4 py-2 bg-gray-800 hover:bg-gray-700 text-white text-xs font-semibold rounded-lg transition"
+                className="inline-block px-4 py-2 bg-[#202020] hover:bg-[#282828] border border-[#383838] text-white text-xs font-semibold rounded-xl transition"
               >
                 Return to Login
               </Link>
@@ -174,37 +178,37 @@ function ActivationForm() {
         {!isLoadingDetails && !loadError && invitationData && (
           <form onSubmit={handleActivate} className="space-y-5">
             {/* Pre-Approved Account Details Card */}
-            <div className="p-4 rounded-xl bg-[#121c27] border border-teal-500/40 shadow-sm space-y-3">
+            <div className="p-4 rounded-2xl bg-[#141414] border border-[#303030] shadow-sm space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#55D6D0] flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF7900] flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#FF7900] animate-pulse"></span>
                   Approved Credential Profile
                 </span>
-                <span className="text-[10px] font-mono px-2 py-0.5 bg-teal-900/40 text-teal-300 rounded border border-teal-700/50">
+                <span className="text-[10px] font-mono px-2 py-0.5 bg-[#202020] text-[#FF8C24] rounded-md border border-[#383838]">
                   VERIFIED
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 text-xs bg-[#0b1219] p-3 rounded-lg border border-teal-900/30">
+              <div className="grid grid-cols-2 gap-2 text-xs bg-[#111111] p-3 rounded-xl border border-[#262626]">
                 <div>
-                  <span className="text-gray-400 block text-[10px]">Authorized Role</span>
+                  <span className="text-[#707070] block text-[10px]">Authorized Role</span>
                   <strong className="text-white text-xs">
                     {roleLabels[invitationData.role] || invitationData.role}
                   </strong>
                 </div>
                 <div>
-                  <span className="text-gray-400 block text-[10px]">Official Email</span>
+                  <span className="text-[#707070] block text-[10px]">Official Email</span>
                   <strong className="text-gray-200 text-xs font-mono break-all">{invitationData.email}</strong>
                 </div>
                 {invitationData.metadata?.companyName && (
                   <div className="col-span-2 pt-1">
-                    <span className="text-gray-400 block text-[10px]">Organization</span>
+                    <span className="text-[#707070] block text-[10px]">Organization</span>
                     <strong className="text-white text-xs">{invitationData.metadata.companyName}</strong>
                   </div>
                 )}
                 {invitationData.metadata?.department && (
                   <div className="col-span-2 pt-1">
-                    <span className="text-gray-400 block text-[10px]">Department</span>
+                    <span className="text-[#707070] block text-[10px]">Department</span>
                     <strong className="text-white text-xs">{invitationData.metadata.department}</strong>
                   </div>
                 )}
@@ -214,42 +218,50 @@ function ActivationForm() {
             {/* Password Creation Inputs */}
             <div className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-1.5">
                   Set Your Account Password
                 </label>
-                <input
-                  type="password"
-                  placeholder="Minimum 6 characters"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full p-3 text-sm rounded-lg bg-[#10161d] text-white border border-gray-700 focus:border-teal-500 outline-none transition"
-                />
+                <div className="relative">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    placeholder="Minimum 6 characters"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full pl-3.5 pr-12 py-3 text-sm rounded-xl bg-[#111111] text-white border border-[#303030] focus:border-[#FF7900] focus:ring-1 focus:ring-[#FF7900] outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#707070] hover:text-[#F5F5F5] transition text-xs"
+                  >
+                    {showPassword ? "Hide" : "Show"}
+                  </button>
+                </div>
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-gray-300 mb-1.5">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-1.5">
                   Confirm Password
                 </label>
                 <input
-                  type="password"
-                  placeholder="Re-enter your password"
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Re-enter password"
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
-                  className="w-full p-3 text-sm rounded-lg bg-[#10161d] text-white border border-gray-700 focus:border-teal-500 outline-none transition"
+                  className="w-full p-3 text-sm rounded-xl bg-[#111111] text-white border border-[#303030] focus:border-[#FF7900] focus:ring-1 focus:ring-[#FF7900] outline-none"
                 />
               </div>
             </div>
 
             {submitError && (
-              <div className="p-3 bg-red-950/60 border border-red-800 rounded-lg text-xs text-red-300">
+              <div className="p-3 bg-red-950/40 border border-red-700/60 rounded-xl text-xs text-red-200">
                 {submitError}
               </div>
             )}
-
             {submitSuccess && (
-              <div className="p-3 bg-emerald-950/60 border border-emerald-800 rounded-lg text-xs text-emerald-300">
+              <div className="p-3 bg-emerald-950/40 border border-emerald-700/60 rounded-xl text-xs text-emerald-200">
                 {submitSuccess}
               </div>
             )}
@@ -257,26 +269,28 @@ function ActivationForm() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3 bg-gradient-to-r from-teal-600 to-[#16A99C] hover:from-teal-700 hover:to-teal-800 text-white font-semibold rounded-lg transition disabled:opacity-50 cursor-pointer shadow-md flex items-center justify-center gap-2 text-sm"
+              className="w-full py-3.5 bg-[#FF7900] hover:bg-[#FF8C24] text-white font-semibold rounded-xl transition disabled:opacity-50 cursor-pointer shadow-lg shadow-[#FF7900]/20 flex items-center justify-center gap-2 text-sm"
             >
               {isSubmitting ? (
                 <>
                   <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                  Activating Account...
+                  <span>Activating Workspace...</span>
                 </>
               ) : (
-                "Activate Account & Continue"
+                <span>Activate Workspace Credentials &rarr;</span>
               )}
             </button>
           </form>
         )}
 
-        <p className="text-gray-400 text-xs text-center mt-6">
-          Already have an active account?{" "}
-          <Link href="/login" className="text-teal-400 hover:text-teal-300 font-semibold">
-            Sign In
-          </Link>
-        </p>
+        <div className="mt-8 pt-6 border-t border-[#242424] text-center">
+          <p className="text-[#A1A1A1] text-xs">
+            Already activated?{" "}
+            <Link href="/login" className="text-[#FF7900] hover:text-[#FF8C24] font-semibold transition">
+              Sign In to Platform
+            </Link>
+          </p>
+        </div>
       </div>
     </div>
   );
@@ -284,7 +298,13 @@ function ActivationForm() {
 
 export default function ActivatePage() {
   return (
-    <Suspense fallback={<div className="bg-[#101D2C] min-h-screen flex items-center justify-center text-white text-xs">Loading...</div>}>
+    <Suspense
+      fallback={
+        <div className="bg-[#0A0A0A] min-h-screen flex items-center justify-center p-4">
+          <div className="text-[#A1A1A1] text-xs animate-pulse">Loading activation portal...</div>
+        </div>
+      }
+    >
       <ActivationForm />
     </Suspense>
   );

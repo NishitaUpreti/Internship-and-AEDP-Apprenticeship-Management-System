@@ -100,7 +100,7 @@ export const ROLE_NAVIGATION = {
 function renderNavIcon(name, active) {
   const cls = active
     ? "text-[#FF7900]"
-    : "text-[#A8BBCB] group-hover:text-white";
+    : "text-[#A1A1A1] group-hover:text-[#F5F5F5]";
   const base = `w-5 h-5 ${cls} transition-colors duration-200 shrink-0`;
 
   switch (name) {
@@ -243,16 +243,16 @@ export default function Sidebar({
     <div className="flex flex-col h-full justify-between">
       {/* Header / Brand */}
       <div>
-        <div className={`p-4 border-b border-gray-800/80 flex items-center ${isCollapsed ? "justify-center" : "justify-between"}`}>
+        <div className={`p-4 border-b border-[#303030] flex items-center ${isCollapsed ? "justify-center" : "justify-between"}`}>
           {!isCollapsed ? (
             <div className="flex items-center gap-2.5">
               <WorkLedgerIcon size={30} />
               <div>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-teal-400 block leading-tight">
+                <span className="text-[10px] uppercase font-bold tracking-wider text-[#FF7900] block leading-tight">
                   {roleLabels[effectiveRole] || "WorkLedger"}
                 </span>
-                <h2 className="text-sm font-extrabold text-white truncate tracking-tight">
-                  Work<span className="text-[#55D6D0]">Ledger</span>
+                <h2 className="text-sm font-extrabold text-[#F5F5F5] truncate tracking-tight">
+                  Work<span className="text-[#FF7900]">Ledger</span>
                 </h2>
               </div>
             </div>
@@ -265,7 +265,7 @@ export default function Sidebar({
             <button
               type="button"
               onClick={onToggleCollapse}
-              className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 focus:outline-none transition"
+              className="p-1.5 rounded-lg text-[#A1A1A1] hover:text-[#F5F5F5] hover:bg-[#1a1a1a] focus:outline-none transition"
               title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
             >
               <svg
@@ -316,8 +316,8 @@ export default function Sidebar({
                   "text-xs font-medium transition-all duration-200 cursor-pointer select-none",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7900]/50",
                   isActive
-                    ? "bg-[#321B10] text-[#FF7900] font-bold border border-[#FF7900]/40 shadow-sm"
-                    : "text-[#A8BBCB] hover:text-white hover:bg-orange-500/10 hover:border-l-2 hover:border-[#FF7900]/40",
+                    ? "bg-[#FF7900]/15 text-[#FF7900] font-semibold border border-[#FF7900]/30 shadow-sm"
+                    : "text-[#A1A1A1] hover:text-[#F5F5F5] hover:bg-[#1a1a1a] hover:border-l-2 hover:border-[#FF7900]/40",
                   isCollapsed ? "justify-center" : "",
                 ].join(" ")}
                 title={isCollapsed ? item.label : undefined}
@@ -344,28 +344,28 @@ export default function Sidebar({
       </div>
 
       {/* Footer / User Scope badge */}
-      <div className={`p-4 border-t border-gray-800/80 ${isCollapsed ? "text-center" : ""}`}>
+      <div className={`p-4 border-t border-[#303030] ${isCollapsed ? "text-center" : ""}`}>
         {!isCollapsed ? (
-          <div className="bg-[#101D2C] p-2.5 rounded-xl border border-[#293746]">
+          <div className="bg-[#171717] p-2.5 rounded-xl border border-[#303030]">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] text-gray-500 font-semibold uppercase tracking-wider">
+              <span className="text-[10px] text-[#707070] font-semibold uppercase tracking-wider">
                 Active Role
               </span>
               <span className="w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-emerald-500/20" />
             </div>
-            <p className="text-xs font-bold text-white truncate">
+            <p className="text-xs font-bold text-[#F5F5F5] truncate">
               {currentUser?.name || "Active Session"}
             </p>
             <div className="flex items-center justify-between text-[10px] font-mono mt-0.5">
-              <span className="text-orange-400 truncate">{effectiveRole}</span>
+              <span className="text-[#FF7900] truncate">{effectiveRole}</span>
               {currentUser?.uid && (
-                <span className="text-teal-400 font-semibold">{currentUser.uid}</span>
+                <span className="text-[#FF8C24] font-semibold">{currentUser.uid}</span>
               )}
             </div>
           </div>
         ) : (
           <div
-            className="w-8 h-8 mx-auto rounded-lg bg-orange-600/20 border border-orange-500/30 flex items-center justify-center text-orange-400 text-xs font-bold"
+            className="w-8 h-8 mx-auto rounded-lg bg-[#FF7900]/15 border border-[#FF7900]/30 flex items-center justify-center text-[#FF7900] text-xs font-bold"
             title={effectiveRole}
           >
             {effectiveRole[0]}
@@ -379,7 +379,7 @@ export default function Sidebar({
     <>
       {/* Desktop sidebar */}
       <aside
-        className={`hidden md:block bg-[#161a1e] border-r border-gray-800/80 transition-all duration-300 flex-shrink-0 ${
+        className={`hidden md:block bg-[#111111] border-r border-[#303030] transition-all duration-300 flex-shrink-0 ${
           isCollapsed ? "w-[4.5rem]" : "w-64"
         }`}
       >
@@ -398,7 +398,7 @@ export default function Sidebar({
 
       {/* Mobile drawer */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 w-64 bg-[#161a1e] z-50 border-r border-gray-800 shadow-2xl transition-transform duration-300 md:hidden ${
+        className={`fixed top-0 bottom-0 left-0 w-64 bg-[#111111] z-50 border-r border-[#303030] shadow-2xl transition-transform duration-300 md:hidden ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >

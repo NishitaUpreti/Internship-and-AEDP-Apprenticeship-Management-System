@@ -19,14 +19,14 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#101D2C] text-gray-100 flex flex-col">
+    <div className="min-h-screen bg-[#0A0A0A] text-[#F5F5F5] flex flex-col">
       <Navbar />
 
       <main className="flex-1 flex flex-col items-center justify-center px-4 sm:px-6 py-12 max-w-6xl mx-auto w-full">
         {/* Hero Section */}
         <div className="text-center max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#16A99C]/15 border border-[#16A99C]/30 text-[#55D6D0] text-xs font-semibold mb-6">
-            <span className="w-2 h-2 rounded-full bg-[#55D6D0] animate-ping"></span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF7900]/10 border border-[#FF7900]/30 text-[#FF7900] text-xs font-semibold mb-6">
+            <span className="w-2 h-2 rounded-full bg-[#FF7900] animate-pulse"></span>
             NEP-Aligned Credit Mapping Architecture
           </div>
 
@@ -34,23 +34,23 @@ export default function Home() {
             <WorkLedgerLogo variant="full" size="xl" showTagline={true} showSubtitle={true} />
           </div>
 
-          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white mb-4 mt-6">
+          <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-[#F5F5F5] mb-4 mt-6">
             Connecting Students, Universities &amp; Industry
           </h1>
-          <p className="text-sm sm:text-base text-[#A8BBCB] leading-relaxed mb-8 max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-[#A1A1A1] leading-relaxed mb-8 max-w-2xl mx-auto">
             A unified multi-role operating system connecting students, accredited employers, industry supervisors, and faculty mentors with verified workplace learning, automated hour tracking, and academic credit mapping.
           </p>
 
           <div className="flex flex-wrap gap-3 justify-center mb-8">
             <Link
               href="/signup"
-              className="px-6 py-3 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white font-semibold text-sm shadow-lg shadow-orange-600/20 transition"
+              className="px-6 py-3 rounded-xl bg-[#FF7900] hover:bg-[#FF8C24] text-white font-semibold text-sm shadow-lg shadow-[#FF7900]/20 transition"
             >
               Get Started (Sign Up)
             </Link>
             <Link
               href="/login"
-              className="px-6 py-3 rounded-xl bg-[#18232F] hover:bg-[#202e3e] border border-[#293746] text-gray-200 font-semibold text-sm transition"
+              className="px-6 py-3 rounded-xl bg-[#171717] hover:bg-[#202020] border border-[#303030] text-[#F5F5F5] font-semibold text-sm transition"
             >
               Sign In to Your Portal
             </Link>
@@ -60,8 +60,8 @@ export default function Home() {
         {/* Six Role Portals Grid */}
         <div className="w-full">
           <div className="text-center mb-6">
-            <h2 className="text-lg font-bold text-white">Role-Based Workspaces</h2>
-            <p className="text-xs text-[#A8BBCB]">Select your authorized workspace to proceed to your role dashboard</p>
+            <h2 className="text-lg font-bold text-[#F5F5F5]">Role-Based Workspaces</h2>
+            <p className="text-xs text-[#A1A1A1]">Select your authorized workspace to proceed to your role dashboard</p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -69,21 +69,21 @@ export default function Home() {
               <Link
                 key={item.title}
                 href={item.href}
-                className="group p-5 rounded-2xl bg-[#18232F] border border-[#293746] hover:border-[#16A99C]/60 hover:bg-[#1f2d3d] transition-all flex flex-col justify-between shadow-lg"
+                className="group p-5 rounded-2xl bg-[#171717] border border-[#303030] hover:border-[#FF7900]/60 hover:bg-[#202020] transition-all flex flex-col justify-between shadow-lg"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#101D2C] text-[#A8BBCB] border border-[#293746]">
+                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#111111] text-[#A1A1A1] border border-[#303030]">
                       {item.role}
                     </span>
-                    <span className="text-orange-400 group-hover:translate-x-1 transition-transform">
+                    <span className="text-[#FF7900] group-hover:translate-x-1 transition-transform">
                       →
                     </span>
                   </div>
-                  <h3 className="text-base font-bold text-white group-hover:text-orange-400 transition-colors mb-1.5">
+                  <h3 className="text-base font-bold text-[#F5F5F5] group-hover:text-[#FF7900] transition-colors mb-1.5">
                     {item.title}
                   </h3>
-                  <p className="text-xs text-[#A8BBCB] leading-relaxed">
+                  <p className="text-xs text-[#A1A1A1] leading-relaxed">
                     {item.desc}
                   </p>
                 </div>
@@ -93,7 +93,7 @@ export default function Home() {
         </div>
       </main>
 
-      <footer className="border-t border-[#293746] py-6 text-center text-xs text-[#A8BBCB] bg-[#101D2C]">
+      <footer className="border-t border-[#303030] py-6 text-center text-xs text-[#707070] bg-[#0A0A0A]">
         WorkLedger © 2026. Verified Work. Earned Credit. All rights reserved.
       </footer>
     </div>

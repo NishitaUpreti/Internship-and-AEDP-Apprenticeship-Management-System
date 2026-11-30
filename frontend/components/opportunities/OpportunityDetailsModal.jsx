@@ -104,11 +104,11 @@ export default function OpportunityDetailsModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="opportunity-details-title"
-        className="bg-[#161a1e] border border-[#2a323d] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 text-gray-100 my-8"
+        className="bg-[#171717] border border-[#303030] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 text-[#F5F5F5] my-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-[#262e38] pb-5">
+        <div className="flex items-start justify-between gap-4 border-b border-[#303030] pb-5">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span
@@ -117,14 +117,14 @@ export default function OpportunityDetailsModal({
                     ? "bg-purple-950/60 text-purple-300 border-purple-800/60"
                     : opportunity.type === "COOP"
                     ? "bg-blue-950/60 text-blue-300 border-blue-800/60"
-                    : "bg-orange-950/60 text-orange-300 border-orange-800/60"
+                    : "bg-[#FF7900]/15 text-[#FF8C24] border border-[#FF7900]/30 font-semibold"
                 }`}
               >
                 {opportunity.type === "APPRENTICESHIP"
                   ? "AEDP Apprenticeship"
                   : opportunity.type || "Internship"}
               </span>
-              <span className="text-xs px-2.5 py-0.5 rounded-full font-medium bg-neutral-800/80 text-gray-400 border border-neutral-700/60">
+              <span className="text-xs px-2.5 py-0.5 rounded-full font-medium bg-[#111111] text-[#A1A1A1] border border-[#303030]">
                 {opportunity.locationType === "ON_SITE"
                   ? "On-Site"
                   : opportunity.locationType === "REMOTE"
@@ -132,10 +132,10 @@ export default function OpportunityDetailsModal({
                   : "Hybrid"}
               </span>
             </div>
-            <h2 id="opportunity-details-title" className="text-xl sm:text-2xl font-bold text-white mb-1">
+            <h2 id="opportunity-details-title" className="text-xl sm:text-2xl font-bold text-[#F5F5F5] mb-1">
               {opportunity.title}
             </h2>
-            <p className="text-sm text-gray-400 flex items-center gap-1.5 font-medium">
+            <p className="text-sm text-[#A1A1A1] flex items-center gap-1.5 font-medium">
               <span>{employerName}</span>
               {opportunity.employerId?.verificationStatus === "VERIFIED" && (
                 <span className="text-emerald-400 text-xs flex items-center gap-1">
@@ -149,7 +149,7 @@ export default function OpportunityDetailsModal({
             type="button"
             onClick={onClose}
             aria-label="Close opportunity details"
-            className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-[#252b33] transition-colors"
+            className="p-2 text-[#A1A1A1] hover:text-[#F5F5F5] rounded-lg hover:bg-[#202020] transition-colors"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -158,26 +158,26 @@ export default function OpportunityDetailsModal({
         </div>
 
         {/* Highlight Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-4 my-4 bg-[#14181d] border border-[#262e38] rounded-xl px-4 text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 py-4 my-4 bg-[#111111] border border-[#303030] rounded-xl px-4 text-xs">
           <div>
-            <span className="text-gray-500 block">Stipend</span>
-            <span className="text-emerald-400 font-bold text-sm">{stipendDisplay}</span>
+            <span className="text-[#707070] block">Stipend</span>
+            <span className="text-[#FF7900] font-bold text-sm">{stipendDisplay}</span>
           </div>
           <div>
-            <span className="text-gray-500 block">Slots Available</span>
-            <span className="text-white font-semibold text-sm">
+            <span className="text-[#707070] block">Slots Available</span>
+            <span className="text-[#F5F5F5] font-semibold text-sm">
               {opportunity.openings || opportunity.slots || 1}
             </span>
           </div>
           <div>
-            <span className="text-gray-500 block">Duration</span>
-            <span className="text-white font-semibold text-sm">
+            <span className="text-[#707070] block">Duration</span>
+            <span className="text-[#F5F5F5] font-semibold text-sm">
               {opportunity.durationWeeks ? `${opportunity.durationWeeks} weeks` : "Flexible"}
             </span>
           </div>
           <div>
-            <span className="text-gray-500 block">Deadline</span>
-            <span className={`font-semibold text-sm ${isExpired ? "text-rose-400" : "text-white"}`}>
+            <span className="text-[#707070] block">Deadline</span>
+            <span className={`font-semibold text-sm ${isExpired ? "text-rose-400" : "text-[#F5F5F5]"}`}>
               {opportunity.applicationDeadline
                 ? new Date(opportunity.applicationDeadline).toLocaleDateString()
                 : "Open"}
@@ -188,44 +188,44 @@ export default function OpportunityDetailsModal({
         {/* Detailed Description */}
         <div className="space-y-5 text-sm">
           <div>
-            <h4 className="text-xs uppercase font-bold text-gray-400 tracking-wider mb-2">
+            <h4 className="text-xs uppercase font-bold text-[#A1A1A1] tracking-wider mb-2">
               Role Description
             </h4>
-            <div className="text-gray-300 leading-relaxed whitespace-pre-line bg-[#14181d]/50 p-4 rounded-xl border border-[#222830]">
+            <div className="text-[#D4D4D4] leading-relaxed whitespace-pre-line bg-[#111111] p-4 rounded-xl border border-[#303030]">
               {opportunity.description}
             </div>
           </div>
 
           {/* Requirements & Qualifications */}
           <div>
-            <h4 className="text-xs uppercase font-bold text-gray-400 tracking-wider mb-2">
+            <h4 className="text-xs uppercase font-bold text-[#A1A1A1] tracking-wider mb-2">
               Requirements & Eligibility
             </h4>
-            <div className="bg-[#14181d]/50 p-4 rounded-xl border border-[#222830] space-y-2">
+            <div className="bg-[#111111] p-4 rounded-xl border border-[#303030] space-y-2">
               {(opportunity.eligibility?.minCgpa > 0 || opportunity.requirements?.minCgpa > 0) && (
-                <p className="text-gray-300">
-                  <strong className="text-gray-400">Minimum CGPA:</strong>{" "}
-                  <span className="text-amber-400 font-semibold">
+                <p className="text-[#D4D4D4]">
+                  <strong className="text-[#A1A1A1]">Minimum CGPA:</strong>{" "}
+                  <span className="text-[#FF7900] font-semibold">
                     {opportunity.eligibility?.minCgpa ?? opportunity.requirements?.minCgpa}
                   </span>
                 </p>
               )}
               {((opportunity.eligibility?.departments && opportunity.eligibility.departments.length > 0) ||
                 (opportunity.requirements?.departments && opportunity.requirements.departments.length > 0)) && (
-                <p className="text-gray-300">
-                  <strong className="text-gray-400">Target Majors:</strong>{" "}
+                <p className="text-[#D4D4D4]">
+                  <strong className="text-[#A1A1A1]">Target Majors:</strong>{" "}
                   {(opportunity.eligibility?.departments || opportunity.requirements?.departments).join(", ")}
                 </p>
               )}
               {((opportunity.skills && opportunity.skills.length > 0) ||
                 (opportunity.requirements?.skills && opportunity.requirements.skills.length > 0)) && (
                 <div>
-                  <strong className="text-gray-400 block mb-1.5">Required Skills:</strong>
+                  <strong className="text-[#A1A1A1] block mb-1.5">Required Skills:</strong>
                   <div className="flex flex-wrap gap-1.5">
                     {(opportunity.skills || opportunity.requirements?.skills).map((skill, i) => (
                       <span
                         key={i}
-                        className="text-xs px-2.5 py-1 bg-[#1a2027] border border-[#2e3742] text-orange-300 rounded-lg"
+                        className="text-xs px-2.5 py-1 bg-[#202020] border border-[#303030] text-[#FF8C24] rounded-lg"
                       >
                         {skill}
                       </span>
@@ -239,10 +239,10 @@ export default function OpportunityDetailsModal({
           {/* Location Details */}
           {opportunity.location && (
             <div>
-              <h4 className="text-xs uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+              <h4 className="text-xs uppercase font-bold text-[#A1A1A1] tracking-wider mb-1.5">
                 Location Details
               </h4>
-              <p className="text-gray-300 text-xs">
+              <p className="text-[#A1A1A1] text-xs">
                 {[
                   opportunity.location.city,
                   opportunity.location.state,
@@ -256,7 +256,7 @@ export default function OpportunityDetailsModal({
 
           {/* Application Form Section (Students Only) */}
           {isStudent && (
-            <div className="pt-4 border-t border-[#262e38]">
+            <div className="pt-4 border-t border-[#303030]">
               {hasApplied ? (
                 <div className="bg-emerald-950/40 border border-emerald-800/60 rounded-xl p-4 text-emerald-300 text-sm flex items-center gap-3">
                   <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -271,7 +271,7 @@ export default function OpportunityDetailsModal({
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label className="block text-xs uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+                    <label className="block text-xs uppercase font-bold text-[#A1A1A1] tracking-wider mb-1.5">
                       Cover Note / Personal Statement (Optional)
                     </label>
                     <textarea
@@ -279,27 +279,27 @@ export default function OpportunityDetailsModal({
                       value={coverNote}
                       onChange={(e) => setCoverNote(e.target.value)}
                       placeholder="Highlight relevant coursework, past projects, or reason for applying..."
-                      className="w-full px-4 py-2.5 bg-[#14181d] border border-[#2e3742] rounded-xl text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500"
+                      className="w-full px-4 py-2.5 bg-[#111111] border border-[#303030] rounded-xl text-sm text-[#F5F5F5] placeholder-[#707070] focus:outline-none focus:border-[#FF7900] focus:ring-1 focus:ring-[#FF7900]"
                     />
                   </div>
 
                   {/* Resume Upload */}
                   <div>
-                    <label className="block text-xs uppercase font-bold text-gray-400 tracking-wider mb-1.5">
+                    <label className="block text-xs uppercase font-bold text-[#A1A1A1] tracking-wider mb-1.5">
                       Resume / CV (PDF, DOC, DOCX — Max 5 MB)
                     </label>
-                    <div className="bg-[#14181d] border border-[#2e3742] rounded-xl p-3 space-y-2">
+                    <div className="bg-[#111111] border border-[#303030] rounded-xl p-3 space-y-2">
                       <input
                         type="file"
                         accept=".pdf,.doc,.docx"
                         onChange={handleFileChange}
-                        className="block w-full text-xs text-gray-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-orange-950/60 file:text-orange-300 hover:file:bg-orange-900/60 cursor-pointer"
+                        className="block w-full text-xs text-[#A1A1A1] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#FF7900]/15 file:text-[#FF8C24] hover:file:bg-[#FF7900]/25 cursor-pointer"
                       />
                       {resumeFile && (
-                        <div className="flex items-center justify-between gap-2 text-xs text-gray-300 bg-[#1a2027] px-3 py-2 rounded-lg border border-[#2e3742]">
+                        <div className="flex items-center justify-between gap-2 text-xs text-[#F5F5F5] bg-[#202020] px-3 py-2 rounded-lg border border-[#303030]">
                           <span className="truncate">
                             📄 {resumeFile.name}{" "}
-                            <span className="text-gray-500">
+                            <span className="text-[#707070]">
                               ({(resumeFile.size / 1024).toFixed(1)} KB)
                             </span>
                           </span>
@@ -328,14 +328,14 @@ export default function OpportunityDetailsModal({
                     <button
                       type="button"
                       onClick={onClose}
-                      className="px-4 py-2.5 text-xs font-semibold text-gray-400 hover:text-white bg-[#14181d] hover:bg-[#252b33] border border-[#2e3742] rounded-xl transition-colors"
+                      className="px-4 py-2.5 text-xs font-semibold text-[#A1A1A1] hover:text-[#F5F5F5] bg-[#111111] hover:bg-[#202020] border border-[#303030] rounded-xl transition-colors"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="px-6 py-2.5 text-xs font-semibold text-white bg-orange-600 hover:bg-orange-500 disabled:opacity-50 rounded-xl shadow-lg transition-colors flex items-center gap-2"
+                      className="px-6 py-2.5 text-xs font-semibold text-white bg-[#FF7900] hover:bg-[#FF8C24] disabled:opacity-50 rounded-xl shadow-lg transition-colors flex items-center gap-2"
                     >
                       {isSubmitting ? (
                         <>

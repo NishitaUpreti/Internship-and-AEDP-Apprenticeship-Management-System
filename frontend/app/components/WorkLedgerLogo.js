@@ -5,6 +5,7 @@ import Link from "next/link";
 
 /**
  * WorkLedger Custom Brand Symbol (Graduation Cap + Verification Checkmark)
+ * Transformed to institutional dark charcoal with vivid orange accent
  */
 export function WorkLedgerIcon({ size = 36, className = "" }) {
   return (
@@ -19,15 +20,15 @@ export function WorkLedgerIcon({ size = 36, className = "" }) {
     >
       <defs>
         <linearGradient id="wlCompCapTop" x1="4" y1="5" x2="44" y2="25" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#16A99C" />
-          <stop offset="100%" stopColor="#55D6D0" />
+          <stop offset="0%" stopColor="#FF7900" />
+          <stop offset="100%" stopColor="#FFA043" />
         </linearGradient>
         <linearGradient id="wlCompCapLeft" x1="4" y1="15" x2="24" y2="25" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#0F7B71" />
-          <stop offset="100%" stopColor="#16A99C" />
+          <stop offset="0%" stopColor="#D96300" />
+          <stop offset="100%" stopColor="#FF7900" />
         </linearGradient>
         <linearGradient id="wlCompCheck" x1="22" y1="33" x2="35" y2="23" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#55D6D0" />
+          <stop offset="0%" stopColor="#FF8C24" />
           <stop offset="100%" stopColor="#FFFFFF" />
         </linearGradient>
       </defs>
@@ -35,8 +36,8 @@ export function WorkLedgerIcon({ size = 36, className = "" }) {
       {/* Skull Cap Band / Lower Base */}
       <path
         d="M12 21.5V27.5C12 32.2 16.8 35.8 24 35.8C31.2 35.8 36 32.2 36 27.5V21.5"
-        fill="#18232F"
-        stroke="#293746"
+        fill="#171717"
+        stroke="#303030"
         strokeWidth="1.6"
         strokeLinejoin="round"
       />
@@ -44,7 +45,7 @@ export function WorkLedgerIcon({ size = 36, className = "" }) {
       {/* Inner Depth Shadow */}
       <path
         d="M12.5 22C15.5 25.2 24 26.8 24 26.8C24 26.8 32.5 25.2 35.5 22V27.2C35.5 31.2 31 34.2 24 34.2C17 34.2 12.5 31.2 12.5 27.2V22Z"
-        fill="#101D2C"
+        fill="#0A0A0A"
       />
 
       {/* Graduation Cap Rhombus (Right Facet) */}
@@ -54,12 +55,12 @@ export function WorkLedgerIcon({ size = 36, className = "" }) {
       <polygon points="24,5 4,15 24,24.5" fill="url(#wlCompCapLeft)" />
 
       {/* Subtle Rim Light */}
-      <path d="M4 15L24 24.5L44 15" stroke="#FFFFFF" strokeWidth="0.8" strokeOpacity="0.4" />
+      <path d="M4 15L24 24.5L44 15" stroke="#FFFFFF" strokeWidth="0.8" strokeOpacity="0.5" />
 
       {/* Mortarboard Button */}
       <ellipse cx="24" cy="14.8" rx="2" ry="1.2" fill="#FFFFFF" />
 
-      {/* Tassel Cord & Hanging Fob in Orange Accent */}
+      {/* Tassel Cord & Hanging Fob in Vivid Orange */}
       <path
         d="M24 14.8C18 15.2 6.5 17.5 5.5 21.5V30"
         stroke="#FF7900"
@@ -67,10 +68,10 @@ export function WorkLedgerIcon({ size = 36, className = "" }) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <circle cx="5.5" cy="30" r="1.6" fill="#FF7900" />
+      <circle cx="5.5" cy="30" r="1.6" fill="#FFA043" />
 
       {/* Prominent Integrated Verification Checkmark Badge */}
-      <circle cx="28" cy="28.5" r="9.5" fill="#101D2C" stroke="#293746" strokeWidth="1.8" />
+      <circle cx="28" cy="28.5" r="9.5" fill="#111111" stroke="#FF7900" strokeWidth="1.6" />
       <path
         d="M22.5 28.5L26.5 32.5L34 23.5"
         stroke="url(#wlCompCheck)"
@@ -117,18 +118,18 @@ export default function WorkLedgerLogo({
 
       {variant !== "icon" && (
         <div className="flex flex-col text-left leading-none">
-          <span className={`${currentText.name} font-extrabold tracking-tight text-white flex items-center`}>
-            Work<span className="text-[#55D6D0]">Ledger</span>
+          <span className={`${currentText.name} font-extrabold tracking-tight text-[#F5F5F5] flex items-center`}>
+            Work<span className="text-[#FF7900]">Ledger</span>
           </span>
 
           {variant === "full" && showSubtitle && (
-            <span className={`${currentText.sub} font-semibold uppercase tracking-[0.14em] text-[#A8BBCB] mt-1 block`}>
-              INTERNSHIP &amp; ACADEMIC CREDIT MANAGEMENT
+            <span className={`${currentText.sub} font-semibold uppercase tracking-[0.14em] text-[#A1A1A1] mt-1 block`}>
+              INSTITUTIONAL APPRENTICESHIP &amp; CREDIT MANAGEMENT
             </span>
           )}
 
           {showTagline && (
-            <span className="text-[10px] text-teal-400 font-medium tracking-wide mt-0.5 block">
+            <span className="text-[10px] text-[#FF8C24] font-medium tracking-wide mt-0.5 block">
               Verified Work. Earned Credit.
             </span>
           )}

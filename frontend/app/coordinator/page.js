@@ -145,7 +145,7 @@ export default function CoordinatorDashboard() {
       {/* Welcome Banner */}
       <div
         id="dashboard"
-        className={`p-6 rounded-2xl bg-gradient-to-r from-[#1c2229] to-[#161a1e] border shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-mt-20 transition-all ${
+        className={`p-6 rounded-2xl bg-gradient-to-r from-[#171717] to-[#111111] border shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-mt-20 transition-all ${
           activeSection === "" || activeSection === "dashboard"
             ? "border-orange-500/30 ring-1 ring-orange-500/20"
             : "border-gray-800"
@@ -245,7 +245,7 @@ export default function CoordinatorDashboard() {
           className="p-4 rounded-xl bg-[#181c22] border border-gray-800 hover:border-orange-500/40 hover:bg-[#1a2027] transition-all cursor-pointer select-none"
         >
           <span className="text-[11px] text-gray-400 font-medium uppercase tracking-wider block">Pending Signatures / MOUs</span>
-          <p className="text-2xl font-bold text-cyan-400 mt-1">
+          <p className="text-2xl font-bold text-[#FF7900] mt-1">
             {dashStats.pendingAgreements ?? 0}
           </p>
           <span className="text-[10px] text-gray-500 mt-1 block">Contracts awaiting sign-off</span>
@@ -279,7 +279,7 @@ export default function CoordinatorDashboard() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#262e38] text-gray-400 uppercase tracking-wider text-[11px]">
+                <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
                   <th className="py-3 px-3">Student</th>
                   <th className="py-3 px-3">Employer</th>
                   <th className="py-3 px-3">Role / Opportunity</th>
@@ -289,7 +289,7 @@ export default function CoordinatorDashboard() {
                   <th className="py-3 px-3">Contract Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#262e38]">
+              <tbody className="divide-y divide-[#303030]">
                 {placements.map((p) => (
                   <tr key={p._id} className="hover:bg-[#1f242c] transition-colors">
                     <td className="py-3 px-3">
@@ -305,7 +305,7 @@ export default function CoordinatorDashboard() {
                     <td className="py-3 px-3 text-gray-300">
                       {p.facultySupervisorId?.name || <span className="text-rose-400">Unassigned</span>}
                     </td>
-                    <td className="py-3 px-3 font-mono text-cyan-400">
+                    <td className="py-3 px-3 font-mono text-[#FF7900]">
                       {p.verifiedHours ?? 0} hrs
                     </td>
                     <td className="py-3 px-3 font-semibold text-emerald-400">
@@ -343,7 +343,7 @@ export default function CoordinatorDashboard() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
           {facultyList.map((fac) => (
-            <div key={fac._id} className="p-4 rounded-xl bg-[#14181d] border border-[#262e38] flex flex-col justify-between">
+            <div key={fac._id} className="p-4 rounded-xl bg-[#111111] border border-[#303030] flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-white text-sm">{fac.name}</span>
@@ -366,13 +366,13 @@ export default function CoordinatorDashboard() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#262e38] text-gray-400 text-[11px]">
+                <tr className="border-b border-[#303030] text-gray-400 text-[11px]">
                   <th className="py-2 px-3">Student Placement</th>
                   <th className="py-2 px-3">Current Supervisor</th>
                   <th className="py-2 px-3">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#262e38]">
+              <tbody className="divide-y divide-[#303030]">
                 {placements.map((p) => (
                   <tr key={p._id}>
                     <td className="py-2.5 px-3">
@@ -459,7 +459,7 @@ export default function CoordinatorDashboard() {
 
         <div className="space-y-3">
           {placements.map((agr) => (
-            <div key={agr._id} className="p-4 rounded-xl bg-[#14181d] border border-[#262e38] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+            <div key={agr._id} className="p-4 rounded-xl bg-[#111111] border border-[#303030] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
               <div>
                 <span className="font-semibold text-white text-sm">{agr.studentId?.name} ↔ {agr.employerId?.organisationName || agr.employerId?.companyName || "Employer"}</span>
                 <span className="text-xs text-gray-400 block mt-0.5">Template: {agr.templateVersion || "v1.0-NEP2020"} | Supervisor: {agr.facultySupervisorId?.name || "Pending"}</span>
@@ -500,25 +500,25 @@ export default function CoordinatorDashboard() {
         {report ? (
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
-              <div className="bg-[#14181d] p-4 rounded-xl border border-[#262e38]">
+              <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
                 <span className="text-gray-400 block mb-1">Total Verified Student Hours</span>
-                <span className="text-xl font-bold text-cyan-400">{report.totalVerifiedHours} hrs</span>
+                <span className="text-xl font-bold text-[#FF7900]">{report.totalVerifiedHours} hrs</span>
               </div>
-              <div className="bg-[#14181d] p-4 rounded-xl border border-[#262e38]">
+              <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
                 <span className="text-gray-400 block mb-1">Total Credits Awarded</span>
                 <span className="text-xl font-bold text-emerald-400">{report.approvedCredits} Credits</span>
               </div>
-              <div className="bg-[#14181d] p-4 rounded-xl border border-[#262e38]">
+              <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
                 <span className="text-gray-400 block mb-1">Active Executed Placements</span>
                 <span className="text-xl font-bold text-orange-400">{report.executedAgreements}</span>
               </div>
-              <div className="bg-[#14181d] p-4 rounded-xl border border-[#262e38]">
+              <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
                 <span className="text-gray-400 block mb-1">Evaluations Average Score</span>
                 <span className="text-xl font-bold text-purple-400">{report.averagePerformanceScore} / 100</span>
               </div>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#14181d] border border-[#262e38]">
+            <div className="p-4 rounded-xl bg-[#111111] border border-[#303030]">
               <h3 className="text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">NEP Credit Distribution Across Tiers</h3>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                 <div className="p-3 rounded-lg bg-[#181c22] border border-gray-800">
@@ -563,7 +563,7 @@ export default function CoordinatorDashboard() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#262e38] text-gray-400 uppercase tracking-wider text-[11px]">
+                <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
                   <th className="py-3 px-3">Title</th>
                   <th className="py-3 px-3">Employer</th>
                   <th className="py-3 px-3">Program</th>
@@ -572,7 +572,7 @@ export default function CoordinatorDashboard() {
                   <th className="py-3 px-3">Status</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#262e38]">
+              <tbody className="divide-y divide-[#303030]">
                 {opportunities.map((opp) => (
                   <tr key={opp._id} className="hover:bg-[#1f242c] transition-colors">
                     <td className="py-3 px-3 font-semibold text-white">{opp.title}</td>
@@ -580,7 +580,7 @@ export default function CoordinatorDashboard() {
                       {opp.employerId?.companyName || opp.employerId?.name || "Partner"}
                     </td>
                     <td className="py-3 px-3">
-                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#14181d] border border-[#2e3742] text-gray-300">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-[#111111] border border-[#303030] text-gray-300">
                         {opp.type}
                       </span>
                     </td>

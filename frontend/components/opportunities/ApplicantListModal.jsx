@@ -117,19 +117,19 @@ export default function ApplicantListModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="applicant-list-title"
-        className="bg-[#161a1e] border border-[#2a323d] rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 text-gray-100 my-8"
+        className="bg-[#171717] border border-[#303030] rounded-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl p-6 sm:p-8 text-[#F5F5F5] my-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between border-b border-[#262e38] pb-4 mb-6">
+        <div className="flex items-start justify-between border-b border-[#303030] pb-4 mb-6">
           <div>
-            <span className="text-xs font-semibold text-orange-400 uppercase tracking-wider">
+            <span className="text-xs font-semibold text-[#FF7900] uppercase tracking-wider">
               Candidate Submissions
             </span>
-            <h2 id="applicant-list-title" className="text-xl sm:text-2xl font-bold text-white mt-1">
+            <h2 id="applicant-list-title" className="text-xl sm:text-2xl font-bold text-[#F5F5F5] mt-1">
               Applicants for &ldquo;{opportunity?.title}&rdquo;
             </h2>
-            <p className="text-xs text-gray-400 mt-1">
+            <p className="text-xs text-[#A1A1A1] mt-1">
               Review verified student profiles, check academic standing, and update application status.
             </p>
           </div>
@@ -138,7 +138,7 @@ export default function ApplicantListModal({
             type="button"
             onClick={onClose}
             aria-label="Close applicants dialog"
-            className="p-2 text-gray-400 hover:text-white rounded-lg hover:bg-[#252b33]"
+            className="p-2 text-[#A1A1A1] hover:text-[#F5F5F5] rounded-lg hover:bg-[#202020]"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -165,28 +165,28 @@ export default function ApplicantListModal({
         )}
 
         {loading ? (
-          <div className="py-16 text-center text-gray-400 flex flex-col items-center justify-center">
-            <div className="w-8 h-8 border-2 border-orange-500 border-t-transparent rounded-full animate-spin mb-3" />
+          <div className="py-16 text-center text-[#A1A1A1] flex flex-col items-center justify-center">
+            <div className="w-8 h-8 border-2 border-[#FF7900] border-t-transparent rounded-full animate-spin mb-3" />
             <p className="text-sm">Retrieving applicant profiles...</p>
           </div>
         ) : error && applicants.length === 0 ? null : applicants.length === 0 ? (
-          <div className="py-16 text-center text-gray-400 bg-[#14181d] border border-[#222830] rounded-2xl">
-            <svg className="w-12 h-12 mx-auto text-gray-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="py-16 text-center text-[#A1A1A1] bg-[#111111] border border-[#303030] rounded-2xl">
+            <svg className="w-12 h-12 mx-auto text-[#707070] mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
             </svg>
-            <p className="text-base font-semibold text-gray-300">No applicants yet</p>
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="text-base font-semibold text-[#F5F5F5]">No applicants yet</p>
+            <p className="text-xs text-[#707070] mt-1">
               Students will appear here once they submit applications for this role.
             </p>
           </div>
         ) : (
           <div className="space-y-4">
-            <div className="text-xs font-semibold text-gray-400 flex items-center justify-between">
-              <span>Total Applicants: <strong className="text-orange-400">{applicants.length}</strong></span>
+            <div className="text-xs font-semibold text-[#A1A1A1] flex items-center justify-between">
+              <span>Total Applicants: <strong className="text-[#FF7900]">{applicants.length}</strong></span>
               <button
                 type="button"
                 onClick={loadApplicants}
-                className="text-[11px] text-gray-400 hover:text-white flex items-center gap-1 cursor-pointer"
+                className="text-[11px] text-[#A1A1A1] hover:text-[#F5F5F5] flex items-center gap-1 cursor-pointer"
               >
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -226,13 +226,13 @@ export default function ApplicantListModal({
               return (
                 <div
                   key={application._id}
-                  className="bg-[#14181d] border border-[#262e38] rounded-xl p-5 hover:border-[#35404d] transition-all"
+                  className="bg-[#111111] border border-[#303030] rounded-xl p-5 hover:border-[#404040] transition-all"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#222830] pb-3 mb-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#303030] pb-3 mb-3">
                     <div>
                       <div className="flex items-center gap-2 flex-wrap">
-                        <h4 className="text-base font-bold text-white">{studentName}</h4>
-                        <span className="text-xs font-mono text-gray-400 bg-[#1c2127] px-2 py-0.5 rounded border border-[#2e3742]">
+                        <h4 className="text-base font-bold text-[#F5F5F5]">{studentName}</h4>
+                        <span className="text-xs font-mono text-[#A1A1A1] bg-[#202020] px-2 py-0.5 rounded border border-[#303030]">
                           ID: {rollNumber}
                         </span>
                         {isVerified && (
@@ -241,15 +241,15 @@ export default function ApplicantListModal({
                           </span>
                         )}
                       </div>
-                      <p className="text-xs text-gray-400 mt-1">
-                        <span className="text-gray-300">{student.email || "No email"}</span> • {major} {semester ? `• ${semester}` : ""} • CGPA:{" "}
-                        <strong className="text-emerald-400 font-semibold">{cgpa}</strong>
+                      <p className="text-xs text-[#A1A1A1] mt-1">
+                        <span className="text-[#D4D4D4]">{student.email || "No email"}</span> • {major} {semester ? `• ${semester}` : ""} • CGPA:{" "}
+                        <strong className="text-[#FF7900] font-semibold">{cgpa}</strong>
                       </p>
                     </div>
 
                     <div className="flex items-center gap-2">
                       <ApplicationStatusBadge status={application.status} />
-                      <span className="text-[11px] text-gray-500">
+                      <span className="text-[11px] text-[#707070]">
                         Applied {new Date(application.appliedAt || application.createdAt).toLocaleDateString()}
                       </span>
                     </div>
@@ -257,8 +257,8 @@ export default function ApplicantListModal({
 
                   {/* Cover Note */}
                   {application.coverNote && (
-                    <div className="text-xs text-gray-300 bg-[#1a2027] p-3 rounded-lg border border-[#2a323d] mb-3">
-                      <span className="text-gray-500 font-semibold block mb-1">Statement / Cover Note:</span>
+                    <div className="text-xs text-[#D4D4D4] bg-[#202020] p-3 rounded-lg border border-[#303030] mb-3">
+                      <span className="text-[#707070] font-semibold block mb-1">Statement / Cover Note:</span>
                       <p className="whitespace-pre-line">{application.coverNote}</p>
                     </div>
                   )}
@@ -285,7 +285,7 @@ export default function ApplicantListModal({
                         )}
                       </button>
                     ) : (
-                      <span className="text-[11px] text-gray-600 italic flex items-center gap-1">
+                      <span className="text-[11px] text-[#707070] italic flex items-center gap-1">
                         <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                         </svg>
@@ -307,14 +307,14 @@ export default function ApplicantListModal({
                             [application._id]: e.target.value
                           }))
                         }
-                        className="w-full px-3 py-1.5 bg-[#1a2027] border border-[#2e3742] rounded-lg text-xs text-gray-200 placeholder-gray-500 focus:outline-none focus:border-orange-500"
+                        className="w-full px-3 py-1.5 bg-[#171717] border border-[#303030] rounded-lg text-xs text-[#F5F5F5] placeholder-[#707070] focus:outline-none focus:border-[#FF7900]"
                       />
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
                       {updatingId === application._id ? (
-                        <div className="text-xs text-orange-400 font-medium flex items-center gap-1.5 px-3 py-1.5">
-                          <div className="w-3.5 h-3.5 border-2 border-orange-400 border-t-transparent rounded-full animate-spin" />
+                        <div className="text-xs text-[#FF7900] font-medium flex items-center gap-1.5 px-3 py-1.5">
+                          <div className="w-3.5 h-3.5 border-2 border-[#FF7900] border-t-transparent rounded-full animate-spin" />
                           Updating...
                         </div>
                       ) : (

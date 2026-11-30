@@ -66,7 +66,7 @@ function StatusBadge({ status }) {
     REJECTED:         "bg-rose-950/60 text-rose-300 border-rose-800/60",
     PENDING_SIGNATURE:"bg-amber-950/60 text-amber-300 border-amber-800/60",
     EXECUTED:         "bg-emerald-950/60 text-emerald-300 border-emerald-800/60",
-    COMPLETED:        "bg-cyan-950/60 text-cyan-300 border-cyan-800/60",
+    COMPLETED:        "bg-emerald-950/60 text-emerald-300 border-emerald-800/60",
     SUBMITTED:        "bg-blue-950/60 text-blue-300 border-blue-800/60",
     DRAFT:            "bg-gray-800 text-gray-400 border-gray-700",
   };
@@ -308,14 +308,14 @@ export default function FacultyDashboard() {
       {/* Welcome Banner */}
       <div
         id="dashboard-banner"
-        className={`p-6 rounded-2xl bg-gradient-to-r from-[#1c2229] to-[#161a1e] border shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-mt-20 transition-all ${
+        className={`p-6 rounded-2xl bg-gradient-to-r from-[#171717] to-[#111111] border shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-mt-20 transition-all ${
           activeSection === "dashboard"
             ? "border-orange-500/30 ring-1 ring-orange-500/20"
             : "border-gray-800"
         }`}
       >
         <div>
-          <span className="text-xs uppercase font-bold text-cyan-400 tracking-wider">
+          <span className="text-xs uppercase font-bold text-[#FF7900] tracking-wider">
             Faculty Supervisor Workspace
           </span>
           <h1 className="text-2xl font-extrabold text-white mt-1">
@@ -324,11 +324,11 @@ export default function FacultyDashboard() {
           <p className="text-xs text-gray-400 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>Department: <span className="text-gray-200">{user?.department || "Computer Science & Engineering"}</span></span>
             <span>|</span>
-            <span>UID: <span className="text-cyan-300 font-mono font-bold">{user?.uid || "FAC-000001"}</span></span>
+            <span>UID: <span className="text-[#FF8C24] font-mono font-bold">{user?.uid || "FAC-000001"}</span></span>
           </p>
         </div>
-        <div className="px-3.5 py-2 rounded-xl bg-cyan-900/40 border border-cyan-700/50 text-cyan-300 text-xs font-semibold flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+        <div className="px-3.5 py-2 rounded-xl bg-[#FF7900]/15 border border-[#FF7900]/30 text-[#FF8C24] text-xs font-semibold flex items-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-[#FF7900] animate-pulse" />
           Academic Oversight: ACTIVE
         </div>
       </div>
@@ -339,7 +339,7 @@ export default function FacultyDashboard() {
           { label: "Advised Students",       value: stats.assignedStudents,       color: "text-white",       section: "students" },
           { label: "Pending Agreements",      value: stats.pendingAgreements,      color: "text-orange-400",  section: "agreements" },
           { label: "Pending Credit Approvals",value: stats.pendingCreditApprovals, color: "text-emerald-400", section: "credits" },
-          { label: "Pending Hour Logs",       value: stats.pendingHourLogs,        color: "text-cyan-400",     section: "students" },
+          { label: "Pending Hour Logs",       value: stats.pendingHourLogs,        color: "text-[#FF7900]",     section: "students" },
         ].map(({ label, value, color, section }) => (
           <div
             key={label}
@@ -371,7 +371,7 @@ export default function FacultyDashboard() {
             <p>Use the sidebar to navigate between your supervised students, tripartite agreements, credit approvals, and final evaluations.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
               {[
-                { section: "students",    label: "Supervised Students",   count: supervisedStudents.length,          color: "border-cyan-700/50 hover:border-cyan-500" },
+                { section: "students",    label: "Supervised Students",   count: supervisedStudents.length,          color: "border-[#FF7900]/30 hover:border-[#FF7900]" },
                 { section: "agreements",  label: "Tripartite Agreements", count: agreements.length,                  color: "border-orange-700/50 hover:border-orange-500" },
                 { section: "credits",     label: "Credit Approvals",      count: creditApprovals.filter(c => c.status === "PENDING").length, color: "border-emerald-700/50 hover:border-emerald-500" },
                 { section: "evaluations", label: "Final Evaluations",     count: evaluations.length,                 color: "border-purple-700/50 hover:border-purple-500" },
@@ -387,7 +387,7 @@ export default function FacultyDashboard() {
                       navigateToSection(s);
                     }
                   }}
-                  className={`flex justify-between items-center p-4 rounded-xl bg-[#14181d] border ${color} transition-colors cursor-pointer select-none`}
+                  className={`flex justify-between items-center p-4 rounded-xl bg-[#111111] border ${color} transition-colors cursor-pointer select-none`}
                 >
                   <span className="font-semibold text-white">{label}</span>
                   <span className="text-xs font-mono text-gray-400">{count}</span>
@@ -408,7 +408,7 @@ export default function FacultyDashboard() {
           />
           {loading ? (
             <div className="py-8 text-center text-gray-400 text-xs">
-              <div className="w-6 h-6 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+              <div className="w-6 h-6 border-2 border-[#FF7900] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
               Loading students…
             </div>
           ) : supervisedStudents.length === 0 ? (
@@ -420,7 +420,7 @@ export default function FacultyDashboard() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#262e38] text-gray-400 uppercase tracking-wider text-[11px]">
+                  <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
                     <th className="py-3 px-3">Student</th>
                     <th className="py-3 px-3">Reg. No.</th>
                     <th className="py-3 px-3">Department</th>
@@ -428,7 +428,7 @@ export default function FacultyDashboard() {
                     <th className="py-3 px-3">Agreement Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#262e38]">
+                <tbody className="divide-y divide-[#303030]">
                   {supervisedStudents.map((s) => (
                     <tr key={String(s.id)} className="hover:bg-[#1f242c] transition-colors">
                       <td className="py-3 px-3">
@@ -460,7 +460,7 @@ export default function FacultyDashboard() {
           />
           {loading ? (
             <div className="py-8 text-center text-gray-400 text-xs">
-              <div className="w-6 h-6 border-2 border-cyan-500 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
+              <div className="w-6 h-6 border-2 border-[#FF7900] border-t-transparent rounded-full animate-spin mx-auto mb-2" />
               Loading agreements…
             </div>
           ) : agreements.length === 0 ? (
@@ -476,7 +476,7 @@ export default function FacultyDashboard() {
                   <h3 className="text-sm font-bold text-white mb-3">Student Work Hour Approvals</h3>
                   <div className="space-y-3">
                     {pendingHours.map((log) => (
-                      <div key={log._id} className="bg-[#14181d] border border-[#262e38] rounded-xl p-4 text-xs space-y-2">
+                      <div key={log._id} className="bg-[#111111] border border-[#303030] rounded-xl p-4 text-xs space-y-2">
                         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-[#222830] pb-2">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="font-bold text-white">{log.studentId?.name || "Student"}</span>
@@ -496,7 +496,7 @@ export default function FacultyDashboard() {
                         </div>
 
                         {/* Context Row: Employer, Role, Dept, Submitted */}
-                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#A8BBCB] py-0.5">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#A1A1A1] py-0.5">
                           {log.agreementId?.employerId && (
                             <span className="flex items-center gap-1 text-gray-300">
                               <span className="text-gray-500">Employer:</span>
@@ -565,14 +565,14 @@ export default function FacultyDashboard() {
                       </div>
                     ))}
                   </div>
-                  <div className="border-t border-[#262e38] mt-5 mb-4" />
+                  <div className="border-t border-[#303030] mt-5 mb-4" />
                 </div>
               )}
 
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-[#262e38] text-gray-400 uppercase tracking-wider text-[11px]">
+                    <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
                       <th className="py-2.5 px-3">Student</th>
                       <th className="py-2.5 px-3">Partner Organization</th>
                       <th className="py-2.5 px-3">Signatures Status</th>
@@ -580,7 +580,7 @@ export default function FacultyDashboard() {
                       <th className="py-2.5 px-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#262e38]">
+                  <tbody className="divide-y divide-[#303030]">
                     {agreements.map((agr) => {
                       const studentSig = agr.signatures?.find((s) => s.signerRole === "STUDENT");
                       const employerSig = agr.signatures?.find((s) => s.signerRole === "EMPLOYER_ADMIN");
@@ -640,7 +640,7 @@ export default function FacultyDashboard() {
                               <button
                                 type="button"
                                 onClick={() => setSelectedAgreement(agr)}
-                                className="px-2.5 py-1 text-[11px] bg-[#1a232e] hover:bg-[#243141] text-cyan-300 border border-cyan-700/50 rounded-lg transition-colors"
+                                className="px-2.5 py-1 text-[11px] bg-[#111111] hover:bg-[#202020] text-[#FF8C24] border border-[#FF7900]/30 rounded-lg transition-colors"
                               >
                                 View Details
                               </button>
@@ -648,7 +648,7 @@ export default function FacultyDashboard() {
                                 <button
                                   type="button"
                                   onClick={() => handleSignAgreement(agr._id)}
-                                  className="px-3 py-1 bg-cyan-700 hover:bg-cyan-600 text-white font-bold rounded-lg transition-colors cursor-pointer text-[11px]"
+                                  className="px-3 py-1 bg-[#FF7900] hover:bg-[#FF8C24] text-white font-bold rounded-lg transition-colors cursor-pointer text-[11px]"
                                 >
                                   Countersign
                                 </button>
@@ -669,10 +669,10 @@ export default function FacultyDashboard() {
           {/* Tripartite Agreement Details Modal */}
           {selectedAgreement && (
             <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-              <div className="bg-[#18232F] border border-[#293746] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl p-6">
-                <div className="flex items-center justify-between pb-4 border-b border-[#293746] mb-5">
+              <div className="bg-[#171717] border border-[#303030] rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl p-6">
+                <div className="flex items-center justify-between pb-4 border-b border-[#303030] mb-5">
                   <div>
-                    <span className="text-xs font-bold uppercase text-cyan-400 tracking-wider">
+                    <span className="text-xs font-bold uppercase text-[#FF7900] tracking-wider">
                       Tripartite Educational Agreement
                     </span>
                     <h2 className="text-lg font-bold text-white mt-0.5">
@@ -690,7 +690,7 @@ export default function FacultyDashboard() {
 
                 <div className="space-y-4 text-xs">
                   {/* Agreement Metadata Card */}
-                  <div className="p-4 rounded-xl bg-[#101D2C] border border-[#293746] grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  <div className="p-4 rounded-xl bg-[#111111] border border-[#303030] grid grid-cols-2 sm:grid-cols-3 gap-3">
                     <div>
                       <span className="text-gray-400 block text-[10px] uppercase font-semibold">Status</span>
                       <div className="mt-1">
@@ -717,8 +717,8 @@ export default function FacultyDashboard() {
 
                   {/* Student & Employer Details */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div className="p-4 rounded-xl bg-[#101D2C] border border-[#293746]">
-                      <span className="text-[#55D6D0] font-bold block mb-1">Student Intern</span>
+                    <div className="p-4 rounded-xl bg-[#111111] border border-[#303030]">
+                      <span className="text-[#FF7900] font-bold block mb-1">Student Intern</span>
                       <p className="text-white font-semibold text-sm">{selectedAgreement.studentId?.name || "Student"}</p>
                       <p className="text-gray-400 text-[11px] mt-0.5">
                         UID: <span className="text-orange-400 font-mono font-bold">{selectedAgreement.studentId?.uid || "N/A"}</span>
@@ -731,7 +731,7 @@ export default function FacultyDashboard() {
                       </p>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-[#101D2C] border border-[#293746]">
+                    <div className="p-4 rounded-xl bg-[#111111] border border-[#303030]">
                       <span className="text-orange-400 font-bold block mb-1">Partner Organization</span>
                       <p className="text-white font-semibold text-sm">
                         {selectedAgreement.employerId?.companyName || selectedAgreement.employerId?.organisationName || selectedAgreement.employerId?.name || "Employer"}
@@ -753,7 +753,7 @@ export default function FacultyDashboard() {
                       {(() => {
                         const sSig = selectedAgreement.signatures?.find((s) => s.signerRole === "STUDENT");
                         return (
-                          <div className="p-3.5 rounded-xl bg-[#101D2C] border border-[#293746] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                          <div className="p-3.5 rounded-xl bg-[#111111] border border-[#303030] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                             <div>
                               <div className="flex items-center gap-2">
                                 <span className="font-bold text-white">Student Signature</span>
@@ -782,7 +782,7 @@ export default function FacultyDashboard() {
                       {(() => {
                         const eSig = selectedAgreement.signatures?.find((s) => s.signerRole === "EMPLOYER_ADMIN");
                         return (
-                          <div className="p-3.5 rounded-xl bg-[#101D2C] border border-[#293746] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                          <div className="p-3.5 rounded-xl bg-[#111111] border border-[#303030] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
                             <div>
                               <div className="flex items-center gap-2">
                                 <span className="font-bold text-white">Employer Signature</span>
@@ -813,11 +813,11 @@ export default function FacultyDashboard() {
                         const isSigned = fSig?.status === "SIGNED";
 
                         return (
-                          <div className="p-3.5 rounded-xl bg-[#101D2C] border border-[#293746] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                          <div className="p-3.5 rounded-xl bg-[#111111] border border-[#303030] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
                             <div>
                               <div className="flex items-center gap-2">
                                 <span className="font-bold text-white">Faculty Supervisor Countersignature</span>
-                                <span className="text-xs text-cyan-300 font-semibold">(You — Shreya Rawat)</span>
+                                <span className="text-xs text-[#FF8C24] font-semibold">(You — Shreya Rawat)</span>
                               </div>
                               <span className="text-[11px] text-gray-400 block mt-0.5">
                                 Academic endorsement and validation under university regulations
@@ -835,7 +835,7 @@ export default function FacultyDashboard() {
                                     await handleSignAgreement(selectedAgreement._id);
                                     setSelectedAgreement(null);
                                   }}
-                                  className="px-4 py-2 bg-gradient-to-r from-cyan-600 to-teal-600 hover:from-cyan-500 hover:to-teal-500 text-white font-bold rounded-xl shadow-lg transition-all text-xs flex items-center gap-1.5"
+                                  className="px-4 py-2 bg-[#FF7900] hover:bg-[#FF8C24] text-white font-bold rounded-xl shadow-lg transition-all text-xs flex items-center gap-1.5"
                                 >
                                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -851,7 +851,7 @@ export default function FacultyDashboard() {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#293746] flex justify-end">
+                <div className="mt-6 pt-4 border-t border-[#303030] flex justify-end">
                   <button
                     type="button"
                     onClick={() => setSelectedAgreement(null)}
@@ -888,7 +888,7 @@ export default function FacultyDashboard() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#262e38] text-gray-400 uppercase tracking-wider text-[11px]">
+                  <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
                     <th className="py-3 px-3">Student</th>
                     <th className="py-3 px-3">Credit Scheme</th>
                     <th className="py-3 px-3">Credits</th>
@@ -898,7 +898,7 @@ export default function FacultyDashboard() {
                     <th className="py-3 px-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#262e38]">
+                <tbody className="divide-y divide-[#303030]">
                   {creditApprovals.map((ca) => (
                     <tr key={ca._id} className="hover:bg-[#1f242c] transition-colors">
                       <td className="py-3 px-3 font-semibold text-white">
@@ -990,7 +990,7 @@ export default function FacultyDashboard() {
                 return (
                   <div
                     key={ev._id}
-                    className="bg-[#14181d] border border-[#262e38] rounded-xl p-5 hover:border-[#3a4553] transition-colors"
+                    className="bg-[#111111] border border-[#303030] rounded-xl p-5 hover:border-[#404040] transition-colors"
                   >
                     <div className="flex flex-col sm:flex-row justify-between items-start gap-3">
                       {/* Student info */}
@@ -1029,7 +1029,7 @@ export default function FacultyDashboard() {
 
                     {/* Remarks */}
                     {ev.remarks && (
-                      <div className="mt-3 bg-[#1a1f27] border border-[#2e3742] rounded-lg px-4 py-2.5 text-xs text-gray-300 italic">
+                      <div className="mt-3 bg-[#202020] border border-[#303030] rounded-lg px-4 py-2.5 text-xs text-gray-300 italic">
                         &ldquo;{ev.remarks}&rdquo;
                       </div>
                     )}
@@ -1038,7 +1038,7 @@ export default function FacultyDashboard() {
                     {ev.rubricId?.criteria?.length > 0 && (
                       <div className="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2">
                         {ev.rubricId.criteria.map((c) => (
-                          <div key={c.name} className="bg-[#1a1f27] rounded-lg p-2.5 text-[10px]">
+                          <div key={c.name} className="bg-[#202020] rounded-lg p-2.5 text-[10px]">
                             <div className="text-gray-400 font-semibold truncate">{c.name}</div>
                             <div className="text-gray-200 font-mono mt-0.5">Max: {c.maxScore}</div>
                           </div>

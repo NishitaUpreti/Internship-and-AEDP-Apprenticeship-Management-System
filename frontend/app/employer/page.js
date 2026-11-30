@@ -234,8 +234,8 @@ export default function EmployerDashboard() {
   };
 
   // ── Active section ring helper ──────────────────────────────────────────────
-  const activeCls = "bg-[#1a1f27] border-orange-500/30 shadow-orange-900/10 shadow-lg";
-  const inactiveCls = "bg-[#181c22] border-gray-800";
+  const activeCls = "bg-[#1a1f27] border-[#FF7900]/30 shadow-orange-900/10 shadow-lg";
+  const inactiveCls = "bg-[#171717] border-[#303030]";
 
   return (
     <div className="space-y-8 text-gray-100">
@@ -267,10 +267,10 @@ export default function EmployerDashboard() {
       {/* ── DASHBOARD / Welcome Banner ───────────────────────────────────────── */}
       <div
         id="dashboard"
-        className={`p-6 rounded-2xl bg-gradient-to-r from-[#1c2229] to-[#161a1e] border shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-mt-20 transition-all ${
+        className={`p-6 rounded-2xl bg-gradient-to-r from-[#171717] to-[#111111] border shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-mt-20 transition-all ${
           activeSection === "" || activeSection === "dashboard"
-            ? "border-orange-500/30 ring-1 ring-orange-500/20"
-            : "border-gray-800"
+            ? "border-[#FF7900]/30 ring-1 ring-[#FF7900]/20"
+            : "border-[#303030]"
         }`}
       >
         <div>
@@ -284,7 +284,7 @@ export default function EmployerDashboard() {
             <span>Authorized Employer Admin</span>
             <span>|</span>
             <span>
-              UID: <span className="text-orange-400 font-mono font-bold">{user?.uid || "EMP-000001"}</span>
+              UID: <span className="text-[#FF7900] font-mono font-bold">{user?.uid || "EMP-000001"}</span>
             </span>
           </p>
         </div>
@@ -292,7 +292,7 @@ export default function EmployerDashboard() {
         <button
           type="button"
           onClick={() => navigateToSection("post")}
-          className="px-4 py-2.5 bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold rounded-xl shadow-lg transition-colors flex items-center gap-2 cursor-pointer"
+          className="px-4 py-2.5 bg-[#FF7900] hover:bg-[#FF8C24] text-white text-xs font-bold rounded-xl shadow-lg transition-colors flex items-center gap-2 cursor-pointer"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -313,7 +313,7 @@ export default function EmployerDashboard() {
               navigateToSection("opportunities");
             }
           }}
-          className="p-4 rounded-xl bg-[#181c22] border border-gray-800 hover:border-orange-500/40 hover:bg-[#1a2027] transition-all cursor-pointer select-none"
+          className="p-4 rounded-xl bg-[#171717] border border-[#303030] hover:border-[#FF7900]/40 hover:bg-[#202020] transition-all cursor-pointer select-none"
         >
           <span className="text-[11px] text-gray-400 font-medium uppercase tracking-wider block">Active Postings</span>
           <p className="text-2xl font-bold text-white mt-1">{stats.activePostings}</p>
@@ -329,10 +329,10 @@ export default function EmployerDashboard() {
               navigateToSection("applicants");
             }
           }}
-          className="p-4 rounded-xl bg-[#181c22] border border-gray-800 hover:border-orange-500/40 hover:bg-[#1a2027] transition-all cursor-pointer select-none"
+          className="p-4 rounded-xl bg-[#171717] border border-[#303030] hover:border-[#FF7900]/40 hover:bg-[#202020] transition-all cursor-pointer select-none"
         >
           <span className="text-[11px] text-gray-400 font-medium uppercase tracking-wider block">Candidate Applications</span>
-          <p className="text-2xl font-bold text-orange-400 mt-1">{stats.totalApplicants}</p>
+          <p className="text-2xl font-bold text-[#FF7900] mt-1">{stats.totalApplicants}</p>
           <span className="text-[10px] text-gray-500 mt-1 block">Submitted across all positions</span>
         </div>
         <div
@@ -345,7 +345,7 @@ export default function EmployerDashboard() {
               navigateToSection("interns");
             }
           }}
-          className="p-4 rounded-xl bg-[#181c22] border border-gray-800 hover:border-orange-500/40 hover:bg-[#1a2027] transition-all cursor-pointer select-none"
+          className="p-4 rounded-xl bg-[#171717] border border-[#303030] hover:border-[#FF7900]/40 hover:bg-[#202020] transition-all cursor-pointer select-none"
         >
           <span className="text-[11px] text-gray-400 font-medium uppercase tracking-wider block">Active Placements</span>
           <p className="text-2xl font-bold text-emerald-400 mt-1">{stats.activePlacements}</p>
@@ -371,8 +371,8 @@ export default function EmployerDashboard() {
               Select an opportunity to view its candidate pool, change statuses and extend offers
             </p>
           </div>
-          <span className="text-xs font-mono text-gray-300 bg-[#14181d] px-3 py-1.5 rounded-lg border border-[#2e3742]">
-            Opportunities: <strong className="text-orange-400">{opportunities.length}</strong>
+          <span className="text-xs font-mono text-gray-300 bg-[#111111] px-3 py-1.5 rounded-lg border border-[#303030]">
+            Opportunities: <strong className="text-[#FF7900]">{opportunities.length}</strong>
           </span>
         </div>
 
@@ -391,7 +391,7 @@ export default function EmployerDashboard() {
             <button
               type="button"
               onClick={() => navigateToSection("post")}
-              className="mt-4 px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs rounded-xl shadow transition-colors cursor-pointer"
+              className="mt-4 px-4 py-2 bg-[#FF7900] hover:bg-[#FF8C24] text-white font-semibold text-xs rounded-xl shadow transition-colors cursor-pointer"
             >
               Post Opportunity
             </button>
@@ -401,7 +401,7 @@ export default function EmployerDashboard() {
             {opportunities.map((opp) => (
               <div
                 key={opp._id}
-                className="bg-[#14181d] border border-[#262e38] rounded-xl p-4 hover:border-[#35404d] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="bg-[#111111] border border-[#303030] rounded-xl p-4 hover:border-[#404040] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -459,7 +459,7 @@ export default function EmployerDashboard() {
           <button
             type="button"
             onClick={() => navigateToSection("post")}
-            className="text-xs font-semibold px-3 py-1.5 bg-[#14181d] hover:bg-[#252b33] border border-[#2e3742] text-orange-400 rounded-xl transition-colors cursor-pointer"
+            className="text-xs font-semibold px-3 py-1.5 bg-[#111111] hover:bg-[#202020] border border-[#303030] text-[#FF7900] rounded-xl transition-colors cursor-pointer"
           >
             + New Role
           </button>
@@ -482,7 +482,7 @@ export default function EmployerDashboard() {
             <button
               type="button"
               onClick={() => navigateToSection("post")}
-              className="mt-4 px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs rounded-xl shadow transition-colors cursor-pointer"
+              className="mt-4 px-4 py-2 bg-[#FF7900] hover:bg-[#FF8C24] text-white font-semibold text-xs rounded-xl shadow transition-colors cursor-pointer"
             >
               Post First Opportunity
             </button>
@@ -500,7 +500,7 @@ export default function EmployerDashboard() {
               return (
                 <div
                   key={opp._id}
-                  className="bg-[#14181d] border border-[#262e38] rounded-xl p-5 hover:border-[#35404d] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="bg-[#111111] border border-[#303030] rounded-xl p-5 hover:border-[#404040] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
@@ -515,7 +515,7 @@ export default function EmployerDashboard() {
                       >
                         {opp.status}
                       </span>
-                      <span className="text-[10px] px-2 py-0.5 rounded-full font-medium bg-[#1c2127] text-gray-300 border border-[#2e3742]">
+                      <span className="text-[10px] px-2 py-0.5 rounded-full font-medium bg-[#202020] text-gray-300 border border-[#303030]">
                         {opp.type === "APPRENTICESHIP" ? "AEDP Apprenticeship" : opp.type}
                       </span>
                     </div>
@@ -561,7 +561,7 @@ export default function EmployerDashboard() {
                         setEditingOpportunity(opp);
                         setShowCreateModal(true);
                       }}
-                      className="px-3 py-2 text-xs font-semibold text-gray-300 hover:text-white bg-[#1c2127] hover:bg-[#252b33] border border-[#2e3742] rounded-xl transition-colors cursor-pointer"
+                      className="px-3 py-2 text-xs font-semibold text-gray-300 hover:text-white bg-[#202020] hover:bg-[#202020] border border-[#303030] rounded-xl transition-colors cursor-pointer"
                     >
                       Edit
                     </button>
@@ -599,7 +599,7 @@ export default function EmployerDashboard() {
             <h2 className="text-base font-bold text-white mb-1">Active Placement Roster &amp; Tripartite Agreements</h2>
             <p className="text-xs text-gray-400">Formal contracts linking student interns, enterprise supervisors, and academic faculty</p>
           </div>
-          <span className="text-xs font-mono text-gray-300 bg-[#14181d] px-3 py-1.5 rounded-lg border border-[#2e3742]">
+          <span className="text-xs font-mono text-gray-300 bg-[#111111] px-3 py-1.5 rounded-lg border border-[#303030]">
             Total Placed: <strong className="text-emerald-400">{agreements.length}</strong>
           </span>
         </div>
@@ -615,14 +615,14 @@ export default function EmployerDashboard() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#262e38] text-gray-400 uppercase tracking-wider text-[11px]">
+                <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
                   <th className="py-2.5 px-3">Student Name</th>
                   <th className="py-2.5 px-3">Faculty Mentor</th>
                   <th className="py-2.5 px-3">Contract Status</th>
                   <th className="py-2.5 px-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#262e38]">
+              <tbody className="divide-y divide-[#303030]">
                 {agreements.map((agr) => (
                   <tr key={agr._id} className="hover:bg-[#1f242c] transition-colors">
                     <td className="py-3 px-3 font-semibold text-white">

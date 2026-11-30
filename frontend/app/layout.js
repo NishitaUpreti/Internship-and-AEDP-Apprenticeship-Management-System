@@ -12,8 +12,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="h-full bg-[#101D2C]">
-      <body className="min-h-screen flex flex-col bg-[#101D2C] text-gray-100 antialiased font-sans">
+    <html lang="en" className="h-full bg-[#0A0A0A]">
+      <body className="min-h-screen flex flex-col bg-[#0A0A0A] text-[#F5F5F5] antialiased font-sans selection:bg-[#FF7900]/30 selection:text-white">
         {children}
       </body>
     </html>

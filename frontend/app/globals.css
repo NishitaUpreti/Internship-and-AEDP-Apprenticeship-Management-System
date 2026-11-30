@@ -1,25 +1,54 @@
 @import "tailwindcss";
 
 :root {
-  --background: #101D2C;
-  --foreground: #FFFFFF;
-  --card: #18232F;
-  --border: #293746;
-  --brand-teal: #16A99C;
-  --brand-cyan: #55D6D0;
+  /* Core Institutional Charcoal & Black Palette */
+  --background: #0A0A0A;
+  --background-secondary: #111111;
+  --card: #171717;
+  --surface-elevated: #202020;
+  --border: #303030;
+  --border-hover: #404040;
+  --border-subtle: #242424;
+
+  /* Vivid Orange Accent System */
   --brand-orange: #FF7900;
-  --text-muted: #A8BBCB;
+  --brand-orange-hover: #FF8C24;
+  --brand-orange-subtle: rgba(255, 121, 0, 0.12);
+  --brand-orange-border: rgba(255, 121, 0, 0.35);
+  --brand-orange-glow: rgba(255, 121, 0, 0.25);
+
+  /* High-Contrast Editorial Typography */
+  --foreground: #F5F5F5;
+  --text-primary: #F5F5F5;
+  --text-secondary: #A1A1A1;
+  --text-muted: #707070;
+
+  /* Semantic Feedback Tokens */
+  --success-text: #34D399;
+  --success-bg: rgba(16, 185, 129, 0.12);
+  --success-border: rgba(16, 185, 129, 0.3);
+  --warning-text: #FBBF24;
+  --warning-bg: rgba(245, 158, 11, 0.12);
+  --warning-border: rgba(245, 158, 11, 0.3);
+  --danger-text: #F87171;
+  --danger-bg: rgba(239, 68, 68, 0.12);
+  --danger-border: rgba(239, 68, 68, 0.3);
+
+  /* Backward Compatibility Aliases */
+  --brand-teal: #FF7900;
+  --brand-cyan: #FF8C24;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* ─── Global interaction polish ─────────────────────────────────────────────── */
+/* ─── Global Interaction & Focus Polish ──────────────────────────────────────── */
 
-/* Smooth pointer cursor on all interactive elements */
 button,
 [role="button"],
 a,
@@ -28,7 +57,6 @@ label[for] {
   cursor: pointer;
 }
 
-/* Disabled elements: no pointer */
 button:disabled,
 input:disabled,
 select:disabled,
@@ -37,29 +65,132 @@ textarea:disabled {
   opacity: 0.5;
 }
 
-/* Consistent focus ring across all focusable elements (keyboard nav) */
+/* Accessible, high-contrast orange focus ring */
 :focus-visible {
-  outline: 2px solid rgb(249 115 22 / 0.6); /* orange-500/60 */
+  outline: 2px solid #FF7900;
   outline-offset: 2px;
   border-radius: 6px;
 }
 
-/* Remove default outline — we apply our own via :focus-visible */
 :focus:not(:focus-visible) {
   outline: none;
 }
 
-/* ─── Table row hover ────────────────────────────────────────────────────────── */
-/* Provides a consistent subtle row highlight across all dashboard tables.    */
-/* Each <tr> already carries hover:bg-[#1f242c] via Tailwind; this is a      */
-/* fallback for tables that don't use Tailwind hover utilities.               */
-tbody tr {
-  transition: background-color 150ms ease;
+/* ─── Custom Dark Minimalist Scrollbars ─────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-/* ─── Card hover baseline ───────────────────────────────────────────────────── */
-/* Opportunity cards, applicant cards, stat cards all share these transitions. */
-/* Individual component classes override specifics (border color, shadow).    */
+::-webkit-scrollbar-track {
+  background: #0A0A0A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 4px;
+  border: 1px solid #171717;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #383838;
+}
+
+/* ─── Table Row Transitions ─────────────────────────────────────────────────── */
+tbody tr {
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+tbody tr:hover {
+  background-color: #1a1a1a;
+}
+
+/* ─── Card Hover Baseline ───────────────────────────────────────────────────── */
 .card-hover {
-  transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.card-hover:hover {
+  border-color: #404040;
+}
+
+/* ─── Reusable Design Tokens & Component Classes ─────────────────────────────── */
+
+.portal-surface {
+  background-color: #171717;
+  border: 1px solid #303030;
+}
+
+.portal-surface-elevated {
+  background-color: #202020;
+  border: 1px solid #383838;
+}
+
+.portal-surface-input {
+  background-color: #111111;
+  border: 1px solid #303030;
+  color: #F5F5F5;
+}
+
+.portal-surface-input:focus {
+  border-color: #FF7900;
+  box-shadow: 0 0 0 1px #FF7900;
+}
+
+.portal-btn-primary {
+  background-color: #FF7900;
+  color: #FFFFFF;
+  font-weight: 600;
+  transition: all 180ms ease;
+  box-shadow: 0 4px 14px rgba(255, 121, 0, 0.22);
+}
+
+.portal-btn-primary:hover:not(:disabled) {
+  background-color: #FF8C24;
+  box-shadow: 0 6px 20px rgba(255, 121, 0, 0.32);
+  transform: translateY(-1px);
+}
+
+.portal-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.portal-btn-secondary {
+  background-color: #171717;
+  border: 1px solid #303030;
+  color: #F5F5F5;
+  font-weight: 500;
+  transition: all 180ms ease;
+}
+
+.portal-btn-secondary:hover:not(:disabled) {
+  background-color: #202020;
+  border-color: #404040;
+  color: #FFFFFF;
+}
+
+.portal-badge-orange {
+  background-color: rgba(255, 121, 0, 0.12);
+  border: 1px solid rgba(255, 121, 0, 0.35);
+  color: #FF8C24;
+}
+
+.portal-badge-neutral {
+  background-color: #202020;
+  border: 1px solid #303030;
+  color: #A1A1A1;
+}
+
+.portal-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #A1A1A1;
+}
+
+.editorial-header {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #F5F5F5;
 }
