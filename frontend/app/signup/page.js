@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import AuthShell from "../components/AuthShell";
 import { WorkLedgerIcon } from "../components/WorkLedgerLogo";
 
 export default function Signup() {
@@ -335,740 +336,661 @@ export default function Signup() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-[#F5F5F5] flex items-center justify-center p-4 sm:p-6 lg:p-12">
-      {/* Container with Split Layout matching Login */}
-      <div className="w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-[#303030] bg-[#111111] shadow-2xl">
-        
-        {/* Left Side: Brand Identity & Registration Flow Guidance */}
-        <div className="lg:col-span-5 p-8 sm:p-10 bg-gradient-to-br from-[#121212] via-[#0E0E0E] to-[#0A0A0A] border-b lg:border-b-0 lg:border-r border-[#303030] flex flex-col justify-between relative overflow-hidden">
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#FF7900] via-[#FF8C24] to-transparent"></div>
-          <div className="absolute -top-24 -left-24 w-72 h-72 bg-[#FF7900]/10 rounded-full blur-3xl pointer-events-none"></div>
-
-          <div>
-            {/* Logo */}
-            <Link href="/" className="inline-flex items-center gap-3 group mb-8">
-              <WorkLedgerIcon size={44} className="group-hover:scale-105 transition-transform" />
-              <div>
-                <span className="text-xl font-extrabold tracking-tight text-white block">
-                  Work<span className="text-[#FF7900]">Ledger</span>
-                </span>
-                <span className="text-[10px] uppercase font-bold tracking-[0.18em] text-[#FF8C24] block mt-0.5">
-                  Verified Work. Earned Credit.
-                </span>
-              </div>
-            </Link>
-
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF7900]/10 border border-[#FF7900]/30 text-[#FF8C24] text-[11px] font-bold uppercase tracking-wider mb-5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FF7900] animate-pulse"></span>
-              Onboarding Gateway
-            </div>
-
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#F5F5F5] leading-tight mb-4">
-              Institutional Student &amp; Partner Registration.
-            </h1>
-
-            <p className="text-xs sm:text-sm text-[#A1A1A1] leading-relaxed mb-6">
-              Create your verified student profile through institutional email OTP verification, or submit an accredited enterprise access request.
-            </p>
-
-            {/* Registration Safeguards */}
-            <div className="space-y-3 mb-6">
-              <div className="p-3 rounded-xl bg-[#171717] border border-[#262626] text-xs">
-                <span className="text-[#FF7900] font-bold block mb-0.5">01 // Academic Identity Protection</span>
-                <p className="text-[#A1A1A1] text-[11px]">Direct registration requires matching your university roll number against the institutional roster.</p>
-              </div>
-
-              <div className="p-3 rounded-xl bg-[#171717] border border-[#262626] text-xs">
-                <span className="text-[#FF7900] font-bold block mb-0.5">02 // Single-Use Email OTP</span>
-                <p className="text-[#A1A1A1] text-[11px]">A 6-digit cryptographic verification code is sent directly to your registered university inbox.</p>
-              </div>
-
-              <div className="p-3 rounded-xl bg-[#171717] border border-[#262626] text-xs">
-                <span className="text-[#FF7900] font-bold block mb-0.5">03 // Immutable Credit Record</span>
-                <p className="text-[#A1A1A1] text-[11px]">Academic program, branch, and CGPA are verified and locked to prevent credit fabrication.</p>
-              </div>
-            </div>
+    <AuthShell
+      headerTag="Onboarding"
+      headerSub="// CREDENTIAL_STANDARD_W3C"
+      sessionTag="SESSION 0X4F9B"
+      headline="join."
+      bandLabel="VERIFICATION // CREDENTIAL INFRASTRUCTURE"
+      hashLabel="HASH: NCRF-REGISTRY-V2"
+      footerLeft="TLS 1.3 ENCRYPTED • WORKLEDGER REGISTRY"
+    >
+      <div className="bg-[var(--wl-auth-card)] backdrop-blur-xl p-6 sm:p-8 rounded-2xl w-full max-w-xl shadow-2xl border border-[var(--wl-border)]">
+        {/* Card Header */}
+        <div className="mb-6 pb-4 border-b border-[var(--wl-border)]">
+          <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.18em]">
+            <span className="text-[var(--wl-text-muted)]">Credential Onboarding</span>
+            <span className="text-[#FF7900] font-semibold">01 / 02</span>
           </div>
-
-          <div className="pt-6 border-t border-[#242424] flex items-center justify-between text-[10px] font-mono text-[#707070]">
-            <span>ROSTER VERIFIED</span>
-            <span>NEP 2020 COMPLIANT</span>
-          </div>
+          <Link href="/" className="mt-2 inline-flex items-center gap-2.5 group">
+            <WorkLedgerIcon size={28} className="group-hover:scale-105 transition-transform shrink-0" />
+            <h2 className="text-[var(--wl-text)] text-xl font-bold tracking-tight">
+              Create WorkLedger Account
+            </h2>
+          </Link>
         </div>
 
-        {/* Right Side: Tabbed Registration Form */}
-        <div className="lg:col-span-7 p-8 sm:p-10 bg-[#171717] flex flex-col justify-between">
-          <div>
-            {/* Header */}
-            <div className="mb-6">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF7900] block mb-1">
-                Account Creation
+        {/* Access Role Navigation Tabs */}
+        <div className="mb-6">
+          <div className="grid grid-cols-3 gap-1.5 p-1 bg-[var(--wl-input-bg)] rounded-xl border border-[var(--wl-border)]">
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("student");
+                setError("");
+                setSuccess("");
+                resetStudentFlow();
+              }}
+              className={`py-2 px-2 text-xs font-semibold rounded-lg transition text-center cursor-pointer ${
+                activeTab === "student"
+                  ? "bg-[#FF7900]/15 border border-[#FF7900]/60 text-[#FF7900] shadow-sm"
+                  : "text-[var(--wl-text-muted)] hover:text-[var(--wl-text)]"
+              }`}
+            >
+              Student Signup
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("employer");
+                setError("");
+                setSuccess("");
+              }}
+              className={`py-2 px-2 text-xs font-semibold rounded-lg transition text-center cursor-pointer ${
+                activeTab === "employer"
+                  ? "bg-[#FF7900]/15 border border-[#FF7900]/60 text-[#FF7900] shadow-sm"
+                  : "text-[var(--wl-text-muted)] hover:text-[var(--wl-text)]"
+              }`}
+            >
+              Employers
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("staff");
+                setError("");
+                setSuccess("");
+              }}
+              className={`py-2 px-2 text-xs font-semibold rounded-lg transition text-center cursor-pointer ${
+                activeTab === "staff"
+                  ? "bg-[#FF7900]/15 border border-[#FF7900]/60 text-[#FF7900] shadow-sm"
+                  : "text-[var(--wl-text-muted)] hover:text-[var(--wl-text)]"
+              }`}
+            >
+              Staff Access
+            </button>
+          </div>
+          <p className="text-[11px] text-[var(--wl-text-muted)] text-center mt-2">
+            {activeTab === "student" && "Direct student registration via university-verified OTP."}
+            {activeTab === "employer" && "Corporate access requires institutional administrative approval."}
+            {activeTab === "staff" && "Faculty and Industry Supervisors require administrative verification."}
+          </p>
+        </div>
+
+        {/* ------------------------------------------------------------- */}
+        {/* TAB 1: STUDENT FLOW */}
+        {/* ------------------------------------------------------------- */}
+        {activeTab === "student" && (
+          <div className="space-y-5">
+            {/* Stage Indicator */}
+            <div className="flex items-center justify-between text-xs px-2.5 py-2 bg-[var(--wl-input-bg)] rounded-lg border border-[var(--wl-border)]">
+              <span className={`font-semibold flex items-center gap-1.5 ${studentStep >= 1 ? "text-[#FF7900]" : "text-[var(--wl-text-subtle)]"}`}>
+                <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${studentStep >= 1 ? "bg-[#FF7900] text-white" : "bg-[var(--wl-surface-alt)] text-[var(--wl-text-muted)]"}`}>1</span>
+                Roll Number
               </span>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#F5F5F5]">
-                {activeTab === "student"
-                  ? "Student Self-Registration"
-                  : activeTab === "employer"
-                  ? "Request Organization Access"
-                  : "Institutional Staff Verification"}
-              </h2>
+              <span className="text-[var(--wl-text-subtle)]">→</span>
+              <span className={`font-semibold flex items-center gap-1.5 ${studentStep >= 2 ? "text-[#FF7900]" : "text-[var(--wl-text-subtle)]"}`}>
+                <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${studentStep >= 2 ? "bg-[#FF7900] text-white" : "bg-[var(--wl-surface-alt)] text-[var(--wl-text-muted)]"}`}>2</span>
+                Email OTP
+              </span>
+              <span className="text-[var(--wl-text-subtle)]">→</span>
+              <span className={`font-semibold flex items-center gap-1.5 ${studentStep >= 3 ? "text-emerald-500" : "text-[var(--wl-text-subtle)]"}`}>
+                <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] ${studentStep >= 3 ? "bg-emerald-600 text-white" : "bg-[var(--wl-surface-alt)] text-[var(--wl-text-muted)]"}`}>3</span>
+                Complete
+              </span>
             </div>
 
-            {/* Access Role Tabs */}
-            <div className="mb-6">
-              <div className="grid grid-cols-3 gap-1.5 p-1 bg-[#111111] rounded-xl border border-[#303030]">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("student");
-                    setError("");
-                    setSuccess("");
-                    resetStudentFlow();
-                  }}
-                  className={`py-2 px-2 text-xs font-semibold rounded-lg transition text-center ${
-                    activeTab === "student"
-                      ? "bg-[#FF7900] text-white shadow-md shadow-[#FF7900]/20"
-                      : "text-[#A1A1A1] hover:text-[#F5F5F5] hover:bg-[#1a1a1a]"
-                  }`}
-                >
-                  Student
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("employer");
-                    setError("");
-                    setSuccess("");
-                  }}
-                  className={`py-2 px-2 text-xs font-semibold rounded-lg transition text-center ${
-                    activeTab === "employer"
-                      ? "bg-[#FF7900] text-white shadow-md shadow-[#FF7900]/20"
-                      : "text-[#A1A1A1] hover:text-[#F5F5F5] hover:bg-[#1a1a1a]"
-                  }`}
-                >
-                  Employer
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveTab("staff");
-                    setError("");
-                    setSuccess("");
-                  }}
-                  className={`py-2 px-2 text-xs font-semibold rounded-lg transition text-center ${
-                    activeTab === "staff"
-                      ? "bg-[#FF7900] text-white shadow-md shadow-[#FF7900]/20"
-                      : "text-[#A1A1A1] hover:text-[#F5F5F5] hover:bg-[#1a1a1a]"
-                  }`}
-                >
-                  Staff Access
-                </button>
-              </div>
-              <p className="text-[11px] text-[#A1A1A1] text-center mt-2.5">
-                {activeTab === "student" && "Direct student registration via university-verified OTP."}
-                {activeTab === "employer" && "Corporate access requires institutional administrative approval."}
-                {activeTab === "staff" && "Faculty and Industry Supervisors require administrative verification."}
-              </p>
-            </div>
-
-            {/* ------------------------------------------------------------- */}
-            {/* TAB 1: STUDENT FLOW */}
-            {/* ------------------------------------------------------------- */}
-            {activeTab === "student" && (
-              <div className="space-y-5">
-                {/* Stage Indicator */}
-                <div className="flex items-center justify-between text-xs px-3 py-2 bg-[#111111] rounded-xl border border-[#303030]">
-                  <span className={`font-semibold flex items-center gap-1.5 ${studentStep >= 1 ? "text-[#FF7900]" : "text-[#707070]"}`}>
-                    <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${studentStep >= 1 ? "bg-[#FF7900] text-white" : "bg-[#262626] text-[#707070]"}`}>1</span>
-                    Roll Number
-                  </span>
-                  <span className="text-[#404040]">→</span>
-                  <span className={`font-semibold flex items-center gap-1.5 ${studentStep >= 2 ? "text-[#FF7900]" : "text-[#707070]"}`}>
-                    <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${studentStep >= 2 ? "bg-[#FF7900] text-white" : "bg-[#262626] text-[#707070]"}`}>2</span>
-                    Email OTP
-                  </span>
-                  <span className="text-[#404040]">→</span>
-                  <span className={`font-semibold flex items-center gap-1.5 ${studentStep >= 3 ? "text-[#34D399]" : "text-[#707070]"}`}>
-                    <span className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${studentStep >= 3 ? "bg-[#34D399] text-white" : "bg-[#262626] text-[#707070]"}`}>3</span>
-                    Complete
+            {/* STAGE 1: Registration Number Entry */}
+            {studentStep === 1 && (
+              <div className="p-5 rounded-xl bg-[var(--wl-input-bg)] border border-[var(--wl-border)] shadow-sm space-y-4">
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF7900] bg-[#FF7900]/10 border border-[#FF7900]/30 px-2.5 py-1 rounded">
+                    Student Verification
                   </span>
                 </div>
+                <p className="text-xs text-[var(--wl-text-secondary)] leading-relaxed">
+                  Enter your university registration number. Your university-registered email will be securely located and an OTP will be dispatched automatically.
+                </p>
 
-                {/* STAGE 1: Registration Number Entry */}
-                {studentStep === 1 && (
-                  <div className="p-5 rounded-2xl bg-[#141414] border border-[#303030] shadow-sm space-y-4">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF7900] bg-[#FF7900]/15 px-2.5 py-1 rounded-md border border-[#FF7900]/30">
-                        Step 1 // Roll Number Lookup
-                      </span>
-                    </div>
-                    <p className="text-xs text-[#A1A1A1] leading-relaxed">
-                      Enter your 8-digit university roll number. We will look up your record in the institutional database and dispatch an OTP to your registered email.
-                    </p>
+                <div>
+                  <label className="block text-xs font-semibold text-[var(--wl-text-secondary)] mb-1.5">
+                    Registration Number (8-digit)
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. 12410147"
+                    value={regNumber}
+                    onChange={(e) => {
+                      setRegNumber(e.target.value.trim());
+                      setStepError("");
+                    }}
+                    className="w-full p-3 text-sm rounded-lg bg-[var(--wl-surface)] text-[var(--wl-text)] border border-[var(--wl-border)] focus:border-[#FF7900] outline-none transition font-mono tracking-wider placeholder:text-[var(--wl-text-subtle)]"
+                  />
+                </div>
 
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-2">
-                        University Registration Number
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="e.g. 12410147"
-                        value={regNumber}
-                        onChange={(e) => {
-                          setRegNumber(e.target.value.trim());
-                          setStepError("");
-                        }}
-                        className="w-full p-3 text-sm rounded-xl bg-[#111111] text-[#F5F5F5] border border-[#303030] focus:border-[#FF7900] focus:ring-1 focus:ring-[#FF7900] outline-none transition font-mono tracking-wider placeholder-[#707070]"
-                      />
-                    </div>
+                {stepError && (
+                  <div className="p-3 bg-red-950/40 border border-red-700/60 rounded-lg text-xs text-red-200">
+                    {stepError}
+                  </div>
+                )}
 
-                    {stepError && (
-                      <div className="p-3 bg-red-950/40 border border-red-700/60 rounded-xl text-xs text-red-200 flex items-center gap-2">
-                        <svg className="w-4 h-4 shrink-0 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                        <span>{stepError}</span>
-                      </div>
-                    )}
+                <button
+                  type="button"
+                  onClick={handleInitiateVerification}
+                  disabled={isInitiating || !regNumber}
+                  className="w-full py-3 bg-[#FF7900] hover:bg-[#FF8C24] text-white text-sm font-semibold rounded-lg transition disabled:opacity-50 cursor-pointer shadow-md shadow-[#FF7900]/20 flex items-center justify-center gap-2"
+                >
+                  {isInitiating ? (
+                    <>
+                      <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                      <span>Searching University Database...</span>
+                    </>
+                  ) : (
+                    <span>Verify Roll Number &rarr;</span>
+                  )}
+                </button>
+              </div>
+            )}
 
+            {/* STAGE 2: Email OTP Verification */}
+            {studentStep === 2 && (
+              <div className="p-5 rounded-xl bg-[var(--wl-input-bg)] border border-[var(--wl-border)] shadow-sm space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF7900] bg-[#FF7900]/10 border border-[#FF7900]/30 px-2.5 py-1 rounded">
+                    Verify Your University Email
+                  </span>
+                  <button
+                    type="button"
+                    onClick={resetStudentFlow}
+                    className="text-xs text-[var(--wl-text-muted)] hover:text-[var(--wl-text)] underline cursor-pointer"
+                  >
+                    Change Registration No.
+                  </button>
+                </div>
+
+                <div className="p-3.5 bg-[var(--wl-surface)] border border-[var(--wl-border)] rounded-lg text-xs text-[var(--wl-text-secondary)] space-y-1">
+                  <div className="flex items-center gap-1.5 font-semibold text-emerald-500">
+                    <span>✓</span>
+                    <span>OTP sent successfully</span>
+                  </div>
+                  <p className="text-[var(--wl-text-secondary)]">
+                    We have sent a 6-digit verification code to:
+                  </p>
+                  <p className="text-[var(--wl-text)] font-mono font-bold text-sm bg-[var(--wl-input-bg)] p-2 rounded border border-[var(--wl-border)]">
+                    {maskedEmail || "Your registered university email"}
+                  </p>
+                  <p className="text-[11px] text-[var(--wl-text-muted)] pt-1">
+                    Please check your university-registered inbox to continue. The code expires in 5 minutes.
+                  </p>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[var(--wl-text-secondary)] mb-1.5 text-center">
+                    Enter 6-Digit Verification Code
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="· · · · · ·"
+                    value={otp}
+                    onChange={(e) => {
+                      const val = e.target.value.replace(/\D/g, "").slice(0, 6);
+                      setOtp(val);
+                      setStepError("");
+                    }}
+                    maxLength={6}
+                    autoFocus
+                    className="w-full p-3 text-center text-2xl font-mono tracking-[0.5em] rounded-lg bg-[var(--wl-surface)] text-[#FF7900] border border-[var(--wl-border)] focus:border-[#FF7900] outline-none transition"
+                  />
+                </div>
+
+                {stepError && (
+                  <div className="p-3 bg-red-950/40 border border-red-700/60 rounded-lg text-xs text-red-200">
+                    {stepError}
+                  </div>
+                )}
+                {stepSuccess && (
+                  <div className="p-2.5 bg-emerald-950/40 border border-emerald-700/60 rounded-lg text-xs text-emerald-200">
+                    {stepSuccess}
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={handleVerifyOtp}
+                  disabled={isVerifyingOtp || otp.length !== 6}
+                  className="w-full py-3 bg-[#FF7900] hover:bg-[#FF8C24] text-white text-sm font-semibold rounded-lg transition disabled:opacity-50 cursor-pointer shadow-md shadow-[#FF7900]/20 flex items-center justify-center gap-2"
+                >
+                  {isVerifyingOtp ? (
+                    <>
+                      <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                      <span>Verifying Code...</span>
+                    </>
+                  ) : (
+                    <span>Confirm &amp; Proceed &rarr;</span>
+                  )}
+                </button>
+
+                <div className="text-center pt-1">
+                  {cooldown > 0 ? (
+                    <span className="text-xs text-[var(--wl-text-muted)]">
+                      Resend OTP in <strong className="text-[#FF7900] font-mono">{cooldown}s</strong>
+                    </span>
+                  ) : (
                     <button
                       type="button"
-                      onClick={handleInitiateVerification}
-                      disabled={isInitiating || !regNumber}
-                      className="w-full py-3.5 bg-[#FF7900] hover:bg-[#FF8C24] text-white text-sm font-semibold rounded-xl transition disabled:opacity-50 cursor-pointer shadow-lg shadow-[#FF7900]/20 flex items-center justify-center gap-2"
+                      onClick={handleResendOtp}
+                      disabled={isInitiating}
+                      className="text-xs text-[#FF7900] hover:underline font-semibold cursor-pointer"
                     >
-                      {isInitiating ? (
-                        <>
-                          <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                          <span>Searching University Database...</span>
-                        </>
-                      ) : (
-                        <span>Verify Roll Number &rarr;</span>
-                      )}
+                      {isInitiating ? "Sending new code..." : "Resend OTP"}
                     </button>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* STAGE 3: Auto-Filled Academic Details & Complete Registration */}
+            {studentStep === 3 && verifiedStudent && (
+              <form onSubmit={handleStudentSubmit} className="space-y-5">
+                <div className="p-4 rounded-xl bg-[var(--wl-input-bg)] border border-emerald-500/50 shadow-md space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                      University-Verified Student Details
+                    </span>
+                    <span className="text-[11px] font-mono px-2 py-0.5 bg-emerald-950/40 text-emerald-300 rounded border border-emerald-700/50">
+                      {verifiedStudent.registrationNumber}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2.5 text-xs bg-[var(--wl-surface)] p-3 rounded-lg border border-[var(--wl-border)]">
+                    <div>
+                      <span className="text-[var(--wl-text-muted)] block text-[11px]">Full Name</span>
+                      <strong className="text-[var(--wl-text)] text-xs">{verifiedStudent.name}</strong>
+                    </div>
+                    <div>
+                      <span className="text-[var(--wl-text-muted)] block text-[11px]">Registered Email</span>
+                      <strong className="text-[var(--wl-text-secondary)] text-xs font-mono break-all">{verifiedStudent.email}</strong>
+                    </div>
+                    <div>
+                      <span className="text-[var(--wl-text-muted)] block text-[11px]">Branch / Program</span>
+                      <strong className="text-[var(--wl-text)] text-xs">{verifiedStudent.branch || verifiedStudent.department}</strong>
+                    </div>
+                    <div>
+                      <span className="text-[var(--wl-text-muted)] block text-[11px]">Semester</span>
+                      <span className="text-[var(--wl-text-secondary)] text-xs font-medium">Semester {verifiedStudent.semester || "—"}</span>
+                    </div>
+                    <div>
+                      <span className="text-[var(--wl-text-muted)] block text-[11px]">Cumulative CGPA</span>
+                      <strong className="text-emerald-400 text-xs">{verifiedStudent.cgpa !== undefined ? verifiedStudent.cgpa : "—"}</strong>
+                    </div>
+                    <div>
+                      <span className="text-[var(--wl-text-muted)] block text-[11px]">Academic Status</span>
+                      <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-950/40 text-emerald-300 border border-emerald-700/50">
+                        {verifiedStudent.academicStatus || "ACTIVE"}
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="text-[11px] text-[var(--wl-text-muted)] flex items-center gap-1">
+                    <span>🔒</span>
+                    Academic records verified via institutional registry and locked for compliance.
+                  </p>
+                </div>
+
+                <div className="space-y-4 pt-1">
+                  <div>
+                    <label className="block text-[var(--wl-text-secondary)] text-xs font-medium mb-1.5">
+                      Create Password
+                    </label>
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      placeholder="Minimum 6 characters"
+                      required
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      className="w-full p-3 text-sm rounded-lg bg-[var(--wl-surface)] text-[var(--wl-text)] border border-[var(--wl-border)] focus:border-[#FF7900] outline-none placeholder:text-[var(--wl-text-subtle)]"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-[var(--wl-text-secondary)] text-xs font-medium mb-1.5">
+                      Confirm Password
+                    </label>
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      placeholder="Re-enter your password"
+                      required
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      className="w-full p-3 text-sm rounded-lg bg-[var(--wl-surface)] text-[var(--wl-text)] border border-[var(--wl-border)] focus:border-[#FF7900] outline-none placeholder:text-[var(--wl-text-subtle)]"
+                    />
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      id="showPass"
+                      checked={showPassword}
+                      onChange={(e) => setShowPassword(e.target.checked)}
+                      className="rounded accent-[#FF7900]"
+                    />
+                    <label htmlFor="showPass" className="text-xs text-[var(--wl-text-muted)] cursor-pointer">
+                      Show passwords
+                    </label>
+                  </div>
+                </div>
+
+                {error && (
+                  <div className="p-3 bg-red-950/40 border border-red-700/60 rounded-lg text-xs text-red-200">
+                    {error}
+                  </div>
+                )}
+                {success && (
+                  <div className="p-3 bg-emerald-950/40 border border-emerald-700/60 rounded-lg text-xs text-emerald-200">
+                    {success}
                   </div>
                 )}
 
-                {/* STAGE 2: Email OTP Verification */}
-                {studentStep === 2 && (
-                  <div className="p-5 rounded-2xl bg-[#141414] border border-[#303030] shadow-sm space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF7900] bg-[#FF7900]/15 px-2.5 py-1 rounded-md border border-[#FF7900]/30">
-                        Step 2 // Enter Verification Code
-                      </span>
-                      <button
-                        type="button"
-                        onClick={resetStudentFlow}
-                        className="text-xs text-[#A1A1A1] hover:text-[#F5F5F5] underline"
-                      >
-                        Change Roll No.
-                      </button>
-                    </div>
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="w-full py-3.5 bg-[#FF7900] hover:bg-[#FF8C24] text-white text-sm font-semibold rounded-lg transition disabled:opacity-50 cursor-pointer shadow-lg shadow-[#FF7900]/20 flex items-center justify-center gap-2"
+                >
+                  {isLoading ? (
+                    <>
+                      <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                      <span>Creating Student Account...</span>
+                    </>
+                  ) : (
+                    <span>Complete Registration &amp; Launch Portal &rarr;</span>
+                  )}
+                </button>
+              </form>
+            )}
+          </div>
+        )}
 
-                    <div className="p-3.5 bg-[#171717] border border-[#303030] rounded-xl text-xs space-y-2">
-                      <div className="flex items-center gap-1.5 font-semibold text-[#34D399]">
-                        <span>✓</span>
-                        <span>OTP dispatched to registered email</span>
-                      </div>
-                      <p className="text-[#A1A1A1]">
-                        We have dispatched a 6-digit code to:
-                      </p>
-                      <p className="text-white font-mono font-bold text-sm bg-[#111111] p-2.5 rounded-lg border border-[#303030]">
-                        {maskedEmail || "Your registered university email"}
-                      </p>
-                      <p className="text-[11px] text-[#707070]">
-                        Check your institutional inbox. Code expires in 5 minutes.
-                      </p>
-                    </div>
+        {/* ------------------------------------------------------------- */}
+        {/* TAB 2: EMPLOYER REGISTRATION FORM */}
+        {/* ------------------------------------------------------------- */}
+        {activeTab === "employer" && (
+          <div className="space-y-4">
+            {empSubmitted ? (
+              <div className="p-6 bg-emerald-950/30 border border-emerald-700/50 rounded-xl text-center space-y-3">
+                <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center text-xl">
+                  ✓
+                </div>
+                <h3 className="font-bold text-sm text-emerald-300">Access Request Received</h3>
+                <p className="text-xs text-[var(--wl-text-secondary)] leading-relaxed max-w-sm mx-auto">
+                  Thank you for applying to join the WorkLedger Employer Network. Your application has been logged for administrative verification.
+                </p>
+                <div className="pt-2">
+                  <Link
+                    href="/login"
+                    className="inline-block px-4 py-2 bg-[var(--wl-surface-alt)] hover:opacity-90 text-[var(--wl-text)] border border-[var(--wl-border)] text-xs font-semibold rounded-lg transition"
+                  >
+                    Return to Login
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleEmployerRequestSubmit} className="space-y-3.5">
+                <div className="p-3 bg-[var(--wl-input-bg)] border border-[#FF7900]/30 rounded-lg text-xs">
+                  <p className="font-semibold text-[#FF7900] mb-0.5">Accredited Employer Onboarding</p>
+                  <p className="text-[var(--wl-text-secondary)] text-[11px] leading-relaxed">
+                    Partner with participating universities to post internships, manage selections, issue offers, and verify real work-hours for earned academic credit.
+                  </p>
+                </div>
 
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-2 text-center">
-                        6-Digit Verification Code
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="· · · · · ·"
-                        value={otp}
-                        onChange={(e) => {
-                          const val = e.target.value.replace(/\D/g, "").slice(0, 6);
-                          setOtp(val);
-                          setStepError("");
-                        }}
-                        maxLength={6}
-                        autoFocus
-                        className="w-full p-3.5 text-center text-3xl font-mono tracking-[0.5em] rounded-xl bg-[#111111] text-[#FF7900] border border-[#303030] focus:border-[#FF7900] focus:ring-1 focus:ring-[#FF7900] outline-none transition"
-                      />
-                    </div>
+                <div>
+                  <label className="block text-[var(--wl-text-secondary)] text-xs font-medium mb-1">Company / Organization Name *</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Acme Technologies Pvt Ltd"
+                    required
+                    value={empForm.companyName}
+                    onChange={(e) => setEmpForm({ ...empForm, companyName: e.target.value })}
+                    className="w-full p-2.5 text-xs rounded-lg bg-[var(--wl-surface)] text-[var(--wl-text)] border border-[var(--wl-border)] focus:border-[#FF7900] outline-none placeholder:text-[var(--wl-text-subtle)]"
+                  />
+                </div>
 
-                    {stepError && (
-                      <div className="p-3 bg-red-950/40 border border-red-700/60 rounded-xl text-xs text-red-200">
-                        {stepError}
-                      </div>
-                    )}
-                    {stepSuccess && (
-                      <div className="p-3 bg-emerald-950/40 border border-emerald-700/60 rounded-xl text-xs text-emerald-200">
-                        {stepSuccess}
-                      </div>
-                    )}
+                <div>
+                  <label className="block text-[var(--wl-text-secondary)] text-xs font-medium mb-1">Contact Person Name *</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Priya Sharma"
+                    required
+                    value={empForm.contactPersonName}
+                    onChange={(e) => setEmpForm({ ...empForm, contactPersonName: e.target.value })}
+                    className="w-full p-2.5 text-xs rounded-lg bg-[var(--wl-surface)] text-[var(--wl-text)] border border-[var(--wl-border)] focus:border-[#FF7900] outline-none placeholder:text-[var(--wl-text-subtle)]"
+                  />
+                </div>
 
+                <div>
+                  <label className="block text-[var(--wl-text-secondary)] text-xs font-medium mb-1">Official Company Email *</label>
+                  <input
+                    type="email"
+                    placeholder="hr@acme.com or recruiter@acme.com"
+                    required
+                    value={empForm.officialEmail}
+                    onChange={(e) => setEmpForm({ ...empForm, officialEmail: e.target.value })}
+                    className="w-full p-2.5 text-xs rounded-lg bg-[var(--wl-surface)] text-[var(--wl-text)] border border-[var(--wl-border)] focus:border-[#FF7900] outline-none placeholder:text-[var(--wl-text-subtle)]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="block text-[var(--wl-text-secondary)] text-xs font-medium mb-1">Contact Phone *</label>
+                    <input
+                      type="tel"
+                      placeholder="+91 98765 43210"
+                      required
+                      value={empForm.phone}
+                      onChange={(e) => setEmpForm({ ...empForm, phone: e.target.value })}
+                      className="w-full p-2.5 text-xs rounded-lg bg-[var(--wl-surface)] text-[var(--wl-text)] border border-[var(--wl-border)] focus:border-[#FF7900] outline-none placeholder:text-[var(--wl-text-subtle)]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[var(--wl-text-secondary)] text-xs font-medium mb-1">Company Website</label>
+                    <input
+                      type="url"
+                      placeholder="https://acme.com"
+                      value={empForm.website}
+                      onChange={(e) => setEmpForm({ ...empForm, website: e.target.value })}
+                      className="w-full p-2.5 text-xs rounded-lg bg-[var(--wl-surface)] text-[var(--wl-text)] border border-[var(--wl-border)] focus:border-[#FF7900] outline-none placeholder:text-[var(--wl-text-subtle)]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[var(--wl-text-secondary)] text-xs font-medium mb-1">Brief Description / Internship Opportunities</label>
+                  <textarea
+                    rows={2}
+                    placeholder="Software engineering, data analytics, product management..."
+                    value={empForm.description}
+                    onChange={(e) => setEmpForm({ ...empForm, description: e.target.value })}
+                    className="w-full p-2.5 text-xs rounded-lg bg-[var(--wl-surface)] text-[var(--wl-text)] border border-[var(--wl-border)] focus:border-[#FF7900] outline-none resize-none placeholder:text-[var(--wl-text-subtle)]"
+                  />
+                </div>
+
+                {empError && (
+                  <div className="p-3 bg-red-950/40 border border-red-700/60 rounded-lg text-xs text-red-200">
+                    {empError}
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={empLoading}
+                  className="w-full py-3 bg-[#FF7900] hover:bg-[#FF8C24] text-white font-semibold rounded-lg transition disabled:opacity-50 cursor-pointer shadow-md shadow-[#FF7900]/20 flex items-center justify-center gap-2 text-xs"
+                >
+                  {empLoading ? (
+                    <>
+                      <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                      <span>Submitting Employer Request...</span>
+                    </>
+                  ) : (
+                    <span>Submit Employer Access Request &rarr;</span>
+                  )}
+                </button>
+              </form>
+            )}
+          </div>
+        )}
+
+        {/* ------------------------------------------------------------- */}
+        {/* TAB 3: STAFF ACCESS REQUEST FORM */}
+        {/* ------------------------------------------------------------- */}
+        {activeTab === "staff" && (
+          <div className="space-y-4">
+            {staffSubmitted ? (
+              <div className="p-6 bg-emerald-950/30 border border-emerald-700/50 rounded-xl text-center space-y-3">
+                <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center text-xl">
+                  ✓
+                </div>
+                <h3 className="font-bold text-sm text-emerald-300">Staff Access Request Submitted</h3>
+                <p className="text-xs text-[var(--wl-text-secondary)] leading-relaxed max-w-sm mx-auto">
+                  Your supervisor credentials request has been forwarded to the institutional administrator for department authorization.
+                </p>
+                <div className="pt-2">
+                  <Link
+                    href="/login"
+                    className="inline-block px-4 py-2 bg-[var(--wl-surface-alt)] hover:opacity-90 text-[var(--wl-text)] border border-[var(--wl-border)] text-xs font-semibold rounded-lg transition"
+                  >
+                    Return to Login
+                  </Link>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleStaffRequestSubmit} className="space-y-3.5">
+                <div className="p-3 bg-[var(--wl-input-bg)] border border-[#FF7900]/30 rounded-lg text-xs">
+                  <p className="font-semibold text-[#FF7900] mb-0.5">Institutional Staff Verification</p>
+                  <p className="text-[var(--wl-text-secondary)] text-[11px] leading-relaxed">
+                    Faculty Supervisors and Industry Supervisors require administrative verification to oversee student agreements, log hour approvals, and submit evaluations.
+                  </p>
+                </div>
+
+                <div>
+                  <label className="block text-[var(--wl-text-secondary)] text-xs font-medium mb-1">Requested Privilege Role *</label>
+                  <div className="grid grid-cols-2 gap-2">
                     <button
                       type="button"
-                      onClick={handleVerifyOtp}
-                      disabled={isVerifyingOtp || otp.length !== 6}
-                      className="w-full py-3.5 bg-[#FF7900] hover:bg-[#FF8C24] text-white text-sm font-semibold rounded-xl transition disabled:opacity-50 cursor-pointer shadow-lg shadow-[#FF7900]/20 flex items-center justify-center gap-2"
+                      onClick={() => setStaffForm({ ...staffForm, requestedRole: "FACULTY_SUPERVISOR" })}
+                      className={`p-2.5 text-xs font-semibold rounded-lg border text-center transition cursor-pointer ${
+                        staffForm.requestedRole === "FACULTY_SUPERVISOR"
+                          ? "bg-[#FF7900]/15 border-[#FF7900]/60 text-[#FF7900] shadow-sm"
+                          : "bg-[var(--wl-surface)] border-[var(--wl-border)] text-[var(--wl-text-muted)] hover:text-[var(--wl-text)]"
+                      }`}
                     >
-                      {isVerifyingOtp ? (
-                        <>
-                          <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                          <span>Verifying Code...</span>
-                        </>
-                      ) : (
-                        <span>Verify OTP &amp; Proceed &rarr;</span>
-                      )}
+                      Faculty Supervisor
                     </button>
+                    <button
+                      type="button"
+                      onClick={() => setStaffForm({ ...staffForm, requestedRole: "INDUSTRY_SUPERVISOR" })}
+                      className={`p-2.5 text-xs font-semibold rounded-lg border text-center transition cursor-pointer ${
+                        staffForm.requestedRole === "INDUSTRY_SUPERVISOR"
+                          ? "bg-[#FF7900]/15 border-[#FF7900]/60 text-[#FF7900] shadow-sm"
+                          : "bg-[var(--wl-surface)] border-[var(--wl-border)] text-[var(--wl-text-muted)] hover:text-[var(--wl-text)]"
+                      }`}
+                    >
+                      Industry Supervisor
+                    </button>
+                  </div>
+                </div>
 
-                    <div className="text-center pt-1">
-                      {cooldown > 0 ? (
-                        <span className="text-xs text-[#A1A1A1]">
-                          Resend available in <strong className="text-[#FF7900] font-mono">{cooldown}s</strong>
-                        </span>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={handleResendOtp}
-                          disabled={isInitiating}
-                          className="text-xs text-[#FF7900] hover:text-[#FF8C24] font-semibold underline cursor-pointer"
-                        >
-                          {isInitiating ? "Sending new code..." : "Resend OTP"}
-                        </button>
-                      )}
-                    </div>
+                <div>
+                  <label className="block text-[var(--wl-text-secondary)] text-xs font-medium mb-1">Full Name *</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Dr. Ramesh Gupta"
+                    required
+                    value={staffForm.fullName}
+                    onChange={(e) => setStaffForm({ ...staffForm, fullName: e.target.value })}
+                    className="w-full p-2.5 text-xs rounded-lg bg-[var(--wl-surface)] text-[var(--wl-text)] border border-[var(--wl-border)] focus:border-[#FF7900] outline-none placeholder:text-[var(--wl-text-subtle)]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[var(--wl-text-secondary)] text-xs font-medium mb-1">Institutional / Work Email *</label>
+                  <input
+                    type="email"
+                    placeholder="r.gupta@university.edu or ramesh@company.com"
+                    required
+                    value={staffForm.institutionalEmail}
+                    onChange={(e) => setStaffForm({ ...staffForm, institutionalEmail: e.target.value })}
+                    className="w-full p-2.5 text-xs rounded-lg bg-[var(--wl-surface)] text-[var(--wl-text)] border border-[var(--wl-border)] focus:border-[#FF7900] outline-none placeholder:text-[var(--wl-text-subtle)]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="block text-[var(--wl-text-secondary)] text-xs font-medium mb-1">Department / Organization *</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Computer Science"
+                      required
+                      value={staffForm.department}
+                      onChange={(e) => setStaffForm({ ...staffForm, department: e.target.value })}
+                      className="w-full p-2.5 text-xs rounded-lg bg-[var(--wl-surface)] text-[var(--wl-text)] border border-[var(--wl-border)] focus:border-[#FF7900] outline-none placeholder:text-[var(--wl-text-subtle)]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[var(--wl-text-secondary)] text-xs font-medium mb-1">Designation</label>
+                    <input
+                      type="text"
+                      placeholder="e.g. Associate Professor"
+                      value={staffForm.designation}
+                      onChange={(e) => setStaffForm({ ...staffForm, designation: e.target.value })}
+                      className="w-full p-2.5 text-xs rounded-lg bg-[var(--wl-surface)] text-[var(--wl-text)] border border-[var(--wl-border)] focus:border-[#FF7900] outline-none placeholder:text-[var(--wl-text-subtle)]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[var(--wl-text-secondary)] text-xs font-medium mb-1">Contact Phone</label>
+                  <input
+                    type="tel"
+                    placeholder="+91 98765 43210"
+                    value={staffForm.phone}
+                    onChange={(e) => setStaffForm({ ...staffForm, phone: e.target.value })}
+                    className="w-full p-2.5 text-xs rounded-lg bg-[var(--wl-surface)] text-[var(--wl-text)] border border-[var(--wl-border)] focus:border-[#FF7900] outline-none placeholder:text-[var(--wl-text-subtle)]"
+                  />
+                </div>
+
+                {staffError && (
+                  <div className="p-3 bg-red-950/40 border border-red-700/60 rounded-lg text-xs text-red-200">
+                    {staffError}
                   </div>
                 )}
 
-                {/* STAGE 3: Auto-Filled Academic Details & Complete Registration */}
-                {studentStep === 3 && verifiedStudent && (
-                  <form onSubmit={handleStudentSubmit} className="space-y-5">
-                    <div className="p-4 rounded-2xl bg-[#141414] border border-[#303030] shadow-md space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#34D399] flex items-center gap-1.5">
-                          <span className="w-2 h-2 rounded-full bg-[#34D399] animate-pulse"></span>
-                          Institutional Roster Verified
-                        </span>
-                        <span className="text-[11px] font-mono px-2 py-0.5 bg-[#202020] text-[#FF8C24] rounded-md border border-[#383838]">
-                          {verifiedStudent.registrationNumber}
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-2.5 text-xs bg-[#111111] p-3 rounded-xl border border-[#262626]">
-                        <div>
-                          <span className="text-[#707070] block text-[11px]">Full Name</span>
-                          <strong className="text-white text-xs">{verifiedStudent.name}</strong>
-                        </div>
-                        <div>
-                          <span className="text-[#707070] block text-[11px]">Verified Email</span>
-                          <strong className="text-[#F5F5F5] text-xs font-mono break-all">{verifiedStudent.email}</strong>
-                        </div>
-                        <div>
-                          <span className="text-[#707070] block text-[11px]">Branch / Program</span>
-                          <strong className="text-white text-xs">{verifiedStudent.branch || verifiedStudent.department}</strong>
-                        </div>
-                        <div>
-                          <span className="text-[#707070] block text-[11px]">Semester</span>
-                          <span className="text-[#F5F5F5] text-xs font-medium">Semester {verifiedStudent.semester || "—"}</span>
-                        </div>
-                        <div>
-                          <span className="text-[#707070] block text-[11px]">Cumulative CGPA</span>
-                          <strong className="text-[#34D399] text-xs">{verifiedStudent.cgpa !== undefined ? verifiedStudent.cgpa : "—"}</strong>
-                        </div>
-                        <div>
-                          <span className="text-[#707070] block text-[11px]">Academic Status</span>
-                          <span className="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/30">
-                            {verifiedStudent.academicStatus || "ACTIVE"}
-                          </span>
-                        </div>
-                      </div>
-
-                      <p className="text-[11px] text-[#707070] flex items-center gap-1">
-                        <span>🔒</span>
-                        Academic data verified via university database and locked to prevent tampering.
-                      </p>
-                    </div>
-
-                    <div className="space-y-4 pt-1">
-                      <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-2">
-                          Create Account Password
-                        </label>
-                        <div className="relative">
-                          <input
-                            type={showPassword ? "text" : "password"}
-                            placeholder="Minimum 6 characters"
-                            required
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            className="w-full pl-3.5 pr-12 py-3 text-sm rounded-xl bg-[#111111] text-white border border-[#303030] focus:border-[#FF7900] focus:ring-1 focus:ring-[#FF7900] outline-none"
-                          />
-                          <button
-                            type="button"
-                            onClick={() => setShowPassword(!showPassword)}
-                            className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#707070] hover:text-[#F5F5F5] transition"
-                          >
-                            {showPassword ? "Hide" : "Show"}
-                          </button>
-                        </div>
-                      </div>
-
-                      <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-2">
-                          Confirm Password
-                        </label>
-                        <input
-                          type={showPassword ? "text" : "password"}
-                          placeholder="Re-enter your password"
-                          required
-                          value={confirmPassword}
-                          onChange={(e) => setConfirmPassword(e.target.value)}
-                          className="w-full p-3 text-sm rounded-xl bg-[#111111] text-white border border-[#303030] focus:border-[#FF7900] focus:ring-1 focus:ring-[#FF7900] outline-none"
-                        />
-                      </div>
-                    </div>
-
-                    {error && (
-                      <div className="p-3 bg-red-950/40 border border-red-700/60 rounded-xl text-xs text-red-200">
-                        {error}
-                      </div>
-                    )}
-                    {success && (
-                      <div className="p-3 bg-emerald-950/40 border border-emerald-700/60 rounded-xl text-xs text-emerald-200">
-                        {success}
-                      </div>
-                    )}
-
-                    <button
-                      type="submit"
-                      disabled={isLoading}
-                      className="w-full py-3.5 bg-[#FF7900] hover:bg-[#FF8C24] text-white font-semibold rounded-xl transition disabled:opacity-50 cursor-pointer shadow-lg shadow-[#FF7900]/20 flex items-center justify-center gap-2"
-                    >
-                      {isLoading ? (
-                        <>
-                          <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                          <span>Creating Student Account...</span>
-                        </>
-                      ) : (
-                        <span>Complete Student Registration &rarr;</span>
-                      )}
-                    </button>
-                  </form>
-                )}
-              </div>
-            )}
-
-            {/* ------------------------------------------------------------- */}
-            {/* TAB 2: EMPLOYER ACCESS REQUEST */}
-            {/* ------------------------------------------------------------- */}
-            {activeTab === "employer" && (
-              <div className="space-y-4">
-                {empSubmitted ? (
-                  <div className="p-6 rounded-2xl bg-[#141414] border border-[#34D399]/40 text-center space-y-3">
-                    <div className="w-12 h-12 rounded-full bg-[#34D399]/15 text-[#34D399] text-xl flex items-center justify-center mx-auto border border-[#34D399]/40">
-                      ✓
-                    </div>
-                    <h3 className="text-base font-bold text-white">Access Request Submitted</h3>
-                    <span className="inline-block px-3 py-1 bg-amber-950/40 border border-amber-600/50 text-amber-300 rounded-full text-xs font-semibold">
-                      Status: Awaiting Administrator Review
-                    </span>
-                    <p className="text-xs text-[#A1A1A1] leading-relaxed max-w-sm mx-auto">
-                      Thank you, <strong>{empForm.contactPersonName}</strong>. Your organization access request for{" "}
-                      <strong>{empForm.companyName}</strong> has been logged for administrative verification.
-                    </p>
-                    <p className="text-[11px] text-[#707070]">
-                      Upon approval, an activation invitation will be dispatched to{" "}
-                      <span className="text-white font-mono">{empForm.officialEmail}</span>.
-                    </p>
-                    <div className="pt-2">
-                      <Link
-                        href="/login"
-                        className="inline-block px-4 py-2 bg-[#202020] hover:bg-[#282828] border border-[#383838] text-white text-xs font-semibold rounded-xl transition"
-                      >
-                        Return to Login
-                      </Link>
-                    </div>
-                  </div>
-                ) : (
-                  <form onSubmit={handleEmployerRequestSubmit} className="space-y-3.5">
-                    <div className="p-3 bg-[#141414] border border-[#303030] rounded-xl text-xs text-[#A1A1A1]">
-                      <p className="font-semibold text-[#FF7900] mb-0.5">Corporate &amp; Employer Governance</p>
-                      <p className="text-[11px] leading-relaxed text-[#707070]">
-                        Direct self-creation of active Employer accounts is disabled for academic safety. Please submit your company details for administrator onboarding.
-                      </p>
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-1">Company / Organization Name *</label>
-                      <input
-                        type="text"
-                        placeholder="e.g. Acme Technologies Pvt Ltd"
-                        required
-                        value={empForm.companyName}
-                        onChange={(e) => setEmpForm({ ...empForm, companyName: e.target.value })}
-                        className="w-full p-2.5 text-xs rounded-xl bg-[#111111] text-white border border-[#303030] focus:border-[#FF7900] outline-none"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2">
-                      <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-1">Contact Person *</label>
-                        <input
-                          type="text"
-                          placeholder="e.g. Sarah Connor"
-                          required
-                          value={empForm.contactPersonName}
-                          onChange={(e) => setEmpForm({ ...empForm, contactPersonName: e.target.value })}
-                          className="w-full p-2.5 text-xs rounded-xl bg-[#111111] text-white border border-[#303030] focus:border-[#FF7900] outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-1">Contact Phone *</label>
-                        <input
-                          type="tel"
-                          placeholder="+91 98765 43210"
-                          required
-                          value={empForm.phone}
-                          onChange={(e) => setEmpForm({ ...empForm, phone: e.target.value })}
-                          className="w-full p-2.5 text-xs rounded-xl bg-[#111111] text-white border border-[#303030] focus:border-[#FF7900] outline-none"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-1">Official Corporate Email *</label>
-                      <input
-                        type="email"
-                        placeholder="contact@company.com"
-                        required
-                        value={empForm.officialEmail}
-                        onChange={(e) => setEmpForm({ ...empForm, officialEmail: e.target.value })}
-                        className="w-full p-2.5 text-xs rounded-xl bg-[#111111] text-white border border-[#303030] focus:border-[#FF7900] outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-1">Website URL (Optional)</label>
-                      <input
-                        type="url"
-                        placeholder="https://company.com"
-                        value={empForm.website}
-                        onChange={(e) => setEmpForm({ ...empForm, website: e.target.value })}
-                        className="w-full p-2.5 text-xs rounded-xl bg-[#111111] text-white border border-[#303030] focus:border-[#FF7900] outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-1">Organization Overview</label>
-                      <textarea
-                        rows={2}
-                        placeholder="Industry sector, corporate registration / CIN, or placement overview..."
-                        value={empForm.description}
-                        onChange={(e) => setEmpForm({ ...empForm, description: e.target.value })}
-                        className="w-full p-2.5 text-xs rounded-xl bg-[#111111] text-white border border-[#303030] focus:border-[#FF7900] outline-none resize-none"
-                      />
-                    </div>
-
-                    {empError && (
-                      <div className="p-3 bg-red-950/40 border border-red-700/60 rounded-xl text-xs text-red-200">
-                        {empError}
-                      </div>
-                    )}
-
-                    <button
-                      type="submit"
-                      disabled={empLoading}
-                      className="w-full py-3 bg-[#FF7900] hover:bg-[#FF8C24] text-white font-semibold rounded-xl transition disabled:opacity-50 cursor-pointer shadow-lg shadow-[#FF7900]/20 flex items-center justify-center gap-2 text-xs"
-                    >
-                      {empLoading ? (
-                        <>
-                          <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                          <span>Submitting Access Request...</span>
-                        </>
-                      ) : (
-                        <span>Submit Organization Access Request &rarr;</span>
-                      )}
-                    </button>
-                  </form>
-                )}
-              </div>
-            )}
-
-            {/* ------------------------------------------------------------- */}
-            {/* TAB 3: STAFF ACCESS REQUEST (Faculty & Supervisors) */}
-            {/* ------------------------------------------------------------- */}
-            {activeTab === "staff" && (
-              <div className="space-y-4">
-                {staffSubmitted ? (
-                  <div className="p-6 rounded-2xl bg-[#141414] border border-[#34D399]/40 text-center space-y-3">
-                    <div className="w-12 h-12 rounded-full bg-[#34D399]/15 text-[#34D399] text-xl flex items-center justify-center mx-auto border border-[#34D399]/40">
-                      ✓
-                    </div>
-                    <h3 className="text-base font-bold text-white">Staff Request Submitted</h3>
-                    <span className="inline-block px-3 py-1 bg-amber-950/40 border border-amber-600/50 text-amber-300 rounded-full text-xs font-semibold">
-                      Status: Awaiting Institutional Authorization
-                    </span>
-                    <p className="text-xs text-[#A1A1A1] leading-relaxed max-w-sm mx-auto">
-                      Thank you, <strong>{staffForm.fullName}</strong>. Your request for{" "}
-                      <strong>{staffForm.requestedRole === "FACULTY_SUPERVISOR" ? "Faculty Supervisor" : "Industry Supervisor"}</strong>{" "}
-                      privileges has been logged with the university administration desk.
-                    </p>
-                    <p className="text-[11px] text-[#707070]">
-                      Upon approval, an account activation invitation will be dispatched to{" "}
-                      <span className="text-white font-mono">{staffForm.institutionalEmail}</span>.
-                    </p>
-                    <div className="pt-2">
-                      <Link
-                        href="/login"
-                        className="inline-block px-4 py-2 bg-[#202020] hover:bg-[#282828] border border-[#383838] text-white text-xs font-semibold rounded-xl transition"
-                      >
-                        Return to Login
-                      </Link>
-                    </div>
-                  </div>
-                ) : (
-                  <form onSubmit={handleStaffRequestSubmit} className="space-y-3.5">
-                    <div className="p-3 bg-[#141414] border border-[#303030] rounded-xl text-xs text-[#A1A1A1]">
-                      <p className="font-semibold text-[#FF7900] mb-0.5">Institutional Staff Verification</p>
-                      <p className="text-[11px] leading-relaxed text-[#707070]">
-                        Faculty Supervisors and Industry Supervisors require administrative verification to oversee student agreements, log hour approvals, and submit evaluations.
-                      </p>
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-1">Requested Privilege Role *</label>
-                      <div className="grid grid-cols-2 gap-2">
-                        <button
-                          type="button"
-                          onClick={() => setStaffForm({ ...staffForm, requestedRole: "FACULTY_SUPERVISOR" })}
-                          className={`p-2.5 text-xs font-semibold rounded-xl border text-center transition ${
-                            staffForm.requestedRole === "FACULTY_SUPERVISOR"
-                              ? "bg-[#FF7900] text-white border-[#FF7900] shadow-sm"
-                              : "bg-[#111111] border-[#303030] text-[#A1A1A1] hover:border-[#404040]"
-                          }`}
-                        >
-                          Faculty Supervisor
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setStaffForm({ ...staffForm, requestedRole: "INDUSTRY_SUPERVISOR" })}
-                          className={`p-2.5 text-xs font-semibold rounded-xl border text-center transition ${
-                            staffForm.requestedRole === "INDUSTRY_SUPERVISOR"
-                              ? "bg-[#FF7900] text-white border-[#FF7900] shadow-sm"
-                              : "bg-[#111111] border-[#303030] text-[#A1A1A1] hover:border-[#404040]"
-                          }`}
-                        >
-                          Industry Supervisor
-                        </button>
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-1">Full Name *</label>
-                      <input
-                        type="text"
-                        placeholder="e.g. Dr. Ramesh Gupta"
-                        required
-                        value={staffForm.fullName}
-                        onChange={(e) => setStaffForm({ ...staffForm, fullName: e.target.value })}
-                        className="w-full p-2.5 text-xs rounded-xl bg-[#111111] text-white border border-[#303030] focus:border-[#FF7900] outline-none"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-1">Institutional / Work Email *</label>
-                      <input
-                        type="email"
-                        placeholder="r.gupta@university.edu or ramesh@company.com"
-                        required
-                        value={staffForm.institutionalEmail}
-                        onChange={(e) => setStaffForm({ ...staffForm, institutionalEmail: e.target.value })}
-                        className="w-full p-2.5 text-xs rounded-xl bg-[#111111] text-white border border-[#303030] focus:border-[#FF7900] outline-none"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2">
-                      <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-1">Department / Organization *</label>
-                        <input
-                          type="text"
-                          placeholder="e.g. Computer Science"
-                          required
-                          value={staffForm.department}
-                          onChange={(e) => setStaffForm({ ...staffForm, department: e.target.value })}
-                          className="w-full p-2.5 text-xs rounded-xl bg-[#111111] text-white border border-[#303030] focus:border-[#FF7900] outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-1">Designation</label>
-                        <input
-                          type="text"
-                          placeholder="e.g. Associate Professor"
-                          value={staffForm.designation}
-                          onChange={(e) => setStaffForm({ ...staffForm, designation: e.target.value })}
-                          className="w-full p-2.5 text-xs rounded-xl bg-[#111111] text-white border border-[#303030] focus:border-[#FF7900] outline-none"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A1A1A1] mb-1">Contact Phone</label>
-                      <input
-                        type="tel"
-                        placeholder="+91 98765 43210"
-                        value={staffForm.phone}
-                        onChange={(e) => setStaffForm({ ...staffForm, phone: e.target.value })}
-                        className="w-full p-2.5 text-xs rounded-xl bg-[#111111] text-white border border-[#303030] focus:border-[#FF7900] outline-none"
-                      />
-                    </div>
-
-                    {staffError && (
-                      <div className="p-3 bg-red-950/40 border border-red-700/60 rounded-xl text-xs text-red-200">
-                        {staffError}
-                      </div>
-                    )}
-
-                    <button
-                      type="submit"
-                      disabled={staffLoading}
-                      className="w-full py-3 bg-[#FF7900] hover:bg-[#FF8C24] text-white font-semibold rounded-xl transition disabled:opacity-50 cursor-pointer shadow-lg shadow-[#FF7900]/20 flex items-center justify-center gap-2 text-xs"
-                    >
-                      {staffLoading ? (
-                        <>
-                          <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                          <span>Submitting Staff Request...</span>
-                        </>
-                      ) : (
-                        <span>Submit Staff Access Request &rarr;</span>
-                      )}
-                    </button>
-                  </form>
-                )}
-              </div>
+                <button
+                  type="submit"
+                  disabled={staffLoading}
+                  className="w-full py-3 bg-[#FF7900] hover:bg-[#FF8C24] text-white font-semibold rounded-lg transition disabled:opacity-50 cursor-pointer shadow-md shadow-[#FF7900]/20 flex items-center justify-center gap-2 text-xs"
+                >
+                  {staffLoading ? (
+                    <>
+                      <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                      <span>Submitting Staff Request...</span>
+                    </>
+                  ) : (
+                    <span>Submit Staff Access Request &rarr;</span>
+                  )}
+                </button>
+              </form>
             )}
           </div>
+        )}
 
-          {/* Bottom Card Footer */}
-          <div className="mt-8 pt-6 border-t border-[#242424] text-center">
-            <p className="text-[#A1A1A1] text-xs">
-              Already have an institutional account?{" "}
-              <Link
-                href="/login"
-                className="text-[#FF7900] hover:text-[#FF8C24] font-semibold transition"
-              >
-                Sign in to your portal
-              </Link>
-            </p>
-          </div>
-        </div>
-
+        {/* Existing account link */}
+        <p className="text-[var(--wl-text-muted)] text-xs text-center mt-6 pt-4 border-t border-[var(--wl-border)]">
+          Already have an authorized account?{" "}
+          <Link href="/login" className="text-[#FF7900] hover:underline font-semibold">
+            Sign In
+          </Link>
+        </p>
       </div>
-    </div>
+    </AuthShell>
   );
 }

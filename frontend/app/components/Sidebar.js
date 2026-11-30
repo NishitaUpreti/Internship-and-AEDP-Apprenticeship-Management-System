@@ -8,16 +8,6 @@ import { WorkLedgerIcon } from "./WorkLedgerLogo";
 
 // ─── Hash tracking via useSyncExternalStore ───────────────────────────────────
 // Server snapshot = "" (no hash), client reads window.location.hash.
-//
-// WHY "p15_nav" custom event exists:
-//   Next.js <Link> uses history.pushState() internally for same-page hash
-//   navigation. pushState does NOT fire the native "hashchange" event (only
-//   direct location.hash assignment or manual URL bar changes do).
-//   "popstate" only fires on browser back/forward, not on forward pushState.
-//
-//   Solution: each sidebar Link's onClick dispatches "p15_nav" via a
-//   Promise microtask (so pushState has already updated window.location.hash
-//   before we re-read it). This gives instant single-click active updates.
 
 function subscribeHash(cb) {
   window.addEventListener("hashchange", cb);
@@ -100,7 +90,7 @@ export const ROLE_NAVIGATION = {
 function renderNavIcon(name, active) {
   const cls = active
     ? "text-[#FF7900]"
-    : "text-[#A1A1A1] group-hover:text-[#F5F5F5]";
+    : "text-[var(--wl-text-muted)] group-hover:text-[var(--wl-text)]";
   const base = `w-5 h-5 ${cls} transition-colors duration-200 shrink-0`;
 
   switch (name) {
@@ -188,27 +178,13 @@ function renderNavIcon(name, active) {
   }
 }
 
-/**
- * Determines whether a nav item should be highlighted as active.
- *
- * Rules (evaluated in priority order):
- *  1. Items with a hash (e.g. /student#applications):
- *     Active when both the pathname matches AND the current hash matches.
- *  2. Dashboard items (no hash, e.g. /student):
- *     Active ONLY when the pathname matches AND there is no hash
- *     (i.e. the user is on the bare route, not a hash section).
- *
- * This prevents Dashboard from staying active while a hash section is selected.
- */
 function computeIsActive(item, pathname, hash) {
   const [itemPath, itemHash] = item.href.split("#");
   const normalizedHash = itemHash ? `#${itemHash}` : "";
 
   if (normalizedHash) {
-    // Hash item: both path and hash must match
     return pathname === itemPath && hash === normalizedHash;
   }
-  // No-hash (dashboard) item: path matches AND no hash is active (or #dashboard)
   return pathname === itemPath && (hash === "" || hash === "#dashboard");
 }
 
@@ -222,7 +198,6 @@ export default function Sidebar({
   const pathname = usePathname();
   const currentUser = useCurrentUser();
 
-  // Track hash client-side via useSyncExternalStore (hydration-safe, no setState-in-effect)
   const hash = useSyncExternalStore(subscribeHash, getHashSnapshot, getHashServerSnapshot);
 
   const effectiveRole = propRole || currentUser?.role || "STUDENT";
@@ -243,42 +218,33 @@ export default function Sidebar({
     <div className="flex flex-col h-full justify-between">
       {/* Header / Brand */}
       <div>
-        <div className={`p-4 border-b border-[#303030] flex items-center ${isCollapsed ? "justify-center" : "justify-between"}`}>
+        <button
+          type="button"
+          onClick={onToggleCollapse}
+          title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          aria-label={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+          className={`w-full h-16 px-4 border-b border-[var(--wl-border)] flex items-center hover:bg-[var(--wl-surface-alt)] transition-colors cursor-pointer text-left ${
+            isCollapsed ? "justify-center" : "justify-start"
+          }`}
+        >
           {!isCollapsed ? (
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 min-w-0">
               <WorkLedgerIcon size={30} />
-              <div>
-                <span className="text-[10px] uppercase font-bold tracking-wider text-[#FF7900] block leading-tight">
+              <div className="min-w-0">
+                <span className="text-[10px] uppercase font-bold tracking-wider text-[#FF7900] block leading-tight truncate">
                   {roleLabels[effectiveRole] || "WorkLedger"}
                 </span>
-                <h2 className="text-sm font-extrabold text-[#F5F5F5] truncate tracking-tight">
+                <h2 className="text-sm font-extrabold text-[var(--wl-text)] truncate tracking-tight">
                   Work<span className="text-[#FF7900]">Ledger</span>
                 </h2>
               </div>
             </div>
           ) : (
-            <div className="py-0.5" title="WorkLedger">
+            <div className="py-0.5">
               <WorkLedgerIcon size={26} />
             </div>
           )}
-          {onToggleCollapse && (
-            <button
-              type="button"
-              onClick={onToggleCollapse}
-              className="p-1.5 rounded-lg text-[#A1A1A1] hover:text-[#F5F5F5] hover:bg-[#1a1a1a] focus:outline-none transition"
-              title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
-            >
-              <svg
-                className={`w-4 h-4 transition-transform duration-200 ${isCollapsed ? "rotate-180" : ""}`}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7" />
-              </svg>
-            </button>
-          )}
-        </div>
+        </button>
 
         {/* Navigation list */}
         <nav className="p-3 space-y-0.5" aria-label="Sidebar navigation">
@@ -290,13 +256,11 @@ export default function Sidebar({
                 key={item.label}
                 href={item.href}
                 onClick={(e) => {
-                  // Close mobile drawer if open
                   onCloseMobile?.();
 
                   const [itemPath, itemHash] = item.href.split("#");
                   const targetHash = itemHash ? `#${itemHash}` : "";
 
-                  // If on the same page, execute synchronous hash update immediately
                   if (pathname === itemPath) {
                     e.preventDefault();
                     if (window.location.hash !== targetHash) {
@@ -305,7 +269,6 @@ export default function Sidebar({
                     window.dispatchEvent(new Event("p15_nav"));
                     window.dispatchEvent(new Event("hashchange"));
                   } else {
-                    // Cross-page navigation: let Next.js handle, and dispatch after navigation
                     Promise.resolve().then(() => {
                       window.dispatchEvent(new Event("p15_nav"));
                     });
@@ -316,8 +279,8 @@ export default function Sidebar({
                   "text-xs font-medium transition-all duration-200 cursor-pointer select-none",
                   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7900]/50",
                   isActive
-                    ? "bg-[#FF7900]/15 text-[#FF7900] font-semibold border border-[#FF7900]/30 shadow-sm"
-                    : "text-[#A1A1A1] hover:text-[#F5F5F5] hover:bg-[#1a1a1a] hover:border-l-2 hover:border-[#FF7900]/40",
+                    ? "bg-[var(--wl-active-nav-bg)] text-[#FF7900] font-bold border border-[#FF7900]/40 shadow-sm"
+                    : "text-[var(--wl-text-secondary)] hover:text-[var(--wl-text)] hover:bg-[#FF7900]/10 hover:border-l-2 hover:border-[#FF7900]/40",
                   isCollapsed ? "justify-center" : "",
                 ].join(" ")}
                 title={isCollapsed ? item.label : undefined}
@@ -344,22 +307,22 @@ export default function Sidebar({
       </div>
 
       {/* Footer / User Scope badge */}
-      <div className={`p-4 border-t border-[#303030] ${isCollapsed ? "text-center" : ""}`}>
+      <div className={`p-4 border-t border-[var(--wl-border)] ${isCollapsed ? "text-center" : ""}`}>
         {!isCollapsed ? (
-          <div className="bg-[#171717] p-2.5 rounded-xl border border-[#303030]">
+          <div className="bg-[var(--wl-recessed)] p-2.5 rounded-xl border border-[var(--wl-border)]">
             <div className="flex items-center justify-between mb-1">
-              <span className="text-[10px] text-[#707070] font-semibold uppercase tracking-wider">
+              <span className="text-[10px] text-[var(--wl-text-muted)] font-semibold uppercase tracking-wider">
                 Active Role
               </span>
               <span className="w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-emerald-500/20" />
             </div>
-            <p className="text-xs font-bold text-[#F5F5F5] truncate">
+            <p className="text-xs font-bold text-[var(--wl-text)] truncate">
               {currentUser?.name || "Active Session"}
             </p>
             <div className="flex items-center justify-between text-[10px] font-mono mt-0.5">
               <span className="text-[#FF7900] truncate">{effectiveRole}</span>
               {currentUser?.uid && (
-                <span className="text-[#FF8C24] font-semibold">{currentUser.uid}</span>
+                <span className="text-[var(--wl-text-muted)] font-semibold">{currentUser.uid}</span>
               )}
             </div>
           </div>
@@ -379,11 +342,11 @@ export default function Sidebar({
     <>
       {/* Desktop sidebar */}
       <aside
-        className={`hidden md:block bg-[#111111] border-r border-[#303030] transition-all duration-300 flex-shrink-0 ${
+        className={`hidden md:block bg-[var(--wl-surface)] border-r border-[var(--wl-border)] transition-all duration-300 flex-shrink-0 ${
           isCollapsed ? "w-[4.5rem]" : "w-64"
         }`}
       >
-        <div className="sticky top-[3.75rem] h-[calc(100vh-3.75rem)] overflow-y-auto">
+        <div className="sticky top-0 h-screen overflow-y-auto">
           {navContent}
         </div>
       </aside>
@@ -398,7 +361,7 @@ export default function Sidebar({
 
       {/* Mobile drawer */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 w-64 bg-[#111111] z-50 border-r border-[#303030] shadow-2xl transition-transform duration-300 md:hidden ${
+        className={`fixed top-0 bottom-0 left-0 w-64 bg-[var(--wl-surface)] z-50 border-r border-[var(--wl-border)] shadow-2xl transition-transform duration-300 md:hidden ${
           mobileOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >

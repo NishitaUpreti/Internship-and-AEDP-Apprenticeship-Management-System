@@ -122,11 +122,11 @@ export default function DashboardLayout({
   // ── Loading screen (shown on server and during first client render) ───────
   if (authState.loading) {
     return (
-      <div className="min-h-screen bg-[#0A0A0A] text-[#F5F5F5] flex flex-col items-center justify-center p-6">
+      <div className="min-h-screen bg-[var(--wl-bg)] text-[var(--wl-text)] flex flex-col items-center justify-center p-6">
         <div className="w-12 h-12 rounded-2xl bg-[#FF7900]/15 border border-[#FF7900]/30 flex items-center justify-center animate-pulse mb-4">
           <span className="text-[#FF7900] font-black text-lg">WL</span>
         </div>
-        <p className="text-[11px] uppercase tracking-widest text-[#A1A1A1] font-semibold">
+        <p className="text-[11px] uppercase tracking-widest text-[var(--wl-text-muted)] font-semibold">
           Verifying session &amp; role permissions...
         </p>
       </div>
@@ -136,8 +136,8 @@ export default function DashboardLayout({
   // ── Access denied screen ──────────────────────────────────────────────────
   if (!authState.authorized) {
     return (
-      <div className="min-h-screen bg-[#0A0A0A] text-[#F5F5F5] flex flex-col items-center justify-center p-6">
-        <div className="max-w-md w-full bg-[#171717] border border-red-500/40 rounded-3xl p-8 text-center shadow-2xl">
+      <div className="min-h-screen bg-[var(--wl-bg)] text-[var(--wl-text)] flex flex-col items-center justify-center p-6">
+        <div className="max-w-md w-full bg-[var(--wl-surface)] border border-red-500/40 rounded-3xl p-8 text-center shadow-2xl">
           <div className="w-12 h-12 rounded-full bg-red-950/60 text-red-400 border border-red-800/80 mx-auto flex items-center justify-center mb-4">
             <svg
               className="w-6 h-6"
@@ -153,22 +153,22 @@ export default function DashboardLayout({
               />
             </svg>
           </div>
-          <h2 className="text-lg font-bold text-white mb-2">Restricted Access</h2>
-          <p className="text-xs text-[#A1A1A1] mb-6 leading-relaxed">
+          <h2 className="text-lg font-bold text-[var(--wl-text)] mb-2">Restricted Access</h2>
+          <p className="text-xs text-[var(--wl-text-secondary)] mb-6 leading-relaxed">
             {authState.message || "You are not authorized to view this page."}
           </p>
           <div className="flex gap-3 justify-center">
             <button
               type="button"
               onClick={() => router.push(getRoleDashboardPath(authState.user?.role))}
-              className="px-4 py-2.5 bg-[#FF7900] hover:bg-[#FF8C24] text-white rounded-xl text-xs font-semibold transition shadow-md shadow-[#FF7900]/20"
+              className="px-4 py-2.5 bg-[#FF7900] hover:bg-[#FF8C24] text-white rounded-xl text-xs font-semibold transition shadow-md shadow-[#FF7900]/20 cursor-pointer"
             >
               Go to Your Dashboard ({authState.user?.role || "Home"})
             </button>
             <button
               type="button"
               onClick={() => router.push("/")}
-              className="px-4 py-2.5 bg-[#202020] hover:bg-[#282828] border border-[#383838] text-[#F5F5F5] rounded-xl text-xs font-semibold transition"
+              className="px-4 py-2.5 bg-[var(--wl-surface-alt)] hover:opacity-90 border border-[var(--wl-border)] text-[var(--wl-text)] rounded-xl text-xs font-semibold transition cursor-pointer"
             >
               Home
             </button>
@@ -180,21 +180,21 @@ export default function DashboardLayout({
 
   // ── Authorized dashboard layout ───────────────────────────────────────────
   return (
-    <div className="min-h-screen bg-[#0A0A0A] text-[#F5F5F5] flex flex-col">
-      {/* Universal Navbar */}
-      <Navbar
-        onToggleSidebar={() => setMobileOpen((prev) => !prev)}
-        isSidebarCollapsed={isCollapsed}
+    <div className="min-h-screen bg-[var(--wl-bg)] text-[var(--wl-text)] flex relative">
+      {/* Full-height Sidebar */}
+      <Sidebar
+        role={authState.user?.role}
+        isCollapsed={isCollapsed}
+        onToggleCollapse={handleToggleCollapse}
+        mobileOpen={mobileOpen}
+        onCloseMobile={() => setMobileOpen(false)}
       />
 
-      {/* Main Workspace: Sidebar + Content */}
-      <div className="flex flex-1 relative">
-        <Sidebar
-          role={authState.user?.role}
-          isCollapsed={isCollapsed}
-          onToggleCollapse={handleToggleCollapse}
-          mobileOpen={mobileOpen}
-          onCloseMobile={() => setMobileOpen(false)}
+      {/* Right Column: Navbar beside Sidebar + Main Content */}
+      <div className="flex-1 flex flex-col min-w-0">
+        <Navbar
+          onToggleSidebar={() => setMobileOpen((prev) => !prev)}
+          isSidebarCollapsed={isCollapsed}
         />
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full transition-all duration-300">

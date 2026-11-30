@@ -63,7 +63,7 @@ export function WorkLedgerIcon({ size = 36, className = "" }) {
       {/* Tassel Cord & Hanging Fob in Vivid Orange */}
       <path
         d="M24 14.8C18 15.2 6.5 17.5 5.5 21.5V30"
-        stroke="#FF7900"
+        stroke="#FFB36B"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -93,20 +93,20 @@ export default function WorkLedgerLogo({
   showTagline = false,
   href = "/",
   className = "",
-  asLink = true
+  asLink = true,
 }) {
   const pixelSizes = {
     sm: 28,
     md: 36,
     lg: 44,
-    xl: 54
+    xl: 54,
   };
 
   const textSizes = {
     sm: { name: "text-sm", sub: "text-[8px]" },
     md: { name: "text-base", sub: "text-[9px]" },
     lg: { name: "text-xl", sub: "text-[10px]" },
-    xl: { name: "text-2xl", sub: "text-xs" }
+    xl: { name: "text-2xl", sub: "text-xs" },
   };
 
   const iconPx = pixelSizes[size] || pixelSizes.md;
@@ -118,18 +118,18 @@ export default function WorkLedgerLogo({
 
       {variant !== "icon" && (
         <div className="flex flex-col text-left leading-none">
-          <span className={`${currentText.name} font-extrabold tracking-tight text-[#F5F5F5] flex items-center`}>
+          <span className={`${currentText.name} font-extrabold tracking-tight text-[var(--wl-text)] flex items-center`}>
             Work<span className="text-[#FF7900]">Ledger</span>
           </span>
 
           {variant === "full" && showSubtitle && (
-            <span className={`${currentText.sub} font-semibold uppercase tracking-[0.14em] text-[#A1A1A1] mt-1 block`}>
+            <span className={`${currentText.sub} font-semibold uppercase tracking-[0.14em] text-[var(--wl-text-muted)] mt-1 block`}>
               INSTITUTIONAL APPRENTICESHIP &amp; CREDIT MANAGEMENT
             </span>
           )}
 
           {showTagline && (
-            <span className="text-[10px] text-[#FF8C24] font-medium tracking-wide mt-0.5 block">
+            <span className="text-[10px] text-[#FF7900] font-medium tracking-wide mt-0.5 block">
               Verified Work. Earned Credit.
             </span>
           )}
