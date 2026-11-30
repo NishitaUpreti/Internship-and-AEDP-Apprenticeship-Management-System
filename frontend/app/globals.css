@@ -1,38 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  /* Core Institutional Charcoal & Black Palette */
-  --background: #0A0A0A;
-  --background-secondary: #111111;
-  --card: #171717;
-  --surface-elevated: #202020;
-  --border: #303030;
-  --border-hover: #404040;
-  --border-subtle: #242424;
-
   /* Vivid Orange Accent System */
   --brand-orange: #FF7900;
   --brand-orange-hover: #FF8C24;
   --brand-orange-subtle: rgba(255, 121, 0, 0.12);
   --brand-orange-border: rgba(255, 121, 0, 0.35);
   --brand-orange-glow: rgba(255, 121, 0, 0.25);
-
-  /* High-Contrast Editorial Typography */
-  --foreground: #F5F5F5;
-  --text-primary: #F5F5F5;
-  --text-secondary: #A1A1A1;
-  --text-muted: #707070;
-
-  /* Semantic Feedback Tokens */
-  --success-text: #34D399;
-  --success-bg: rgba(16, 185, 129, 0.12);
-  --success-border: rgba(16, 185, 129, 0.3);
-  --warning-text: #FBBF24;
-  --warning-bg: rgba(245, 158, 11, 0.12);
-  --warning-border: rgba(245, 158, 11, 0.3);
-  --danger-text: #F87171;
-  --danger-bg: rgba(239, 68, 68, 0.12);
-  --danger-border: rgba(239, 68, 68, 0.3);
 
   /* Backward Compatibility Aliases */
   --brand-teal: #FF7900;
@@ -45,17 +19,21 @@
   --wl-surface: #171717;
   --wl-surface-alt: #202020;
   --wl-recessed: #111111;
+  --wl-card: #171717;
+  --wl-elevated: #202020;
   --wl-stage4-bg: #1a1510;
   --wl-icon-box: #202020;
   --wl-border: #303030;
   --wl-border-strong: #3e3e3e;
+  --wl-border-subtle: #242424;
   --wl-track: #262626;
   --wl-thumb-border: #171717;
   --wl-footer: #111111;
   --wl-modal-bg: #171717;
-  --wl-input-bg: rgba(23, 23, 23, 0.9);
+  --wl-input-bg: #111111;
+  --wl-input-border: #303030;
   --wl-auth-outer: #0A0A0A;
-  --wl-auth-card: rgba(23, 23, 23, 0.9);
+  --wl-auth-card: #171717;
   --wl-dot: rgba(255, 255, 255, 0.07);
   --wl-text: #F5F5F5;
   --wl-hero-text: #FFFFFF;
@@ -63,28 +41,61 @@
   --wl-text-soft: #D4D4D4;
   --wl-text-muted: #707070;
   --wl-text-subtle: #555555;
+  --wl-primary: #FF7900;
+  --wl-primary-hover: #FF8C24;
   --wl-accent-text: #FF7900;
   --wl-active-nav-bg: rgba(255, 121, 0, 0.12);
+  --wl-success: #10B981;
+  --wl-danger: #EF4444;
+  --wl-warning: #F59E0B;
+
+  /* Global Core Variable Bindings */
+  --background: var(--wl-bg);
+  --background-secondary: var(--wl-recessed);
+  --card: var(--wl-card);
+  --surface-elevated: var(--wl-elevated);
+  --border: var(--wl-border);
+  --border-hover: var(--wl-border-strong);
+  --border-subtle: var(--wl-border-subtle);
+  --foreground: var(--wl-text);
+  --text-primary: var(--wl-text);
+  --text-secondary: var(--wl-text-secondary);
+  --text-muted: var(--wl-text-muted);
+
+  /* Semantic Feedback Tokens */
+  --success-text: #34D399;
+  --success-bg: rgba(16, 185, 129, 0.12);
+  --success-border: rgba(16, 185, 129, 0.3);
+  --warning-text: #FBBF24;
+  --warning-bg: rgba(245, 158, 11, 0.12);
+  --warning-border: rgba(245, 158, 11, 0.3);
+  --danger-text: #F87171;
+  --danger-bg: rgba(239, 68, 68, 0.12);
+  --danger-border: rgba(239, 68, 68, 0.3);
 }
 
 :root[data-theme="light"] {
   --wl-bg: #f9faf5;
-  --wl-header: rgba(249, 250, 245, 0.88);
+  --wl-header: rgba(255, 255, 255, 0.92);
   --wl-band: #ecede6;
   --wl-surface: #ffffff;
   --wl-surface-alt: #f2f3ed;
   --wl-recessed: #f5f6f0;
+  --wl-card: #ffffff;
+  --wl-elevated: #f2f3ed;
   --wl-stage4-bg: #fff7f0;
   --wl-icon-box: #fff5ec;
   --wl-border: #e2e3dc;
   --wl-border-strong: #d4d6cd;
+  --wl-border-subtle: #eaebe4;
   --wl-track: #dfe1d8;
   --wl-thumb-border: #ffffff;
   --wl-footer: #f2f3ed;
   --wl-modal-bg: #ffffff;
-  --wl-input-bg: rgba(245, 246, 240, 0.72);
+  --wl-input-bg: #ffffff;
+  --wl-input-border: #d4d6cd;
   --wl-auth-outer: #ecede6;
-  --wl-auth-card: rgba(255, 255, 255, 0.72);
+  --wl-auth-card: #ffffff;
   --wl-dot: rgba(20, 20, 20, 0.08);
   --wl-text: #141414;
   --wl-hero-text: #111111;
@@ -92,14 +103,35 @@
   --wl-text-soft: #333333;
   --wl-text-muted: #6b6d65;
   --wl-text-subtle: #8a8c83;
+  --wl-primary: #FF7900;
+  --wl-primary-hover: #E96D00;
   --wl-accent-text: #d95300;
   --wl-active-nav-bg: rgba(255, 107, 0, 0.1);
+  --wl-success: #059669;
+  --wl-danger: #DC2626;
+  --wl-warning: #D97706;
 
   --background: var(--wl-bg);
+  --background-secondary: var(--wl-recessed);
   --foreground: var(--wl-text);
-  --card: var(--wl-surface);
+  --card: var(--wl-card);
+  --surface-elevated: var(--wl-elevated);
   --border: var(--wl-border);
+  --border-hover: var(--wl-border-strong);
+  --border-subtle: var(--wl-border-subtle);
+  --text-primary: var(--wl-text);
+  --text-secondary: var(--wl-text-secondary);
   --text-muted: var(--wl-text-muted);
+
+  --success-text: #059669;
+  --success-bg: rgba(5, 150, 105, 0.12);
+  --success-border: rgba(5, 150, 105, 0.3);
+  --warning-text: #D97706;
+  --warning-bg: rgba(217, 119, 6, 0.12);
+  --warning-border: rgba(217, 119, 6, 0.3);
+  --danger-text: #DC2626;
+  --danger-bg: rgba(220, 38, 38, 0.12);
+  --danger-border: rgba(220, 38, 38, 0.3);
 }
 
 :root[data-theme="dark"] {
@@ -109,17 +141,21 @@
   --wl-surface: #171717;
   --wl-surface-alt: #202020;
   --wl-recessed: #111111;
+  --wl-card: #171717;
+  --wl-elevated: #202020;
   --wl-stage4-bg: #1a1510;
   --wl-icon-box: #202020;
   --wl-border: #303030;
   --wl-border-strong: #3e3e3e;
+  --wl-border-subtle: #242424;
   --wl-track: #262626;
   --wl-thumb-border: #171717;
   --wl-footer: #111111;
   --wl-modal-bg: #171717;
-  --wl-input-bg: rgba(23, 23, 23, 0.9);
+  --wl-input-bg: #111111;
+  --wl-input-border: #303030;
   --wl-auth-outer: #0A0A0A;
-  --wl-auth-card: rgba(23, 23, 23, 0.9);
+  --wl-auth-card: #171717;
   --wl-dot: rgba(255, 255, 255, 0.07);
   --wl-text: #F5F5F5;
   --wl-hero-text: #FFFFFF;
@@ -127,14 +163,35 @@
   --wl-text-soft: #D4D4D4;
   --wl-text-muted: #707070;
   --wl-text-subtle: #555555;
+  --wl-primary: #FF7900;
+  --wl-primary-hover: #FF8C24;
   --wl-accent-text: #FF7900;
   --wl-active-nav-bg: rgba(255, 121, 0, 0.12);
+  --wl-success: #10B981;
+  --wl-danger: #EF4444;
+  --wl-warning: #F59E0B;
 
   --background: #0A0A0A;
+  --background-secondary: #111111;
   --foreground: #F5F5F5;
   --card: #171717;
+  --surface-elevated: #202020;
   --border: #303030;
+  --border-hover: #3e3e3e;
+  --border-subtle: #242424;
+  --text-primary: #F5F5F5;
+  --text-secondary: #A1A1A1;
   --text-muted: #707070;
+
+  --success-text: #34D399;
+  --success-bg: rgba(16, 185, 129, 0.12);
+  --success-border: rgba(16, 185, 129, 0.3);
+  --warning-text: #FBBF24;
+  --warning-bg: rgba(245, 158, 11, 0.12);
+  --warning-border: rgba(245, 158, 11, 0.3);
+  --danger-text: #F87171;
+  --danger-bg: rgba(239, 68, 68, 0.12);
+  --danger-border: rgba(239, 68, 68, 0.3);
 }
 
 body {
@@ -174,24 +231,24 @@ textarea:disabled {
   outline: none;
 }
 
-/* ─── Custom Dark Minimalist Scrollbars ─────────────────────────────────────── */
+/* ─── Custom Minimalist Scrollbars ─────────────────────────────────────────── */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0A0A0A;
+  background: var(--wl-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #262626;
+  background: var(--wl-track);
   border-radius: 4px;
-  border: 1px solid #171717;
+  border: 1px solid var(--wl-thumb-border);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #383838;
+  background: var(--wl-border-strong);
 }
 
 /* ─── Table Row Transitions ─────────────────────────────────────────────────── */
@@ -200,7 +257,7 @@ tbody tr {
 }
 
 tbody tr:hover {
-  background-color: #1a1a1a;
+  background-color: var(--wl-surface-alt);
 }
 
 /* ─── Card Hover Baseline ───────────────────────────────────────────────────── */
@@ -209,25 +266,25 @@ tbody tr:hover {
 }
 
 .card-hover:hover {
-  border-color: #404040;
+  border-color: var(--wl-border-strong);
 }
 
 /* ─── Reusable Design Tokens & Component Classes ─────────────────────────────── */
 
 .portal-surface {
-  background-color: #171717;
-  border: 1px solid #303030;
+  background-color: var(--wl-surface);
+  border: 1px solid var(--wl-border);
 }
 
 .portal-surface-elevated {
-  background-color: #202020;
-  border: 1px solid #383838;
+  background-color: var(--wl-surface-alt);
+  border: 1px solid var(--wl-border-strong);
 }
 
 .portal-surface-input {
-  background-color: #111111;
-  border: 1px solid #303030;
-  color: #F5F5F5;
+  background-color: var(--wl-input-bg);
+  border: 1px solid var(--wl-border);
+  color: var(--wl-text);
 }
 
 .portal-surface-input:focus {
@@ -254,29 +311,29 @@ tbody tr:hover {
 }
 
 .portal-btn-secondary {
-  background-color: #171717;
-  border: 1px solid #303030;
-  color: #F5F5F5;
+  background-color: var(--wl-surface);
+  border: 1px solid var(--wl-border);
+  color: var(--wl-text);
   font-weight: 500;
   transition: all 180ms ease;
 }
 
 .portal-btn-secondary:hover:not(:disabled) {
-  background-color: #202020;
-  border-color: #404040;
-  color: #FFFFFF;
+  background-color: var(--wl-surface-alt);
+  border-color: var(--wl-border-strong);
+  color: var(--wl-text);
 }
 
 .portal-badge-orange {
   background-color: rgba(255, 121, 0, 0.12);
   border: 1px solid rgba(255, 121, 0, 0.35);
-  color: #FF8C24;
+  color: var(--wl-accent-text);
 }
 
 .portal-badge-neutral {
-  background-color: #202020;
-  border: 1px solid #303030;
-  color: #A1A1A1;
+  background-color: var(--wl-surface-alt);
+  border: 1px solid var(--wl-border);
+  color: var(--wl-text-muted);
 }
 
 .portal-label {
@@ -284,13 +341,13 @@ tbody tr:hover {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #A1A1A1;
+  color: var(--wl-text-muted);
 }
 
 .editorial-header {
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: #F5F5F5;
+  color: var(--wl-hero-text);
 }
 
 /* ─── WorkLedger Theme Helpers ───────────────────────────────────────────────── */

@@ -280,43 +280,43 @@ export default function AdminDashboard() {
   });
 
   return (
-    <div className="space-y-6 text-gray-100">
+    <div className="space-y-6 text-[var(--wl-text)]">
       {/* Dynamic Welcome Banner tailored to Role */}
       <div
         id="dashboard"
-        className={`p-6 rounded-2xl bg-gradient-to-r from-[#171717] to-[#111111] border shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-mt-20 transition-all ${
+        className={`p-6 rounded-2xl bg-[var(--wl-surface)] border shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-mt-20 transition-all ${
           activeSection === "" || activeSection === "dashboard"
             ? "border-orange-500/30 ring-1 ring-orange-500/20"
-            : "border-gray-800"
+            : "border-[var(--wl-border)]"
         }`}
       >
         <div>
-          <span className={`text-xs uppercase font-bold tracking-wider ${role === "HOD" ? "text-purple-400" : role === "DEAN" ? "text-[#FF7900]" : "text-rose-400"}`}>
+          <span className={`text-xs uppercase font-bold tracking-wider ${role === "HOD" ? "text-purple-500" : role === "DEAN" ? "text-cyan-500" : "text-rose-500"}`}>
             {role === "HOD"
               ? `Department Head Office: ${user?.department || "Academic Department"}`
               : role === "DEAN"
               ? "Academic Affairs & Dean's Executive Suite"
               : "Institutional Administration & Governance Suite"}
           </span>
-          <h1 className="text-2xl font-extrabold text-white mt-1">
+          <h1 className="text-2xl font-extrabold text-[var(--wl-text)] mt-1">
             {user?.name || "Administrator"}
           </h1>
-          <p className="text-xs text-gray-400 mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span>Role: <span className="text-gray-200 font-mono">{role}</span></span>
+          <p className="text-xs text-[var(--wl-text-muted)] mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>Role: <span className="text-[var(--wl-text-secondary)] font-mono">{role}</span></span>
             <span>|</span>
-            <span>UID: <span className="text-amber-400 font-mono font-bold">{user?.uid || (role === "HOD" ? "HOD-000001" : role === "DEAN" ? "DEA-000001" : "ADM-000001")}</span></span>
+            <span>UID: <span className="text-amber-500 font-mono font-bold">{user?.uid || (role === "HOD" ? "HOD-000001" : role === "DEAN" ? "DEA-000001" : "ADM-000001")}</span></span>
             <span>|</span>
-            <span>Department: <span className="text-gray-200">{user?.department || "Central Administration"}</span></span>
+            <span>Department: <span className="text-[var(--wl-text-secondary)]">{user?.department || "Central Administration"}</span></span>
           </p>
         </div>
-        <div className={`px-3.5 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${role === "HOD" ? "bg-purple-950/60 border-purple-800 text-purple-300" : role === "DEAN" ? "bg-blue-950/60 border-blue-800 text-blue-300" : "bg-rose-950/60 border-rose-800 text-rose-300"}`}>
-          <span className={`w-2 h-2 rounded-full animate-pulse ${role === "HOD" ? "bg-purple-400" : role === "DEAN" ? "bg-[#FF7900]" : "bg-rose-400"}`}></span>
+        <div className={`px-3.5 py-2 rounded-xl border text-xs font-semibold flex items-center gap-2 ${role === "HOD" ? "bg-purple-500/15 border-purple-500/30 text-purple-500" : role === "DEAN" ? "bg-cyan-500/15 border-cyan-500/30 text-cyan-500" : "bg-rose-500/15 border-rose-500/30 text-rose-500"}`}>
+          <span className={`w-2 h-2 rounded-full animate-pulse ${role === "HOD" ? "bg-purple-400" : role === "DEAN" ? "bg-cyan-400" : "bg-rose-400"}`}></span>
           {role === "HOD" ? "Department Oversight: ACTIVE" : role === "DEAN" ? "Executive Governance: ACTIVE" : "System Control: ACTIVE"}
         </div>
       </div>
 
       {actionMessage && (
-        <div className={`p-3 rounded-xl text-xs font-semibold ${actionMessage.startsWith("Error") ? "bg-rose-950/80 border border-rose-800 text-rose-300" : "bg-emerald-950/80 border border-emerald-800 text-emerald-300"}`}>
+        <div className={`p-3 rounded-xl text-xs font-semibold ${actionMessage.startsWith("Error") ? "bg-rose-500/15 border border-rose-500/30 text-rose-500" : "bg-emerald-500/15 border border-emerald-500/30 text-emerald-500"}`}>
           {actionMessage}
         </div>
       )}
@@ -333,15 +333,15 @@ export default function AdminDashboard() {
               navigateToSection(role === "ADMIN" ? "users" : (role === "HOD" ? "placements" : "analytics"));
             }
           }}
-          className="p-4 rounded-xl bg-[#181c22] border border-gray-800 hover:border-orange-500/40 hover:bg-[#1a2027] transition-all cursor-pointer select-none"
+          className="p-4 rounded-xl bg-[var(--wl-surface)] border border-[var(--wl-border)] hover:border-orange-500/40 hover:bg-[var(--wl-surface-alt)] transition-all cursor-pointer select-none"
         >
-          <span className="text-[11px] text-gray-400 font-medium uppercase tracking-wider block">
+          <span className="text-[11px] text-[var(--wl-text-muted)] font-medium uppercase tracking-wider block">
             {role === "HOD" ? "Department Students" : "Registered Students"}
           </span>
-          <p className="text-2xl font-bold text-white mt-1">
+          <p className="text-2xl font-bold text-[var(--wl-text)] mt-1">
             {dashStats.totalStudents ?? (loading ? "..." : 0)}
           </p>
-          <span className="text-[10px] text-gray-500 mt-1 block">
+          <span className="text-[10px] text-[var(--wl-text-subtle)] mt-1 block">
             {role === "HOD" ? `Enrolled in ${user?.department}` : "Total student cohort"}
           </span>
         </div>
@@ -355,13 +355,13 @@ export default function AdminDashboard() {
               navigateToSection(role === "ADMIN" ? "users" : (role === "HOD" ? "placements" : "analytics"));
             }
           }}
-          className="p-4 rounded-xl bg-[#181c22] border border-gray-800 hover:border-orange-500/40 hover:bg-[#1a2027] transition-all cursor-pointer select-none"
+          className="p-4 rounded-xl bg-[var(--wl-surface)] border border-[var(--wl-border)] hover:border-orange-500/40 hover:bg-[var(--wl-surface-alt)] transition-all cursor-pointer select-none"
         >
-          <span className="text-[11px] text-gray-400 font-medium uppercase tracking-wider block">Industry Partners</span>
-          <p className="text-2xl font-bold text-emerald-400 mt-1">
+          <span className="text-[11px] text-[var(--wl-text-muted)] font-medium uppercase tracking-wider block">Industry Partners</span>
+          <p className="text-2xl font-bold text-emerald-500 mt-1">
             {dashStats.totalEmployers ?? (loading ? "..." : 0)}
           </p>
-          <span className="text-[10px] text-gray-500 mt-1 block">Verified employer partners</span>
+          <span className="text-[10px] text-[var(--wl-text-subtle)] mt-1 block">Verified employer partners</span>
         </div>
         <div
           role="button"
@@ -373,15 +373,15 @@ export default function AdminDashboard() {
               navigateToSection(role === "DEAN" ? "reports" : "placements");
             }
           }}
-          className="p-4 rounded-xl bg-[#181c22] border border-gray-800 hover:border-orange-500/40 hover:bg-[#1a2027] transition-all cursor-pointer select-none"
+          className="p-4 rounded-xl bg-[var(--wl-surface)] border border-[var(--wl-border)] hover:border-orange-500/40 hover:bg-[var(--wl-surface-alt)] transition-all cursor-pointer select-none"
         >
-          <span className="text-[11px] text-gray-400 font-medium uppercase tracking-wider block">
+          <span className="text-[11px] text-[var(--wl-text-muted)] font-medium uppercase tracking-wider block">
             {role === "HOD" ? "Department Placements" : "Active Placements"}
           </span>
           <p className="text-2xl font-bold text-orange-400 mt-1">
             {dashStats.activePlacements ?? 0}
           </p>
-          <span className="text-[10px] text-gray-500 mt-1 block">Executed tripartite contracts</span>
+          <span className="text-[10px] text-[var(--wl-text-subtle)] mt-1 block">Executed tripartite contracts</span>
         </div>
         <div
           role="button"
@@ -393,15 +393,15 @@ export default function AdminDashboard() {
               navigateToSection(role === "ADMIN" ? "access-requests" : (role === "HOD" ? "credits" : "compliance"));
             }
           }}
-          className="p-4 rounded-xl bg-[#181c22] border border-gray-800 hover:border-orange-500/40 hover:bg-[#1a2027] transition-all cursor-pointer select-none"
+          className="p-4 rounded-xl bg-[var(--wl-surface)] border border-[var(--wl-border)] hover:border-orange-500/40 hover:bg-[var(--wl-surface-alt)] transition-all cursor-pointer select-none"
         >
-          <span className="text-[11px] text-gray-400 font-medium uppercase tracking-wider block">
+          <span className="text-[11px] text-[var(--wl-text-muted)] font-medium uppercase tracking-wider block">
             {role === "ADMIN" ? "Access Requests" : (role === "HOD" ? "Pending Approvals" : "Institutional Compliance")}
           </span>
-          <p className="text-2xl font-bold text-amber-400 mt-1">
+          <p className="text-2xl font-bold text-amber-500 mt-1">
             {role === "ADMIN" ? (accessRequests.counts.totalPending ?? 0) : (role === "HOD" ? dashStats.pendingCreditApprovals ?? 0 : dashStats.complianceRate ?? "100%")}
           </p>
-          <span className="text-[10px] text-gray-500 mt-1 block">
+          <span className="text-[10px] text-[var(--wl-text-subtle)] mt-1 block">
             {role === "ADMIN" ? "Awaiting admin authorization" : (role === "HOD" ? "Awaiting academic endorsement" : "NEP 2020 regulatory compliance")}
           </span>
         </div>
@@ -415,35 +415,35 @@ export default function AdminDashboard() {
             id="access-requests"
             className={`p-6 rounded-2xl border transition-colors duration-200 scroll-mt-20 ${
               activeSection === "access-requests"
-                ? "bg-[#1a1f27] border-orange-500/30 shadow-orange-900/10 shadow-lg"
-                : "bg-[#181c22] border-gray-800"
+                ? "bg-[var(--wl-surface)] border-orange-500/30 shadow-orange-900/10 shadow-lg"
+                : "bg-[var(--wl-surface)] border-[var(--wl-border)]"
             }`}
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="text-base font-bold text-white">Access Requests &amp; Account Approvals</h2>
+                  <h2 className="text-base font-bold text-[var(--wl-text)]">Access Requests &amp; Account Approvals</h2>
                   {accessRequests.counts.totalPending > 0 && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 animate-pulse">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-500 border border-amber-500/30 animate-pulse">
                       {accessRequests.counts.totalPending} Pending
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-[var(--wl-text-muted)]">
                   Review applicant details, verify organizations, and issue single-use activation invitations
                 </p>
               </div>
 
               {/* Controls */}
               <div className="flex flex-wrap items-center gap-2">
-                <div className="flex bg-[#12161b] p-0.5 rounded-lg border border-gray-800 text-xs">
+                <div className="flex bg-[var(--wl-recessed)] p-0.5 rounded-lg border border-[var(--wl-border)] text-xs">
                   <button
                     type="button"
                     onClick={() => setRequestTab("employer")}
                     className={`px-3 py-1 rounded-md font-semibold transition ${
                       requestTab === "employer"
-                        ? "bg-emerald-600/30 text-emerald-300 border border-emerald-500/40"
-                        : "text-gray-400 hover:text-white"
+                        ? "bg-emerald-600/30 text-emerald-500 border border-emerald-500/40"
+                        : "text-[var(--wl-text-muted)] hover:text-[var(--wl-text)]"
                     }`}
                   >
                     Employer Requests ({accessRequests.counts.pendingEmployers || 0})
@@ -453,8 +453,8 @@ export default function AdminDashboard() {
                     onClick={() => setRequestTab("staff")}
                     className={`px-3 py-1 rounded-md font-semibold transition ${
                       requestTab === "staff"
-                        ? "bg-purple-600/30 text-purple-300 border border-purple-500/40"
-                        : "text-gray-400 hover:text-white"
+                        ? "bg-purple-600/30 text-purple-500 border border-purple-500/40"
+                        : "text-[var(--wl-text-muted)] hover:text-[var(--wl-text)]"
                     }`}
                   >
                     Staff Requests ({accessRequests.counts.pendingStaff || 0})
@@ -464,7 +464,7 @@ export default function AdminDashboard() {
                 <select
                   value={requestStatusFilter}
                   onChange={(e) => setRequestStatusFilter(e.target.value)}
-                  className="bg-[#111111] border border-[#303030] text-white rounded px-2.5 py-1 text-xs"
+                  className="bg-[var(--wl-recessed)] border border-[var(--wl-border)] text-[var(--wl-text)] rounded px-2.5 py-1 text-xs"
                 >
                   <option value="PENDING">Pending Only</option>
                   <option value="ALL">All Requests</option>
@@ -485,7 +485,7 @@ export default function AdminDashboard() {
 
                   if (filtered.length === 0) {
                     return (
-                      <div className="p-8 text-center text-xs text-gray-400 border border-dashed border-gray-800 rounded-xl">
+                      <div className="p-8 text-center text-xs text-[var(--wl-text-muted)] border border-dashed border-[var(--wl-border)] rounded-xl">
                         No employer access requests found matching the selected filter ({requestStatusFilter}).
                       </div>
                     );
@@ -494,7 +494,7 @@ export default function AdminDashboard() {
                   return (
                     <table className="w-full text-left text-xs border-collapse">
                       <thead>
-                        <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
+                        <tr className="border-b border-[var(--wl-border)] text-[var(--wl-text-muted)] uppercase tracking-wider text-[11px]">
                           <th className="py-2.5 px-3">Company Name</th>
                           <th className="py-2.5 px-3">Contact Person</th>
                           <th className="py-2.5 px-3">Official Email / Phone</th>
@@ -504,47 +504,47 @@ export default function AdminDashboard() {
                           <th className="py-2.5 px-3 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#303030]">
+                      <tbody className="divide-y divide-[#262e38]">
                         {filtered.map((req) => (
-                          <tr key={req._id} className="hover:bg-[#1f242c] transition-colors">
-                            <td className="py-2.5 px-3 font-semibold text-white">
+                          <tr key={req._id} className="hover:bg-[var(--wl-surface-alt)] transition-colors">
+                            <td className="py-2.5 px-3 font-semibold text-[var(--wl-text)]">
                               {req.companyName}
                               {req.website && (
                                 <a
                                   href={req.website}
                                   target="_blank"
                                   rel="noreferrer"
-                                  className="block text-[10px] text-[#FF7900] hover:underline truncate max-w-xs"
+                                  className="block text-[10px] text-teal-500 hover:underline truncate max-w-xs"
                                 >
                                   {req.website}
                                 </a>
                               )}
                             </td>
-                            <td className="py-2.5 px-3 text-gray-200">{req.contactPersonName}</td>
+                            <td className="py-2.5 px-3 text-[var(--wl-text-secondary)]">{req.contactPersonName}</td>
                             <td className="py-2.5 px-3">
-                              <span className="font-mono text-gray-300 block text-[11px]">{req.officialEmail}</span>
-                              <span className="text-gray-400 text-[10px]">{req.phone}</span>
+                              <span className="font-mono text-[var(--wl-text-secondary)] block text-[11px]">{req.officialEmail}</span>
+                              <span className="text-[var(--wl-text-muted)] text-[10px]">{req.phone}</span>
                             </td>
-                            <td className="py-2.5 px-3 text-gray-400 text-[11px] max-w-xs truncate">
+                            <td className="py-2.5 px-3 text-[var(--wl-text-muted)] text-[11px] max-w-xs truncate">
                               {req.description || req.verificationDetails || "—"}
                             </td>
-                            <td className="py-2.5 px-3 text-gray-400 font-mono text-[10px]">
+                            <td className="py-2.5 px-3 text-[var(--wl-text-muted)] font-mono text-[10px]">
                               {new Date(req.createdAt).toLocaleDateString()}
                             </td>
                             <td className="py-2.5 px-3">
                               <span
                                 className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                   req.status === "APPROVED"
-                                    ? "bg-emerald-950 text-emerald-400 border border-emerald-800"
+                                    ? "bg-emerald-500/15 text-emerald-500 border border-emerald-500/30"
                                     : req.status === "REJECTED"
-                                    ? "bg-rose-950 text-rose-400 border border-rose-800"
-                                    : "bg-amber-950 text-amber-300 border border-amber-800 animate-pulse"
+                                    ? "bg-rose-500/15 text-rose-500 border border-rose-500/30"
+                                    : "bg-amber-500/15 text-amber-500 border border-amber-500/30 animate-pulse"
                                 }`}
                               >
                                 {req.status}
                               </span>
                               {req.rejectionReason && (
-                                <span className="block text-[10px] text-rose-400 mt-0.5 max-w-[150px] truncate" title={req.rejectionReason}>
+                                <span className="block text-[10px] text-rose-500 mt-0.5 max-w-[150px] truncate" title={req.rejectionReason}>
                                   Reason: {req.rejectionReason}
                                 </span>
                               )}
@@ -564,13 +564,13 @@ export default function AdminDashboard() {
                                     type="button"
                                     disabled={isProcessingRequest}
                                     onClick={() => handleRejectAccessRequest(req._id, req.officialEmail)}
-                                    className="px-2 py-1 rounded text-[10px] font-semibold bg-gray-800 hover:bg-rose-950 hover:text-rose-300 text-gray-300 border border-[#303030] cursor-pointer transition"
+                                    className="px-2 py-1 rounded text-[10px] font-semibold bg-[var(--wl-surface-alt)] hover:bg-rose-500/15 hover:text-rose-500 text-[var(--wl-text-secondary)] border border-[var(--wl-border)] cursor-pointer transition"
                                   >
                                     Reject
                                   </button>
                                 </div>
                               ) : (
-                                <span className="text-[10px] text-gray-500 font-mono">
+                                <span className="text-[10px] text-[var(--wl-text-subtle)] font-mono">
                                   {req.reviewedBy?.name ? `Reviewed by ${req.reviewedBy.name}` : "Processed"}
                                 </span>
                               )}
@@ -595,7 +595,7 @@ export default function AdminDashboard() {
 
                   if (filtered.length === 0) {
                     return (
-                      <div className="p-8 text-center text-xs text-gray-400 border border-dashed border-gray-800 rounded-xl">
+                      <div className="p-8 text-center text-xs text-[var(--wl-text-muted)] border border-dashed border-[var(--wl-border)] rounded-xl">
                         No staff access requests found matching the selected filter ({requestStatusFilter}).
                       </div>
                     );
@@ -604,7 +604,7 @@ export default function AdminDashboard() {
                   return (
                     <table className="w-full text-left text-xs border-collapse">
                       <thead>
-                        <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
+                        <tr className="border-b border-[var(--wl-border)] text-[var(--wl-text-muted)] uppercase tracking-wider text-[11px]">
                           <th className="py-2.5 px-3">Applicant Name</th>
                           <th className="py-2.5 px-3">Institutional Email</th>
                           <th className="py-2.5 px-3">Requested Role</th>
@@ -615,42 +615,42 @@ export default function AdminDashboard() {
                           <th className="py-2.5 px-3 text-right">Actions</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-[#303030]">
+                      <tbody className="divide-y divide-[#262e38]">
                         {filtered.map((req) => (
-                          <tr key={req._id} className="hover:bg-[#1f242c] transition-colors">
-                            <td className="py-2.5 px-3 font-semibold text-white">{req.fullName}</td>
-                            <td className="py-2.5 px-3 text-gray-300 font-mono text-[11px]">{req.institutionalEmail}</td>
+                          <tr key={req._id} className="hover:bg-[var(--wl-surface-alt)] transition-colors">
+                            <td className="py-2.5 px-3 font-semibold text-[var(--wl-text)]">{req.fullName}</td>
+                            <td className="py-2.5 px-3 text-[var(--wl-text-secondary)] font-mono text-[11px]">{req.institutionalEmail}</td>
                             <td className="py-2.5 px-3">
-                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-950 text-purple-300 border border-purple-800">
+                              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/15 text-purple-500 border border-purple-500/30">
                                 {req.requestedRole === "FACULTY_SUPERVISOR" ? "Faculty Supervisor" : "Industry Supervisor"}
                               </span>
                             </td>
-                            <td className="py-2.5 px-3 text-gray-400">
+                            <td className="py-2.5 px-3 text-[var(--wl-text-muted)]">
                               <span>{req.department}</span>
                               {req.employeeId && (
-                                <span className="block text-[10px] text-gray-500 font-mono">ID: {req.employeeId}</span>
+                                <span className="block text-[10px] text-[var(--wl-text-subtle)] font-mono">ID: {req.employeeId}</span>
                               )}
                             </td>
-                            <td className="py-2.5 px-3 text-gray-400 text-[11px] max-w-xs truncate">
+                            <td className="py-2.5 px-3 text-[var(--wl-text-muted)] text-[11px] max-w-xs truncate">
                               {req.reason || "—"}
                             </td>
-                            <td className="py-2.5 px-3 text-gray-400 font-mono text-[10px]">
+                            <td className="py-2.5 px-3 text-[var(--wl-text-muted)] font-mono text-[10px]">
                               {new Date(req.createdAt).toLocaleDateString()}
                             </td>
                             <td className="py-2.5 px-3">
                               <span
                                 className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                                   req.status === "APPROVED"
-                                    ? "bg-emerald-950 text-emerald-400 border border-emerald-800"
+                                    ? "bg-emerald-500/15 text-emerald-500 border border-emerald-500/30"
                                     : req.status === "REJECTED"
-                                    ? "bg-rose-950 text-rose-400 border border-rose-800"
-                                    : "bg-amber-950 text-amber-300 border border-amber-800 animate-pulse"
+                                    ? "bg-rose-500/15 text-rose-500 border border-rose-500/30"
+                                    : "bg-amber-500/15 text-amber-500 border border-amber-500/30 animate-pulse"
                                 }`}
                               >
                                 {req.status}
                               </span>
                               {req.rejectionReason && (
-                                <span className="block text-[10px] text-rose-400 mt-0.5 max-w-[150px] truncate" title={req.rejectionReason}>
+                                <span className="block text-[10px] text-rose-500 mt-0.5 max-w-[150px] truncate" title={req.rejectionReason}>
                                   Reason: {req.rejectionReason}
                                 </span>
                               )}
@@ -670,13 +670,13 @@ export default function AdminDashboard() {
                                     type="button"
                                     disabled={isProcessingRequest}
                                     onClick={() => handleRejectAccessRequest(req._id, req.institutionalEmail)}
-                                    className="px-2 py-1 rounded text-[10px] font-semibold bg-gray-800 hover:bg-rose-950 hover:text-rose-300 text-gray-300 border border-[#303030] cursor-pointer transition"
+                                    className="px-2 py-1 rounded text-[10px] font-semibold bg-[var(--wl-surface-alt)] hover:bg-rose-500/15 hover:text-rose-500 text-[var(--wl-text-secondary)] border border-[var(--wl-border)] cursor-pointer transition"
                                   >
                                     Reject
                                   </button>
                                 </div>
                               ) : (
-                                <span className="text-[10px] text-gray-500 font-mono">
+                                <span className="text-[10px] text-[var(--wl-text-subtle)] font-mono">
                                   {req.reviewedBy?.name ? `Reviewed by ${req.reviewedBy.name}` : "Processed"}
                                 </span>
                               )}
@@ -695,14 +695,14 @@ export default function AdminDashboard() {
             id="users"
             className={`p-6 rounded-2xl border transition-colors duration-200 scroll-mt-20 ${
               activeSection === "users"
-                ? "bg-[#1a1f27] border-orange-500/30 shadow-orange-900/10 shadow-lg"
-                : "bg-[#181c22] border-gray-800"
+                ? "bg-[var(--wl-surface)] border-orange-500/30 shadow-orange-900/10 shadow-lg"
+                : "bg-[var(--wl-surface)] border-[var(--wl-border)]"
             }`}
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
               <div>
-                <h2 className="text-base font-bold text-white">User Directory & Account Governance</h2>
-                <p className="text-xs text-gray-400">Manage internal university accounts and external employer boundaries</p>
+                <h2 className="text-base font-bold text-[var(--wl-text)]">User Directory & Account Governance</h2>
+                <p className="text-xs text-[var(--wl-text-muted)]">Manage internal university accounts and external employer boundaries</p>
               </div>
               <div className="flex items-center gap-2">
                 <input
@@ -710,12 +710,12 @@ export default function AdminDashboard() {
                   placeholder="Search user..."
                   value={userSearch}
                   onChange={(e) => setUserSearch(e.target.value)}
-                  className="bg-[#111111] border border-[#303030] text-white rounded px-2.5 py-1 text-xs"
+                  className="bg-[var(--wl-recessed)] border border-[var(--wl-border)] text-[var(--wl-text)] rounded px-2.5 py-1 text-xs"
                 />
                 <select
                   value={userRoleFilter}
                   onChange={(e) => setUserRoleFilter(e.target.value)}
-                  className="bg-[#111111] border border-[#303030] text-white rounded px-2 py-1 text-xs"
+                  className="bg-[var(--wl-recessed)] border border-[var(--wl-border)] text-[var(--wl-text)] rounded px-2 py-1 text-xs"
                 >
                   <option value="">All Roles</option>
                   <option value="STUDENT">Student</option>
@@ -727,14 +727,14 @@ export default function AdminDashboard() {
                   <option value="DEAN">Dean</option>
                   <option value="ADMIN">Admin</option>
                 </select>
-                <span className="text-xs font-mono text-gray-400">{filteredUsers.length} Users</span>
+                <span className="text-xs font-mono text-[var(--wl-text-muted)]">{filteredUsers.length} Users</span>
               </div>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
+                  <tr className="border-b border-[var(--wl-border)] text-[var(--wl-text-muted)] uppercase tracking-wider text-[11px]">
                     <th className="py-2.5 px-3">Name</th>
                     <th className="py-2.5 px-3">Email</th>
                     <th className="py-2.5 px-3">Role</th>
@@ -743,19 +743,19 @@ export default function AdminDashboard() {
                     <th className="py-2.5 px-3">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#303030]">
+                <tbody className="divide-y divide-[#262e38]">
                   {filteredUsers.map((u) => (
-                    <tr key={u._id} className="hover:bg-[#1f242c] transition-colors">
-                      <td className="py-2.5 px-3 font-semibold text-white">{u.name}</td>
-                      <td className="py-2.5 px-3 text-gray-300 font-mono text-[11px]">{u.email}</td>
+                    <tr key={u._id} className="hover:bg-[var(--wl-surface-alt)] transition-colors">
+                      <td className="py-2.5 px-3 font-semibold text-[var(--wl-text)]">{u.name}</td>
+                      <td className="py-2.5 px-3 text-[var(--wl-text-secondary)] font-mono text-[11px]">{u.email}</td>
                       <td className="py-2.5 px-3">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#111111] border border-[#303030] text-gray-300">
+                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[var(--wl-recessed)] border border-[var(--wl-border)] text-[var(--wl-text-secondary)]">
                           {u.role}
                         </span>
                       </td>
-                      <td className="py-2.5 px-3 text-gray-400">{u.department || "—"}</td>
+                      <td className="py-2.5 px-3 text-[var(--wl-text-muted)]">{u.department || "—"}</td>
                       <td className="py-2.5 px-3">
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${u.isActive !== false ? "bg-emerald-950 text-emerald-400 border border-emerald-800" : "bg-rose-950 text-rose-400 border border-rose-800"}`}>
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${u.isActive !== false ? "bg-emerald-500/15 text-emerald-500 border border-emerald-500/30" : "bg-rose-500/15 text-rose-500 border border-rose-500/30"}`}>
                           {u.isActive !== false ? "Active" : "Inactive"}
                         </span>
                       </td>
@@ -767,7 +767,7 @@ export default function AdminDashboard() {
                               e.stopPropagation();
                               handleToggleUserStatus(u._id, u.isActive !== false);
                             }}
-                            className="px-2 py-1 rounded text-[10px] font-semibold bg-gray-800 hover:bg-gray-700 text-gray-300 border border-[#303030] cursor-pointer"
+                            className="px-2 py-1 rounded text-[10px] font-semibold bg-[var(--wl-surface-alt)] hover:bg-[var(--wl-surface-alt)] text-[var(--wl-text-secondary)] border border-[var(--wl-border)] cursor-pointer"
                           >
                             {u.isActive !== false ? "Deactivate" : "Activate"}
                           </button>
@@ -785,22 +785,22 @@ export default function AdminDashboard() {
             id="audits"
             className={`p-6 rounded-2xl border transition-colors duration-200 scroll-mt-20 ${
               activeSection === "audits"
-                ? "bg-[#1a1f27] border-orange-500/30 shadow-orange-900/10 shadow-lg"
-                : "bg-[#181c22] border-gray-800"
+                ? "bg-[var(--wl-surface)] border-orange-500/30 shadow-orange-900/10 shadow-lg"
+                : "bg-[var(--wl-surface)] border-[var(--wl-border)]"
             }`}
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
-                <h2 className="text-base font-bold text-white">System Audit & Compliance Logs</h2>
-                <p className="text-xs text-gray-400">Immutable audit trail of credit endorsements, supervisor assignments, and contract executions</p>
+                <h2 className="text-base font-bold text-[var(--wl-text)]">System Audit & Compliance Logs</h2>
+                <p className="text-xs text-[var(--wl-text-muted)]">Immutable audit trail of credit endorsements, supervisor assignments, and contract executions</p>
               </div>
-              <span className="text-xs font-mono text-gray-400">{auditLogs.length} Recent Logs</span>
+              <span className="text-xs font-mono text-[var(--wl-text-muted)]">{auditLogs.length} Recent Logs</span>
             </div>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
+                  <tr className="border-b border-[var(--wl-border)] text-[var(--wl-text-muted)] uppercase tracking-wider text-[11px]">
                     <th className="py-2.5 px-3">Timestamp</th>
                     <th className="py-2.5 px-3">Actor</th>
                     <th className="py-2.5 px-3">Action</th>
@@ -808,23 +808,23 @@ export default function AdminDashboard() {
                     <th className="py-2.5 px-3">Details</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#303030]">
+                <tbody className="divide-y divide-[#262e38]">
                   {auditLogs.map((log) => (
-                    <tr key={log._id} className="hover:bg-[#1f242c] transition-colors">
-                      <td className="py-2.5 px-3 text-gray-400 font-mono text-[10px]">
+                    <tr key={log._id} className="hover:bg-[var(--wl-surface-alt)] transition-colors">
+                      <td className="py-2.5 px-3 text-[var(--wl-text-muted)] font-mono text-[10px]">
                         {new Date(log.createdAt).toLocaleString()}
                       </td>
                       <td className="py-2.5 px-3">
-                        <span className="font-semibold text-white block">{log.actorId?.name || "System"}</span>
-                        <span className="text-[10px] text-gray-400">{log.actorId?.role}</span>
+                        <span className="font-semibold text-[var(--wl-text)] block">{log.actorId?.name || "System"}</span>
+                        <span className="text-[10px] text-[var(--wl-text-muted)]">{log.actorId?.role}</span>
                       </td>
                       <td className="py-2.5 px-3">
                         <span className="font-mono text-[11px] text-orange-400 font-semibold">{log.action}</span>
                       </td>
-                      <td className="py-2.5 px-3 text-gray-300 font-mono text-[11px]">
+                      <td className="py-2.5 px-3 text-[var(--wl-text-secondary)] font-mono text-[11px]">
                         {log.entityType}
                       </td>
-                      <td className="py-2.5 px-3 text-gray-400 text-[11px] max-w-xs truncate">
+                      <td className="py-2.5 px-3 text-[var(--wl-text-muted)] text-[11px] max-w-xs truncate">
                         {log.details ? JSON.stringify(log.details) : "—"}
                       </td>
                     </tr>
@@ -839,31 +839,31 @@ export default function AdminDashboard() {
             id="settings"
             className={`p-6 rounded-2xl border transition-colors duration-200 scroll-mt-20 ${
               activeSection === "settings"
-                ? "bg-[#1a1f27] border-orange-500/30 shadow-orange-900/10 shadow-lg"
-                : "bg-[#181c22] border-gray-800"
+                ? "bg-[var(--wl-surface)] border-orange-500/30 shadow-orange-900/10 shadow-lg"
+                : "bg-[var(--wl-surface)] border-[var(--wl-border)]"
             }`}
           >
-            <h2 className="text-base font-bold text-white mb-1">Academic Calendar & System Policies</h2>
-            <p className="text-xs text-gray-400 mb-4">Configure institutional parameters, term windows, and NEP 2020 rules</p>
+            <h2 className="text-base font-bold text-[var(--wl-text)] mb-1">Academic Calendar & System Policies</h2>
+            <p className="text-xs text-[var(--wl-text-muted)] mb-4">Configure institutional parameters, term windows, and NEP 2020 rules</p>
 
             <form onSubmit={handleSaveSettings} className="space-y-4 max-w-xl text-xs">
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-gray-400 block mb-1">Academic Year</label>
+                  <label className="text-[var(--wl-text-muted)] block mb-1">Academic Year</label>
                   <input
                     type="text"
                     value={settings.academicYear || ""}
                     onChange={(e) => setSettings({ ...settings, academicYear: e.target.value })}
-                    className="w-full bg-[#111111] border border-[#303030] text-white rounded px-3 py-2 text-xs"
+                    className="w-full bg-[var(--wl-recessed)] border border-[var(--wl-border)] text-[var(--wl-text)] rounded px-3 py-2 text-xs"
                   />
                 </div>
                 <div>
-                  <label className="text-gray-400 block mb-1">Current Placement Term</label>
+                  <label className="text-[var(--wl-text-muted)] block mb-1">Current Placement Term</label>
                   <input
                     type="text"
                     value={settings.currentTerm || ""}
                     onChange={(e) => setSettings({ ...settings, currentTerm: e.target.value })}
-                    className="w-full bg-[#111111] border border-[#303030] text-white rounded px-3 py-2 text-xs"
+                    className="w-full bg-[var(--wl-recessed)] border border-[var(--wl-border)] text-[var(--wl-text)] rounded px-3 py-2 text-xs"
                   />
                 </div>
               </div>
@@ -874,18 +874,18 @@ export default function AdminDashboard() {
                     type="checkbox"
                     checked={settings.allowStudentSelfRegistration || false}
                     onChange={(e) => setSettings({ ...settings, allowStudentSelfRegistration: e.target.checked })}
-                    className="rounded bg-[#111111] border-[#303030] text-rose-500"
+                    className="rounded bg-[var(--wl-recessed)] border-[var(--wl-border)] text-rose-500"
                   />
-                  <span className="text-gray-300">Allow Student Self-Registration via Institutional Email</span>
+                  <span className="text-[var(--wl-text-secondary)]">Allow Student Self-Registration via Institutional Email</span>
                 </label>
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={settings.autoAssignFacultySupervisors || false}
                     onChange={(e) => setSettings({ ...settings, autoAssignFacultySupervisors: e.target.checked })}
-                    className="rounded bg-[#111111] border-[#303030] text-rose-500"
+                    className="rounded bg-[var(--wl-recessed)] border-[var(--wl-border)] text-rose-500"
                   />
-                  <span className="text-gray-300">Enable Automated Faculty Supervisor Balancing</span>
+                  <span className="text-[var(--wl-text-secondary)]">Enable Automated Faculty Supervisor Balancing</span>
                 </label>
               </div>
 
@@ -908,27 +908,27 @@ export default function AdminDashboard() {
             id="credits"
             className={`p-6 rounded-2xl border transition-colors duration-200 scroll-mt-20 ${
               activeSection === "credits"
-                ? "bg-[#1a1f27] border-orange-500/30 shadow-orange-900/10 shadow-lg"
-                : "bg-[#181c22] border-gray-800"
+                ? "bg-[var(--wl-surface)] border-orange-500/30 shadow-orange-900/10 shadow-lg"
+                : "bg-[var(--wl-surface)] border-[var(--wl-border)]"
             }`}
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
-                <h2 className="text-base font-bold text-white">Department NEP Academic Credit Approvals</h2>
-                <p className="text-xs text-gray-400">Review student credit claims based on verified work hours in {user?.department}</p>
+                <h2 className="text-base font-bold text-[var(--wl-text)]">Department NEP Academic Credit Approvals</h2>
+                <p className="text-xs text-[var(--wl-text-muted)]">Review student credit claims based on verified work hours in {user?.department}</p>
               </div>
-              <span className="text-xs font-mono text-gray-400">{pendingCredits.length} Pending</span>
+              <span className="text-xs font-mono text-[var(--wl-text-muted)]">{pendingCredits.length} Pending</span>
             </div>
 
             {pendingCredits.length === 0 ? (
-              <div className="p-8 text-center border border-dashed border-[#303030]/80 rounded-xl text-xs text-gray-400">
+              <div className="p-8 text-center border border-dashed border-[var(--wl-border)] rounded-xl text-xs text-[var(--wl-text-muted)]">
                 No credit approval requests currently pending for {user?.department}.
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
+                    <tr className="border-b border-[var(--wl-border)] text-[var(--wl-text-muted)] uppercase tracking-wider text-[11px]">
                       <th className="py-2.5 px-3">Student</th>
                       <th className="py-2.5 px-3">Scheme Tier</th>
                       <th className="py-2.5 px-3">Verified Hours</th>
@@ -937,23 +937,23 @@ export default function AdminDashboard() {
                       <th className="py-2.5 px-3">Action</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#303030]">
+                  <tbody className="divide-y divide-[#262e38]">
                     {pendingCredits.map((c) => (
-                      <tr key={c._id} className="hover:bg-[#1f242c] transition-colors">
+                      <tr key={c._id} className="hover:bg-[var(--wl-surface-alt)] transition-colors">
                         <td className="py-2.5 px-3">
-                          <span className="font-semibold text-white block">{c.studentId?.name}</span>
-                          <span className="text-[10px] text-gray-400">{c.studentId?.email}</span>
+                          <span className="font-semibold text-[var(--wl-text)] block">{c.studentId?.name}</span>
+                          <span className="text-[10px] text-[var(--wl-text-muted)]">{c.studentId?.email}</span>
                         </td>
-                        <td className="py-2.5 px-3 text-gray-300">
+                        <td className="py-2.5 px-3 text-[var(--wl-text-secondary)]">
                           {c.creditMappingId?.name || "NEP Apprenticeship Tier"}
                         </td>
-                        <td className="py-2.5 px-3 font-mono text-[#FF7900]">
+                        <td className="py-2.5 px-3 font-mono text-cyan-500">
                           {c.verifiedHours ?? "—"} hrs
                         </td>
-                        <td className="py-2.5 px-3 font-bold text-emerald-400">
+                        <td className="py-2.5 px-3 font-bold text-emerald-500">
                           {c.credits} Credits
                         </td>
-                        <td className="py-2.5 px-3 text-gray-400 text-[11px]">
+                        <td className="py-2.5 px-3 text-[var(--wl-text-muted)] text-[11px]">
                           {c.remarks || "—"}
                         </td>
                         <td className="py-2.5 px-3">
@@ -993,30 +993,30 @@ export default function AdminDashboard() {
             id="faculty"
             className={`p-6 rounded-2xl border transition-colors duration-200 scroll-mt-20 ${
               activeSection === "faculty"
-                ? "bg-[#1a1f27] border-orange-500/30 shadow-orange-900/10 shadow-lg"
-                : "bg-[#181c22] border-gray-800"
+                ? "bg-[var(--wl-surface)] border-orange-500/30 shadow-orange-900/10 shadow-lg"
+                : "bg-[var(--wl-surface)] border-[var(--wl-border)]"
             }`}
           >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
-                <h2 className="text-base font-bold text-white">Department Faculty Mentors & Supervisory Load</h2>
-                <p className="text-xs text-gray-400">Faculty members guiding students in {user?.department}</p>
+                <h2 className="text-base font-bold text-[var(--wl-text)]">Department Faculty Mentors & Supervisory Load</h2>
+                <p className="text-xs text-[var(--wl-text-muted)]">Faculty members guiding students in {user?.department}</p>
               </div>
-              <span className="text-xs font-mono text-gray-400">{facultyList.length} Faculty</span>
+              <span className="text-xs font-mono text-[var(--wl-text-muted)]">{facultyList.length} Faculty</span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {facultyList.map((fac) => (
-                <div key={fac._id} className="p-4 rounded-xl bg-[#111111] border border-[#303030]">
+                <div key={fac._id} className="p-4 rounded-xl bg-[var(--wl-recessed)] border border-[var(--wl-border)]">
                   <div className="flex items-center justify-between">
-                    <span className="font-semibold text-white text-sm">{fac.name}</span>
-                    <span className="text-[10px] px-2 py-0.5 rounded bg-gray-800 text-gray-300 font-mono">{fac.universityId}</span>
+                    <span className="font-semibold text-[var(--wl-text)] text-sm">{fac.name}</span>
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-[var(--wl-surface-alt)] text-[var(--wl-text-secondary)] font-mono">{fac.universityId}</span>
                   </div>
-                  <span className="text-xs text-gray-400 mt-0.5 block">{fac.email}</span>
-                  <div className="mt-3 pt-3 border-t border-gray-800/80 flex items-center justify-between text-xs text-gray-300">
-                    <span>Mentored Students: <strong className="text-white">{fac.studentCount}</strong></span>
-                    <span>Active Contracts: <strong className="text-emerald-400">{fac.activePlacements}</strong></span>
-                    <span>Pending Sign-offs: <strong className="text-amber-400">{fac.pendingSignatures}</strong></span>
+                  <span className="text-xs text-[var(--wl-text-muted)] mt-0.5 block">{fac.email}</span>
+                  <div className="mt-3 pt-3 border-t border-[var(--wl-border)] flex items-center justify-between text-xs text-[var(--wl-text-secondary)]">
+                    <span>Mentored Students: <strong className="text-[var(--wl-text)]">{fac.studentCount}</strong></span>
+                    <span>Active Contracts: <strong className="text-emerald-500">{fac.activePlacements}</strong></span>
+                    <span>Pending Sign-offs: <strong className="text-amber-500">{fac.pendingSignatures}</strong></span>
                   </div>
                 </div>
               ))}
@@ -1028,25 +1028,25 @@ export default function AdminDashboard() {
             id="compliance"
             className={`p-6 rounded-2xl border transition-colors duration-200 scroll-mt-20 ${
               activeSection === "compliance"
-                ? "bg-[#1a1f27] border-orange-500/30 shadow-orange-900/10 shadow-lg"
-                : "bg-[#181c22] border-gray-800"
+                ? "bg-[var(--wl-surface)] border-orange-500/30 shadow-orange-900/10 shadow-lg"
+                : "bg-[var(--wl-surface)] border-[var(--wl-border)]"
             }`}
           >
-            <h2 className="text-base font-bold text-white mb-1">Department NEP 2020 Compliance Status</h2>
-            <p className="text-xs text-gray-400 mb-4">Evaluation and credit transfer progress for {user?.department}</p>
+            <h2 className="text-base font-bold text-[var(--wl-text)] mb-1">Department NEP 2020 Compliance Status</h2>
+            <p className="text-xs text-[var(--wl-text-muted)] mb-4">Evaluation and credit transfer progress for {user?.department}</p>
             {report && (
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-                <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
-                  <span className="text-gray-400 block mb-1">Total Verified Student Hours</span>
-                  <span className="text-xl font-bold text-[#FF7900]">{report.totalVerifiedHours} hrs</span>
+                <div className="bg-[var(--wl-recessed)] p-4 rounded-xl border border-[var(--wl-border)]">
+                  <span className="text-[var(--wl-text-muted)] block mb-1">Total Verified Student Hours</span>
+                  <span className="text-xl font-bold text-cyan-500">{report.totalVerifiedHours} hrs</span>
                 </div>
-                <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
-                  <span className="text-gray-400 block mb-1">Academic Credits Awarded</span>
-                  <span className="text-xl font-bold text-emerald-400">{report.approvedCredits} Cr</span>
+                <div className="bg-[var(--wl-recessed)] p-4 rounded-xl border border-[var(--wl-border)]">
+                  <span className="text-[var(--wl-text-muted)] block mb-1">Academic Credits Awarded</span>
+                  <span className="text-xl font-bold text-emerald-500">{report.approvedCredits} Cr</span>
                 </div>
-                <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
-                  <span className="text-gray-400 block mb-1">Accreditation Status</span>
-                  <span className="text-xl font-bold text-white">{report.complianceStatus}</span>
+                <div className="bg-[var(--wl-recessed)] p-4 rounded-xl border border-[var(--wl-border)]">
+                  <span className="text-[var(--wl-text-muted)] block mb-1">Accreditation Status</span>
+                  <span className="text-xl font-bold text-[var(--wl-text)]">{report.complianceStatus}</span>
                 </div>
               </div>
             )}
@@ -1062,17 +1062,17 @@ export default function AdminDashboard() {
             id="analytics"
             className={`p-6 rounded-2xl border transition-colors duration-200 scroll-mt-20 ${
               activeSection === "analytics"
-                ? "bg-[#1a1f27] border-orange-500/30 shadow-orange-900/10 shadow-lg"
-                : "bg-[#181c22] border-gray-800"
+                ? "bg-[var(--wl-surface)] border-orange-500/30 shadow-orange-900/10 shadow-lg"
+                : "bg-[var(--wl-surface)] border-[var(--wl-border)]"
             }`}
           >
-            <h2 className="text-base font-bold text-white mb-1">Institutional Departmental Performance Analytics</h2>
-            <p className="text-xs text-gray-400 mb-4">Cross-department comparison of placement rates, verified hours, and credit transfers</p>
+            <h2 className="text-base font-bold text-[var(--wl-text)] mb-1">Institutional Departmental Performance Analytics</h2>
+            <p className="text-xs text-[var(--wl-text-muted)] mb-4">Cross-department comparison of placement rates, verified hours, and credit transfers</p>
 
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
+                  <tr className="border-b border-[var(--wl-border)] text-[var(--wl-text-muted)] uppercase tracking-wider text-[11px]">
                     <th className="py-2.5 px-3">Department</th>
                     <th className="py-2.5 px-3">Total Students</th>
                     <th className="py-2.5 px-3">Placed Students</th>
@@ -1081,15 +1081,15 @@ export default function AdminDashboard() {
                     <th className="py-2.5 px-3">Credits Awarded</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#303030]">
+                <tbody className="divide-y divide-[#262e38]">
                   {analytics.map((d) => (
-                    <tr key={d.department} className="hover:bg-[#1f242c] transition-colors">
-                      <td className="py-2.5 px-3 font-semibold text-white">{d.department}</td>
-                      <td className="py-2.5 px-3 text-gray-300 font-mono">{d.totalStudents}</td>
+                    <tr key={d.department} className="hover:bg-[var(--wl-surface-alt)] transition-colors">
+                      <td className="py-2.5 px-3 font-semibold text-[var(--wl-text)]">{d.department}</td>
+                      <td className="py-2.5 px-3 text-[var(--wl-text-secondary)] font-mono">{d.totalStudents}</td>
                       <td className="py-2.5 px-3 text-orange-400 font-mono">{d.placedStudents}</td>
-                      <td className="py-2.5 px-3 font-bold text-emerald-400">{d.placementRate}</td>
-                      <td className="py-2.5 px-3 font-mono text-[#FF7900]">{d.verifiedHours} hrs</td>
-                      <td className="py-2.5 px-3 font-bold text-purple-400">{d.creditsAwarded} Cr</td>
+                      <td className="py-2.5 px-3 font-bold text-emerald-500">{d.placementRate}</td>
+                      <td className="py-2.5 px-3 font-mono text-cyan-500">{d.verifiedHours} hrs</td>
+                      <td className="py-2.5 px-3 font-bold text-purple-500">{d.creditsAwarded} Cr</td>
                     </tr>
                   ))}
                 </tbody>
@@ -1102,52 +1102,52 @@ export default function AdminDashboard() {
             id="reports"
             className={`p-6 rounded-2xl border transition-colors duration-200 scroll-mt-20 ${
               activeSection === "reports"
-                ? "bg-[#1a1f27] border-orange-500/30 shadow-orange-900/10 shadow-lg"
-                : "bg-[#181c22] border-gray-800"
+                ? "bg-[var(--wl-surface)] border-orange-500/30 shadow-orange-900/10 shadow-lg"
+                : "bg-[var(--wl-surface)] border-[var(--wl-border)]"
             }`}
           >
-            <h2 className="text-base font-bold text-white mb-1">Accreditation Export & Institutional Summary</h2>
-            <p className="text-xs text-gray-400 mb-4">Official metrics for NAAC, NIRF, and NEP 2020 Accreditation Portals</p>
+            <h2 className="text-base font-bold text-[var(--wl-text)] mb-1">Accreditation Export & Institutional Summary</h2>
+            <p className="text-xs text-[var(--wl-text-muted)] mb-4">Official metrics for NAAC, NIRF, and NEP 2020 Accreditation Portals</p>
 
             {report && (
               <div className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 text-xs">
-                  <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
-                    <span className="text-gray-400 block mb-1">Total Verified Student Hours</span>
-                    <span className="text-xl font-bold text-[#FF7900]">{report.totalVerifiedHours} hrs</span>
+                  <div className="bg-[var(--wl-recessed)] p-4 rounded-xl border border-[var(--wl-border)]">
+                    <span className="text-[var(--wl-text-muted)] block mb-1">Total Verified Student Hours</span>
+                    <span className="text-xl font-bold text-cyan-500">{report.totalVerifiedHours} hrs</span>
                   </div>
-                  <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
-                    <span className="text-gray-400 block mb-1">Total Credits Awarded</span>
-                    <span className="text-xl font-bold text-emerald-400">{report.approvedCredits} Credits</span>
+                  <div className="bg-[var(--wl-recessed)] p-4 rounded-xl border border-[var(--wl-border)]">
+                    <span className="text-[var(--wl-text-muted)] block mb-1">Total Credits Awarded</span>
+                    <span className="text-xl font-bold text-emerald-500">{report.approvedCredits} Credits</span>
                   </div>
-                  <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
-                    <span className="text-gray-400 block mb-1">Executed Agreements</span>
+                  <div className="bg-[var(--wl-recessed)] p-4 rounded-xl border border-[var(--wl-border)]">
+                    <span className="text-[var(--wl-text-muted)] block mb-1">Executed Agreements</span>
                     <span className="text-xl font-bold text-orange-400">{report.executedAgreements}</span>
                   </div>
-                  <div className="bg-[#111111] p-4 rounded-xl border border-[#303030]">
-                    <span className="text-gray-400 block mb-1">Avg Industry Evaluation</span>
-                    <span className="text-xl font-bold text-purple-400">{report.averagePerformanceScore} / 100</span>
+                  <div className="bg-[var(--wl-recessed)] p-4 rounded-xl border border-[var(--wl-border)]">
+                    <span className="text-[var(--wl-text-muted)] block mb-1">Avg Industry Evaluation</span>
+                    <span className="text-xl font-bold text-purple-500">{report.averagePerformanceScore} / 100</span>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-xl bg-[#111111] border border-[#303030]">
-                  <h3 className="text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">NEP Credit Distribution</h3>
+                <div className="p-4 rounded-xl bg-[var(--wl-recessed)] border border-[var(--wl-border)]">
+                  <h3 className="text-xs font-bold text-[var(--wl-text-secondary)] uppercase tracking-wider mb-2">NEP Credit Distribution</h3>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-                    <div className="p-3 rounded-lg bg-[#181c22] border border-gray-800">
-                      <span className="text-gray-400 block text-[11px]">Tier 1 (60h / 2 Cr)</span>
-                      <span className="text-base font-bold text-white mt-1 block">{report.tierDistribution?.tier2Cr ?? 0} Awards</span>
+                    <div className="p-3 rounded-lg bg-[var(--wl-surface)] border border-[var(--wl-border)]">
+                      <span className="text-[var(--wl-text-muted)] block text-[11px]">Tier 1 (60h / 2 Cr)</span>
+                      <span className="text-base font-bold text-[var(--wl-text)] mt-1 block">{report.tierDistribution?.tier2Cr ?? 0} Awards</span>
                     </div>
-                    <div className="p-3 rounded-lg bg-[#181c22] border border-gray-800">
-                      <span className="text-gray-400 block text-[11px]">Tier 2 (120h / 4 Cr)</span>
-                      <span className="text-base font-bold text-white mt-1 block">{report.tierDistribution?.tier4Cr ?? 0} Awards</span>
+                    <div className="p-3 rounded-lg bg-[var(--wl-surface)] border border-[var(--wl-border)]">
+                      <span className="text-[var(--wl-text-muted)] block text-[11px]">Tier 2 (120h / 4 Cr)</span>
+                      <span className="text-base font-bold text-[var(--wl-text)] mt-1 block">{report.tierDistribution?.tier4Cr ?? 0} Awards</span>
                     </div>
-                    <div className="p-3 rounded-lg bg-[#181c22] border border-gray-800">
-                      <span className="text-gray-400 block text-[11px]">Tier 3 (240h / 8 Cr)</span>
-                      <span className="text-base font-bold text-white mt-1 block">{report.tierDistribution?.tier8Cr ?? 0} Awards</span>
+                    <div className="p-3 rounded-lg bg-[var(--wl-surface)] border border-[var(--wl-border)]">
+                      <span className="text-[var(--wl-text-muted)] block text-[11px]">Tier 3 (240h / 8 Cr)</span>
+                      <span className="text-base font-bold text-[var(--wl-text)] mt-1 block">{report.tierDistribution?.tier8Cr ?? 0} Awards</span>
                     </div>
-                    <div className="p-3 rounded-lg bg-[#181c22] border border-gray-800">
-                      <span className="text-gray-400 block text-[11px]">Tier 4 (360h / 12 Cr)</span>
-                      <span className="text-base font-bold text-white mt-1 block">{report.tierDistribution?.tier12Cr ?? 0} Awards</span>
+                    <div className="p-3 rounded-lg bg-[var(--wl-surface)] border border-[var(--wl-border)]">
+                      <span className="text-[var(--wl-text-muted)] block text-[11px]">Tier 4 (360h / 12 Cr)</span>
+                      <span className="text-base font-bold text-[var(--wl-text)] mt-1 block">{report.tierDistribution?.tier12Cr ?? 0} Awards</span>
                     </div>
                   </div>
                 </div>
@@ -1160,24 +1160,24 @@ export default function AdminDashboard() {
             id="compliance"
             className={`p-6 rounded-2xl border transition-colors duration-200 scroll-mt-20 ${
               activeSection === "compliance"
-                ? "bg-[#1a1f27] border-orange-500/30 shadow-orange-900/10 shadow-lg"
-                : "bg-[#181c22] border-gray-800"
+                ? "bg-[var(--wl-surface)] border-orange-500/30 shadow-orange-900/10 shadow-lg"
+                : "bg-[var(--wl-surface)] border-[var(--wl-border)]"
             }`}
           >
-            <h2 className="text-base font-bold text-white mb-1">Academic Office & Regulatory Governance</h2>
-            <p className="text-xs text-gray-400 mb-4">Dean-level oversight of university apprenticeship policy and curricular integration</p>
-            <div className="p-4 rounded-xl bg-[#111111] border border-[#303030] text-xs space-y-2">
+            <h2 className="text-base font-bold text-[var(--wl-text)] mb-1">Academic Office & Regulatory Governance</h2>
+            <p className="text-xs text-[var(--wl-text-muted)] mb-4">Dean-level oversight of university apprenticeship policy and curricular integration</p>
+            <div className="p-4 rounded-xl bg-[var(--wl-recessed)] border border-[var(--wl-border)] text-xs space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-gray-300">NEP 2020 Curricular Alignment:</span>
-                <span className="text-emerald-400 font-bold">100% Fully Compliant</span>
+                <span className="text-[var(--wl-text-secondary)]">NEP 2020 Curricular Alignment:</span>
+                <span className="text-emerald-500 font-bold">100% Fully Compliant</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-gray-300">Tripartite Contract Authorization:</span>
-                <span className="text-[#FF7900] font-bold">Active & Enforced</span>
+                <span className="text-[var(--wl-text-secondary)]">Tripartite Contract Authorization:</span>
+                <span className="text-cyan-500 font-bold">Active & Enforced</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-gray-300">Academic Bank of Credits (ABC) Transfer:</span>
-                <span className="text-purple-400 font-bold">Authorized</span>
+                <span className="text-[var(--wl-text-secondary)]">Academic Bank of Credits (ABC) Transfer:</span>
+                <span className="text-purple-500 font-bold">Authorized</span>
               </div>
             </div>
           </div>
@@ -1190,31 +1190,31 @@ export default function AdminDashboard() {
           id="placements"
           className={`p-6 rounded-2xl border transition-colors duration-200 scroll-mt-20 ${
             activeSection === "placements"
-              ? "bg-[#1a1f27] border-orange-500/30 shadow-orange-900/10 shadow-lg"
-              : "bg-[#181c22] border-gray-800"
+              ? "bg-[var(--wl-surface)] border-orange-500/30 shadow-orange-900/10 shadow-lg"
+              : "bg-[var(--wl-surface)] border-[var(--wl-border)]"
           }`}
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
             <div>
-              <h2 className="text-base font-bold text-white">
+              <h2 className="text-base font-bold text-[var(--wl-text)]">
                 {role === "HOD" ? "Department Placements & Tripartite Contracts" : "Institutional Placements & Contracts"}
               </h2>
-              <p className="text-xs text-gray-400">
+              <p className="text-xs text-[var(--wl-text-muted)]">
                 {role === "HOD" ? `Placed students belonging to ${user?.department}` : "System-wide placement tracking and contracts"}
               </p>
             </div>
-            <span className="text-xs font-mono text-gray-400">{placements.length} Placements</span>
+            <span className="text-xs font-mono text-[var(--wl-text-muted)]">{placements.length} Placements</span>
           </div>
 
           {placements.length === 0 ? (
-            <div className="p-8 text-center border border-dashed border-[#303030]/80 rounded-xl text-xs text-gray-400">
+            <div className="p-8 text-center border border-dashed border-[var(--wl-border)] rounded-xl text-xs text-[var(--wl-text-muted)]">
               No placement records available.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
+                  <tr className="border-b border-[var(--wl-border)] text-[var(--wl-text-muted)] uppercase tracking-wider text-[11px]">
                     <th className="py-2.5 px-3">Student</th>
                     <th className="py-2.5 px-3">Employer</th>
                     <th className="py-2.5 px-3">Faculty Mentor</th>
@@ -1224,23 +1224,23 @@ export default function AdminDashboard() {
                     <th className="py-2.5 px-3">Status</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#303030]">
+                <tbody className="divide-y divide-[#262e38]">
                   {placements.map((p) => (
-                    <tr key={p._id} className="hover:bg-[#1f242c] transition-colors">
+                    <tr key={p._id} className="hover:bg-[var(--wl-surface-alt)] transition-colors">
                       <td className="py-2.5 px-3">
-                        <span className="font-semibold text-white block">{p.studentId?.name}</span>
-                        <span className="text-[10px] text-gray-400">{p.studentId?.email}</span>
+                        <span className="font-semibold text-[var(--wl-text)] block">{p.studentId?.name}</span>
+                        <span className="text-[10px] text-[var(--wl-text-muted)]">{p.studentId?.email}</span>
                       </td>
-                      <td className="py-2.5 px-3 text-gray-300">
+                      <td className="py-2.5 px-3 text-[var(--wl-text-secondary)]">
                         {p.employerId?.organisationName || p.employerId?.companyName || "Partner"}
                       </td>
-                      <td className="py-2.5 px-3 text-gray-300">
-                        {p.facultySupervisorId?.name || <span className="text-rose-400 font-semibold">Unassigned</span>}
+                      <td className="py-2.5 px-3 text-[var(--wl-text-secondary)]">
+                        {p.facultySupervisorId?.name || <span className="text-rose-500 font-semibold">Unassigned</span>}
                       </td>
-                      <td className="py-2.5 px-3 font-mono text-[#FF7900]">
+                      <td className="py-2.5 px-3 font-mono text-cyan-500">
                         {p.verifiedHours ?? 0} hrs
                       </td>
-                      <td className="py-2.5 px-3 font-semibold text-emerald-400">
+                      <td className="py-2.5 px-3 font-semibold text-emerald-500">
                         {p.approvedCredits > 0 ? `${p.approvedCredits} Cr` : "Pending"}
                       </td>
                       <td className="py-2.5 px-3">
@@ -1248,7 +1248,7 @@ export default function AdminDashboard() {
                           {p.signatures?.map((sig) => (
                             <span
                               key={sig._id}
-                              className={`px-1.5 py-0.5 rounded font-bold ${sig.status === "SIGNED" ? "bg-emerald-950 text-emerald-400" : "bg-gray-800 text-gray-500"}`}
+                              className={`px-1.5 py-0.5 rounded font-bold ${sig.status === "SIGNED" ? "bg-emerald-500/15 text-emerald-500" : "bg-[var(--wl-surface-alt)] text-[var(--wl-text-subtle)]"}`}
                             >
                               {sig.signerRole === "STUDENT" ? "Stu" : sig.signerRole === "EMPLOYER_ADMIN" ? "Emp" : "Fac"}
                             </span>
@@ -1256,7 +1256,7 @@ export default function AdminDashboard() {
                         </div>
                       </td>
                       <td className="py-2.5 px-3">
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${p.status === "EXECUTED" ? "bg-emerald-950 border border-emerald-800 text-emerald-400" : "bg-amber-950 border border-amber-800 text-amber-400"}`}>
+                        <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${p.status === "EXECUTED" ? "bg-emerald-500/15 border border-emerald-500/30 text-emerald-500" : "bg-amber-500/15 border border-amber-500/30 text-amber-500"}`}>
                           {p.status}
                         </span>
                       </td>

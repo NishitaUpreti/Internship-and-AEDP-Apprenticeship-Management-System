@@ -234,18 +234,18 @@ export default function EmployerDashboard() {
   };
 
   // ── Active section ring helper ──────────────────────────────────────────────
-  const activeCls = "bg-[#1a1f27] border-[#FF7900]/30 shadow-orange-900/10 shadow-lg";
-  const inactiveCls = "bg-[#171717] border-[#303030]";
+  const activeCls = "bg-[var(--wl-surface)] border-orange-500/30 shadow-orange-900/10 shadow-lg";
+  const inactiveCls = "bg-[var(--wl-surface)] border-[var(--wl-border)]";
 
   return (
-    <div className="space-y-8 text-gray-100">
+    <div className="space-y-8 text-[var(--wl-text)]">
       {/* Toast Alert */}
       {alertMessage && (
         <div
           className={`p-4 rounded-xl border flex items-center justify-between gap-3 shadow-lg ${
             alertMessage.type === "success"
-              ? "bg-emerald-950/60 border-emerald-800 text-emerald-300"
-              : "bg-blue-950/60 border-blue-800 text-blue-300"
+              ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-500"
+              : "bg-blue-500/15 border-blue-500/30 text-blue-500"
           }`}
         >
           <div className="flex items-center gap-2 text-sm font-medium">
@@ -267,24 +267,24 @@ export default function EmployerDashboard() {
       {/* ── DASHBOARD / Welcome Banner ───────────────────────────────────────── */}
       <div
         id="dashboard"
-        className={`p-6 rounded-2xl bg-gradient-to-r from-[#171717] to-[#111111] border shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-mt-20 transition-all ${
+        className={`p-6 rounded-2xl bg-[var(--wl-surface)] border shadow-xl flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 scroll-mt-20 transition-all ${
           activeSection === "" || activeSection === "dashboard"
-            ? "border-[#FF7900]/30 ring-1 ring-[#FF7900]/20"
-            : "border-[#303030]"
+            ? "border-orange-500/30 ring-1 ring-orange-500/20"
+            : "border-[var(--wl-border)]"
         }`}
       >
         <div>
-          <span className="text-xs uppercase font-bold text-emerald-400 tracking-wider">
+          <span className="text-xs uppercase font-bold text-emerald-500 tracking-wider">
             Employer Administration
           </span>
-          <h1 className="text-2xl font-extrabold text-white mt-1">
+          <h1 className="text-2xl font-extrabold text-[var(--wl-text)] mt-1">
             {user?.name || "Partner Organization"}
           </h1>
-          <p className="text-xs text-gray-400 mt-1 flex items-center gap-2">
+          <p className="text-xs text-[var(--wl-text-muted)] mt-1 flex items-center gap-2">
             <span>Authorized Employer Admin</span>
             <span>|</span>
             <span>
-              UID: <span className="text-[#FF7900] font-mono font-bold">{user?.uid || "EMP-000001"}</span>
+              UID: <span className="text-orange-400 font-mono font-bold">{user?.uid || "EMP-000001"}</span>
             </span>
           </p>
         </div>
@@ -292,7 +292,7 @@ export default function EmployerDashboard() {
         <button
           type="button"
           onClick={() => navigateToSection("post")}
-          className="px-4 py-2.5 bg-[#FF7900] hover:bg-[#FF8C24] text-white text-xs font-bold rounded-xl shadow-lg transition-colors flex items-center gap-2 cursor-pointer"
+          className="px-4 py-2.5 bg-orange-600 hover:bg-orange-500 text-white text-xs font-bold rounded-xl shadow-lg transition-colors flex items-center gap-2 cursor-pointer"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -313,11 +313,11 @@ export default function EmployerDashboard() {
               navigateToSection("opportunities");
             }
           }}
-          className="p-4 rounded-xl bg-[#171717] border border-[#303030] hover:border-[#FF7900]/40 hover:bg-[#202020] transition-all cursor-pointer select-none"
+          className="p-4 rounded-xl bg-[var(--wl-surface)] border border-[var(--wl-border)] hover:border-orange-500/40 hover:bg-[var(--wl-surface-alt)] transition-all cursor-pointer select-none"
         >
-          <span className="text-[11px] text-gray-400 font-medium uppercase tracking-wider block">Active Postings</span>
-          <p className="text-2xl font-bold text-white mt-1">{stats.activePostings}</p>
-          <span className="text-[10px] text-gray-500 mt-1 block">Live on student board ({stats.totalPostings} total)</span>
+          <span className="text-[11px] text-[var(--wl-text-muted)] font-medium uppercase tracking-wider block">Active Postings</span>
+          <p className="text-2xl font-bold text-[var(--wl-text)] mt-1">{stats.activePostings}</p>
+          <span className="text-[10px] text-[var(--wl-text-subtle)] mt-1 block">Live on student board ({stats.totalPostings} total)</span>
         </div>
         <div
           role="button"
@@ -329,11 +329,11 @@ export default function EmployerDashboard() {
               navigateToSection("applicants");
             }
           }}
-          className="p-4 rounded-xl bg-[#171717] border border-[#303030] hover:border-[#FF7900]/40 hover:bg-[#202020] transition-all cursor-pointer select-none"
+          className="p-4 rounded-xl bg-[var(--wl-surface)] border border-[var(--wl-border)] hover:border-orange-500/40 hover:bg-[var(--wl-surface-alt)] transition-all cursor-pointer select-none"
         >
-          <span className="text-[11px] text-gray-400 font-medium uppercase tracking-wider block">Candidate Applications</span>
-          <p className="text-2xl font-bold text-[#FF7900] mt-1">{stats.totalApplicants}</p>
-          <span className="text-[10px] text-gray-500 mt-1 block">Submitted across all positions</span>
+          <span className="text-[11px] text-[var(--wl-text-muted)] font-medium uppercase tracking-wider block">Candidate Applications</span>
+          <p className="text-2xl font-bold text-orange-400 mt-1">{stats.totalApplicants}</p>
+          <span className="text-[10px] text-[var(--wl-text-subtle)] mt-1 block">Submitted across all positions</span>
         </div>
         <div
           role="button"
@@ -345,11 +345,11 @@ export default function EmployerDashboard() {
               navigateToSection("interns");
             }
           }}
-          className="p-4 rounded-xl bg-[#171717] border border-[#303030] hover:border-[#FF7900]/40 hover:bg-[#202020] transition-all cursor-pointer select-none"
+          className="p-4 rounded-xl bg-[var(--wl-surface)] border border-[var(--wl-border)] hover:border-orange-500/40 hover:bg-[var(--wl-surface-alt)] transition-all cursor-pointer select-none"
         >
-          <span className="text-[11px] text-gray-400 font-medium uppercase tracking-wider block">Active Placements</span>
-          <p className="text-2xl font-bold text-emerald-400 mt-1">{stats.activePlacements}</p>
-          <span className="text-[10px] text-gray-500 mt-1 block">Executed tripartite contracts</span>
+          <span className="text-[11px] text-[var(--wl-text-muted)] font-medium uppercase tracking-wider block">Active Placements</span>
+          <p className="text-2xl font-bold text-emerald-500 mt-1">{stats.activePlacements}</p>
+          <span className="text-[10px] text-[var(--wl-text-subtle)] mt-1 block">Executed tripartite contracts</span>
         </div>
       </div>
 
@@ -366,32 +366,32 @@ export default function EmployerDashboard() {
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
           <div>
-            <h2 className="text-lg font-bold text-white">Review Applicants</h2>
-            <p className="text-xs text-gray-400">
+            <h2 className="text-lg font-bold text-[var(--wl-text)]">Review Applicants</h2>
+            <p className="text-xs text-[var(--wl-text-muted)]">
               Select an opportunity to view its candidate pool, change statuses and extend offers
             </p>
           </div>
-          <span className="text-xs font-mono text-gray-300 bg-[#111111] px-3 py-1.5 rounded-lg border border-[#303030]">
-            Opportunities: <strong className="text-[#FF7900]">{opportunities.length}</strong>
+          <span className="text-xs font-mono text-[var(--wl-text-secondary)] bg-[var(--wl-recessed)] px-3 py-1.5 rounded-lg border border-[var(--wl-border)]">
+            Opportunities: <strong className="text-orange-400">{opportunities.length}</strong>
           </span>
         </div>
 
         {loading ? (
-          <div className="py-10 text-center text-gray-400">
+          <div className="py-10 text-center text-[var(--wl-text-muted)]">
             <div className="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
             <span className="text-xs">Loading opportunities...</span>
           </div>
         ) : opportunities.length === 0 ? (
-          <div className="p-8 text-center border border-dashed border-gray-700/80 rounded-xl text-xs text-gray-400">
-            <svg className="w-10 h-10 mx-auto text-gray-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="p-8 text-center border border-dashed border-[var(--wl-border)] rounded-xl text-xs text-[var(--wl-text-muted)]">
+            <svg className="w-10 h-10 mx-auto text-[var(--wl-text-subtle)] mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
-            <p className="font-semibold text-gray-300">No opportunities posted yet.</p>
-            <p className="text-[11px] mt-1 text-gray-500">Post an opportunity first to start reviewing applicants.</p>
+            <p className="font-semibold text-[var(--wl-text-secondary)]">No opportunities posted yet.</p>
+            <p className="text-[11px] mt-1 text-[var(--wl-text-subtle)]">Post an opportunity first to start reviewing applicants.</p>
             <button
               type="button"
               onClick={() => navigateToSection("post")}
-              className="mt-4 px-4 py-2 bg-[#FF7900] hover:bg-[#FF8C24] text-white font-semibold text-xs rounded-xl shadow transition-colors cursor-pointer"
+              className="mt-4 px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs rounded-xl shadow transition-colors cursor-pointer"
             >
               Post Opportunity
             </button>
@@ -401,24 +401,24 @@ export default function EmployerDashboard() {
             {opportunities.map((opp) => (
               <div
                 key={opp._id}
-                className="bg-[#111111] border border-[#303030] rounded-xl p-4 hover:border-[#404040] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="bg-[var(--wl-recessed)] border border-[var(--wl-border)] rounded-xl p-4 border-[var(--wl-border)] transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span
                       className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${
                         opp.status === "OPEN"
-                          ? "bg-emerald-950/60 text-emerald-300 border-emerald-800/60"
+                          ? "bg-emerald-500/15 text-emerald-500 border-emerald-500/30"
                           : opp.status === "DRAFT"
-                          ? "bg-amber-950/60 text-amber-300 border-amber-800/60"
-                          : "bg-neutral-800 text-neutral-400 border-neutral-700"
+                          ? "bg-amber-500/15 text-amber-500 border-amber-500/30"
+                          : "bg-[var(--wl-surface-alt)] text-[var(--wl-text-muted)] border-[var(--wl-border)]"
                       }`}
                     >
                       {opp.status}
                     </span>
-                    <h3 className="text-sm font-bold text-white">{opp.title}</h3>
+                    <h3 className="text-sm font-bold text-[var(--wl-text)]">{opp.title}</h3>
                   </div>
-                  <p className="text-xs text-gray-400">
+                  <p className="text-xs text-[var(--wl-text-muted)]">
                     {typeof opp.location === "object" ? opp.location?.city : opp.location || "Remote"} ·{" "}
                     {opp.applicantCount || 0} applicant{opp.applicantCount !== 1 ? "s" : ""}
                   </p>
@@ -451,38 +451,38 @@ export default function EmployerDashboard() {
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
           <div>
-            <h2 className="text-lg font-bold text-white">Manage Opportunity Postings</h2>
-            <p className="text-xs text-gray-400">
+            <h2 className="text-lg font-bold text-[var(--wl-text)]">Manage Opportunity Postings</h2>
+            <p className="text-xs text-[var(--wl-text-muted)]">
               View, edit, or close current job listings and monitor candidate volume
             </p>
           </div>
           <button
             type="button"
             onClick={() => navigateToSection("post")}
-            className="text-xs font-semibold px-3 py-1.5 bg-[#111111] hover:bg-[#202020] border border-[#303030] text-[#FF7900] rounded-xl transition-colors cursor-pointer"
+            className="text-xs font-semibold px-3 py-1.5 bg-[var(--wl-recessed)] hover:bg-[var(--wl-surface-alt)] border border-[var(--wl-border)] text-orange-400 rounded-xl transition-colors cursor-pointer"
           >
             + New Role
           </button>
         </div>
 
         {loading ? (
-          <div className="py-16 text-center text-gray-400">
+          <div className="py-16 text-center text-[var(--wl-text-muted)]">
             <div className="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin mx-auto mb-2" />
             <span className="text-xs">Loading organization postings...</span>
           </div>
         ) : opportunities.length === 0 ? (
-          <div className="p-10 text-center border border-dashed border-gray-700/80 rounded-xl text-xs text-gray-400">
-            <svg className="w-12 h-12 mx-auto text-gray-600 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="p-10 text-center border border-dashed border-[var(--wl-border)] rounded-xl text-xs text-[var(--wl-text-muted)]">
+            <svg className="w-12 h-12 mx-auto text-[var(--wl-text-subtle)] mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
             </svg>
-            <p className="font-semibold text-gray-300">No active postings found for your organization.</p>
-            <p className="text-[11px] mt-1 text-gray-500">
+            <p className="font-semibold text-[var(--wl-text-secondary)]">No active postings found for your organization.</p>
+            <p className="text-[11px] mt-1 text-[var(--wl-text-subtle)]">
               Create an opportunity posting to begin receiving student applications.
             </p>
             <button
               type="button"
               onClick={() => navigateToSection("post")}
-              className="mt-4 px-4 py-2 bg-[#FF7900] hover:bg-[#FF8C24] text-white font-semibold text-xs rounded-xl shadow transition-colors cursor-pointer"
+              className="mt-4 px-4 py-2 bg-orange-600 hover:bg-orange-500 text-white font-semibold text-xs rounded-xl shadow transition-colors cursor-pointer"
             >
               Post First Opportunity
             </button>
@@ -500,30 +500,30 @@ export default function EmployerDashboard() {
               return (
                 <div
                   key={opp._id}
-                  className="bg-[#111111] border border-[#303030] rounded-xl p-5 hover:border-[#404040] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="bg-[var(--wl-recessed)] border border-[var(--wl-border)] rounded-xl p-5 border-[var(--wl-border)] transition-all flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <span
                         className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${
                           opp.status === "OPEN"
-                            ? "bg-emerald-950/60 text-emerald-300 border-emerald-800/60"
+                            ? "bg-emerald-500/15 text-emerald-500 border-emerald-500/30"
                             : opp.status === "DRAFT"
-                            ? "bg-amber-950/60 text-amber-300 border-amber-800/60"
-                            : "bg-neutral-800 text-neutral-400 border-neutral-700"
+                            ? "bg-amber-500/15 text-amber-500 border-amber-500/30"
+                            : "bg-[var(--wl-surface-alt)] text-[var(--wl-text-muted)] border-[var(--wl-border)]"
                         }`}
                       >
                         {opp.status}
                       </span>
-                      <span className="text-[10px] px-2 py-0.5 rounded-full font-medium bg-[#202020] text-gray-300 border border-[#303030]">
+                      <span className="text-[10px] px-2 py-0.5 rounded-full font-medium bg-[var(--wl-surface)] text-[var(--wl-text-secondary)] border border-[var(--wl-border)]">
                         {opp.type === "APPRENTICESHIP" ? "AEDP Apprenticeship" : opp.type}
                       </span>
                     </div>
 
-                    <h3 className="text-base font-bold text-white">{opp.title}</h3>
+                    <h3 className="text-base font-bold text-[var(--wl-text)]">{opp.title}</h3>
 
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-gray-400">
-                      <span>Stipend: <strong className="text-emerald-400">{stipendDisplay}</strong></span>
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-[var(--wl-text-muted)]">
+                      <span>Stipend: <strong className="text-emerald-500">{stipendDisplay}</strong></span>
                       <span>•</span>
                       <span>Location: {typeof opp.location === "object" ? opp.location?.city : opp.location || "Remote"}</span>
                       <span>•</span>
@@ -561,7 +561,7 @@ export default function EmployerDashboard() {
                         setEditingOpportunity(opp);
                         setShowCreateModal(true);
                       }}
-                      className="px-3 py-2 text-xs font-semibold text-gray-300 hover:text-white bg-[#202020] hover:bg-[#202020] border border-[#303030] rounded-xl transition-colors cursor-pointer"
+                      className="px-3 py-2 text-xs font-semibold text-[var(--wl-text-secondary)] hover:text-[var(--wl-text)] bg-[var(--wl-surface)] hover:bg-[var(--wl-surface-alt)] border border-[var(--wl-border)] rounded-xl transition-colors cursor-pointer"
                     >
                       Edit
                     </button>
@@ -572,7 +572,7 @@ export default function EmployerDashboard() {
                         e.stopPropagation();
                         handleDeleteOpportunity(opp._id, opp.title);
                       }}
-                      className="p-2 text-rose-400 hover:text-white hover:bg-rose-950/60 border border-rose-800/40 rounded-xl transition-colors cursor-pointer"
+                      className="p-2 text-rose-500 hover:text-white hover:bg-rose-500/15 border border-rose-500/30 rounded-xl transition-colors cursor-pointer"
                       title="Delete Posting"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -596,18 +596,18 @@ export default function EmployerDashboard() {
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <div>
-            <h2 className="text-base font-bold text-white mb-1">Active Placement Roster &amp; Tripartite Agreements</h2>
-            <p className="text-xs text-gray-400">Formal contracts linking student interns, enterprise supervisors, and academic faculty</p>
+            <h2 className="text-base font-bold text-[var(--wl-text)] mb-1">Active Placement Roster &amp; Tripartite Agreements</h2>
+            <p className="text-xs text-[var(--wl-text-muted)]">Formal contracts linking student interns, enterprise supervisors, and academic faculty</p>
           </div>
-          <span className="text-xs font-mono text-gray-300 bg-[#111111] px-3 py-1.5 rounded-lg border border-[#303030]">
-            Total Placed: <strong className="text-emerald-400">{agreements.length}</strong>
+          <span className="text-xs font-mono text-[var(--wl-text-secondary)] bg-[var(--wl-recessed)] px-3 py-1.5 rounded-lg border border-[var(--wl-border)]">
+            Total Placed: <strong className="text-emerald-500">{agreements.length}</strong>
           </span>
         </div>
 
         {agreements.length === 0 ? (
-          <div className="p-8 text-center border border-dashed border-gray-700/80 rounded-xl text-xs text-gray-400">
-            <p className="font-semibold text-gray-300">No active placement agreements formalized yet.</p>
-            <p className="text-[11px] mt-1 text-gray-500">
+          <div className="p-8 text-center border border-dashed border-[var(--wl-border)] rounded-xl text-xs text-[var(--wl-text-muted)]">
+            <p className="font-semibold text-[var(--wl-text-secondary)]">No active placement agreements formalized yet.</p>
+            <p className="text-[11px] mt-1 text-[var(--wl-text-subtle)]">
               When student offers are accepted, tripartite agreements are generated for mutual counter-signature.
             </p>
           </div>
@@ -615,31 +615,31 @@ export default function EmployerDashboard() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
-                <tr className="border-b border-[#303030] text-gray-400 uppercase tracking-wider text-[11px]">
+                <tr className="border-b border-[var(--wl-border)] text-[var(--wl-text-muted)] uppercase tracking-wider text-[11px]">
                   <th className="py-2.5 px-3">Student Name</th>
                   <th className="py-2.5 px-3">Faculty Mentor</th>
                   <th className="py-2.5 px-3">Contract Status</th>
                   <th className="py-2.5 px-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#303030]">
+              <tbody className="divide-y divide-[#262e38]">
                 {agreements.map((agr) => (
-                  <tr key={agr._id} className="hover:bg-[#1f242c] transition-colors">
-                    <td className="py-3 px-3 font-semibold text-white">
+                  <tr key={agr._id} className="hover:bg-[var(--wl-surface-alt)] transition-colors">
+                    <td className="py-3 px-3 font-semibold text-[var(--wl-text)]">
                       {agr.studentId?.name || "Student"}
-                      <span className="block text-[11px] text-gray-400 font-normal">
+                      <span className="block text-[11px] text-[var(--wl-text-muted)] font-normal">
                         ID: {agr.studentId?.studentId || agr.studentId?.universityId || "N/A"}
                       </span>
                     </td>
-                    <td className="py-3 px-3 text-gray-300">
+                    <td className="py-3 px-3 text-[var(--wl-text-secondary)]">
                       {agr.facultySupervisorId?.name || "Faculty Mentor"}
                     </td>
                     <td className="py-3 px-3">
                       <span
                         className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                           agr.status === "EXECUTED"
-                            ? "bg-emerald-950/60 text-emerald-300 border border-emerald-800/60"
-                            : "bg-amber-950/60 text-amber-300 border border-amber-800/60"
+                            ? "bg-emerald-500/15 text-emerald-500 border border-emerald-500/30"
+                            : "bg-amber-500/15 text-amber-500 border border-amber-500/30"
                         }`}
                       >
                         {agr.status}

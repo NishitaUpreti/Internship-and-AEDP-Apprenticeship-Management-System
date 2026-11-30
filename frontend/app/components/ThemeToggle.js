@@ -19,7 +19,7 @@ function applyTheme(stored) {
 /**
  * Toggles light/dark theme across `data-theme`, `<meta name="color-scheme">`, and `localStorage`.
  */
-export default function ThemeToggle({ className = "p-2.5 rounded-xl border border-[var(--wl-border)] bg-[var(--wl-surface)] hover:border-[#FF6B00] text-[var(--wl-text-secondary)] hover:text-[var(--wl-text)] transition-colors cursor-pointer" }) {
+export default function ThemeToggle({ className = "p-2.5 rounded-xl border border-[var(--wl-border)] bg-[var(--wl-surface)] hover:border-[#FF7900] text-[var(--wl-text-secondary)] hover:text-[var(--wl-text)] transition-colors cursor-pointer" }) {
   const transitionTimerRef = useRef(null);
 
   useEffect(() => {

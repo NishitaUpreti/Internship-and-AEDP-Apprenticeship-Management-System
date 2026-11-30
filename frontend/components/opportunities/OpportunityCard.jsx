@@ -36,17 +36,17 @@ export default function OpportunityCard({
     : "Open until filled";
 
   return (
-    <div className="bg-[#171717] border border-[#303030] hover:border-[#FF7900]/50 hover:bg-[#202020] rounded-2xl p-6 transition-all duration-200 shadow-lg hover:shadow-[#FF7900]/10 flex flex-col justify-between group cursor-default">
+    <div className="bg-[var(--wl-surface)] border border-[var(--wl-border)] hover:border-[#FF7900]/50 hover:bg-[var(--wl-surface-alt)] rounded-2xl p-6 transition-all duration-200 shadow-lg hover:shadow-[#FF7900]/10 flex flex-col justify-between group cursor-default">
       <div>
         {/* Header tags: Type + Work Mode */}
         <div className="flex items-center justify-between gap-2 mb-3">
           <span
             className={`text-xs px-2.5 py-0.5 rounded-full font-semibold border ${
               opportunity.type === "APPRENTICESHIP"
-                ? "bg-purple-950/60 text-purple-300 border-purple-800/60"
+                ? "bg-purple-500/15 text-purple-500 border-purple-500/30"
                 : opportunity.type === "COOP"
-                ? "bg-blue-950/60 text-blue-300 border-blue-800/60"
-                : "bg-[#FF7900]/15 text-[#FF8C24] border border-[#FF7900]/30 font-semibold"
+                ? "bg-blue-500/15 text-blue-500 border-blue-500/30"
+                : "bg-[#FF7900]/15 text-[var(--wl-accent-text)] border-[#FF7900]/40 font-bold"
             }`}
           >
             {opportunity.type === "APPRENTICESHIP"
@@ -54,7 +54,7 @@ export default function OpportunityCard({
               : opportunity.type || "Internship"}
           </span>
 
-          <span className="text-xs px-2.5 py-0.5 rounded-full font-medium bg-[#111111] text-[#A1A1A1] border border-[#303030]">
+          <span className="text-xs px-2.5 py-0.5 rounded-full font-medium bg-[var(--wl-recessed)] text-[var(--wl-text-muted)] border border-[var(--wl-border)]">
             {opportunity.locationType === "ON_SITE"
               ? "On-Site"
               : opportunity.locationType === "REMOTE"
@@ -64,16 +64,16 @@ export default function OpportunityCard({
         </div>
 
         {/* Title */}
-        <h3 className="text-lg font-bold text-[#F5F5F5] group-hover:text-[#FF7900] transition-colors line-clamp-1 mb-1">
+        <h3 className="text-lg font-bold text-[var(--wl-text)] group-hover:text-[#FF7900] transition-colors line-clamp-1 mb-1">
           {opportunity.title}
         </h3>
 
         {/* Employer */}
-        <p className="text-sm font-medium text-[#A1A1A1] mb-4 flex items-center gap-1.5">
+        <p className="text-sm font-medium text-[var(--wl-text-secondary)] mb-4 flex items-center gap-1.5">
           <span>{employerName}</span>
           {opportunity.employerId?.verificationStatus === "VERIFIED" && (
             <svg
-              className="w-4 h-4 text-emerald-400 shrink-0"
+              className="w-4 h-4 text-emerald-500 shrink-0"
               fill="currentColor"
               viewBox="0 0 20 20"
               title="Verified Employer"
@@ -88,31 +88,31 @@ export default function OpportunityCard({
         </p>
 
         {/* Description snippet */}
-        <p className="text-xs text-[#A1A1A1] line-clamp-2 mb-4 leading-relaxed">
+        <p className="text-xs text-[var(--wl-text-muted)] line-clamp-2 mb-4 leading-relaxed">
           {opportunity.description}
         </p>
 
         {/* Key Attributes Grid */}
-        <div className="grid grid-cols-2 gap-2 text-xs py-3 border-y border-[#303030] mb-4">
+        <div className="grid grid-cols-2 gap-2 text-xs py-3 border-y border-[var(--wl-border)] mb-4">
           <div>
-            <span className="text-[#707070] block text-[11px] uppercase font-semibold tracking-wider">Stipend</span>
-            <span className="text-[#FF7900] font-bold">{stipendDisplay}</span>
+            <span className="text-[var(--wl-text-muted)] block text-[11px] uppercase font-semibold tracking-wider">Stipend</span>
+            <span className="text-[var(--wl-accent-text)] font-bold">{stipendDisplay}</span>
           </div>
           <div>
-            <span className="text-[#707070] block text-[11px] uppercase font-semibold tracking-wider">Location</span>
-            <span className="text-[#F5F5F5] font-medium truncate block">
+            <span className="text-[var(--wl-text-muted)] block text-[11px] uppercase font-semibold tracking-wider">Location</span>
+            <span className="text-[var(--wl-text)] font-medium truncate block">
               {opportunity.location?.city || "Flexible / Remote"}
             </span>
           </div>
           <div>
-            <span className="text-[#707070] block text-[11px] uppercase font-semibold tracking-wider">Duration</span>
-            <span className="text-[#F5F5F5] font-medium">
+            <span className="text-[var(--wl-text-muted)] block text-[11px] uppercase font-semibold tracking-wider">Duration</span>
+            <span className="text-[var(--wl-text)] font-medium">
               {opportunity.durationWeeks ? `${opportunity.durationWeeks} weeks` : "Flexible"}
             </span>
           </div>
           <div>
-            <span className="text-[#707070] block text-[11px] uppercase font-semibold tracking-wider">Deadline</span>
-            <span className={`${isExpired ? "text-rose-400 font-semibold" : "text-[#F5F5F5] font-medium"}`}>
+            <span className="text-[var(--wl-text-muted)] block text-[11px] uppercase font-semibold tracking-wider">Deadline</span>
+            <span className={`${isExpired ? "text-rose-500 font-semibold" : "text-[var(--wl-text)] font-medium"}`}>
               {formattedDeadline}
             </span>
           </div>
@@ -124,13 +124,13 @@ export default function OpportunityCard({
             {opportunity.requirements.skills.slice(0, 3).map((skill, idx) => (
               <span
                 key={idx}
-                className="text-[11px] px-2.5 py-0.5 bg-[#111111] border border-[#303030] text-[#A1A1A1] font-medium rounded-md"
+                className="text-[11px] px-2.5 py-0.5 bg-[var(--wl-recessed)] border border-[var(--wl-border)] text-[var(--wl-text-secondary)] font-medium rounded-md"
               >
                 {skill}
               </span>
             ))}
             {opportunity.requirements.skills.length > 3 && (
-              <span className="text-[11px] px-1.5 py-0.5 text-[#707070]">
+              <span className="text-[11px] px-1.5 py-0.5 text-[var(--wl-text-muted)]">
                 +{opportunity.requirements.skills.length - 3} more
               </span>
             )}
@@ -143,28 +143,28 @@ export default function OpportunityCard({
         <button
           type="button"
           onClick={() => onViewDetails(opportunity)}
-          className="flex-1 py-2 px-3 text-xs font-semibold text-[#F5F5F5] hover:text-[#FF7900] bg-[#111111] hover:bg-[#202020] border border-[#303030] hover:border-[#FF7900]/40 rounded-xl transition-all text-center cursor-pointer"
+          className="flex-1 py-2 px-3 text-xs font-bold text-[var(--wl-text)] hover:text-[#FF7900] bg-[var(--wl-recessed)] hover:bg-[var(--wl-surface-alt)] border border-[var(--wl-border)] hover:border-[#FF7900]/50 rounded-xl transition-all text-center cursor-pointer"
         >
           View Details
         </button>
 
         {isStudent && (
           hasApplied ? (
-            <span className="py-2 px-3.5 text-xs font-semibold text-emerald-400 bg-emerald-950/40 border border-emerald-700/50 rounded-xl text-center flex items-center justify-center gap-1.5">
+            <span className="py-2 px-3.5 text-xs font-bold text-emerald-500 bg-emerald-500/15 border border-emerald-500/30 rounded-xl text-center flex items-center justify-center gap-1.5">
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
               Applied
             </span>
           ) : isExpired ? (
-            <span className="py-2 px-3 text-xs font-semibold text-[#707070] bg-[#111111] border border-[#303030] rounded-xl text-center">
+            <span className="py-2 px-3 text-xs font-semibold text-[var(--wl-text-muted)] bg-[var(--wl-recessed)] border border-[var(--wl-border)] rounded-xl text-center">
               Closed
             </span>
           ) : (
             <button
               type="button"
               onClick={() => onApply(opportunity)}
-              className="py-2 px-5 text-xs font-semibold text-white bg-[#FF7900] hover:bg-[#FF8C24] rounded-xl shadow-md hover:shadow-[#FF7900]/25 transition-all text-center cursor-pointer flex items-center justify-center gap-1"
+              className="py-2 px-5 text-xs font-bold text-white bg-[#FF7900] hover:bg-[#FF7900]/90 rounded-xl shadow-md hover:shadow-[#FF7900]/25 transition-all text-center cursor-pointer flex items-center justify-center gap-1"
             >
               Apply Now
             </button>

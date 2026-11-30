@@ -23,7 +23,7 @@ export default function AuthShell({
         {/* Top Protocol Bar */}
         <header className="px-6 py-4 border-b border-[var(--wl-border)] flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5 text-[10px] font-mono uppercase tracking-[0.22em]">
-            <span className="w-2 h-2 rounded-full bg-[#FF6B00]" />
+            <span className="w-2 h-2 rounded-full bg-[#FF7900]" />
             <span className="font-bold text-[var(--wl-text)]">{headerTag}</span>
             <span className="hidden sm:inline text-[var(--wl-text-muted)]">{headerSub}</span>
           </div>
@@ -37,7 +37,7 @@ export default function AuthShell({
               <span>Home</span>
             </Link>
             <span className="hidden sm:inline text-[var(--wl-text-subtle)]">{sessionTag}</span>
-            <ThemeToggle className="p-2 rounded-lg border border-[var(--wl-border)] bg-[var(--wl-surface)] hover:border-[#FF6B00] text-[var(--wl-text-secondary)] hover:text-[var(--wl-text)] transition-colors cursor-pointer" />
+            <ThemeToggle className="p-2 rounded-lg border border-[var(--wl-border)] bg-[var(--wl-surface)] hover:border-[#FF7900] text-[var(--wl-text-secondary)] hover:text-[var(--wl-text)] transition-colors cursor-pointer" />
           </div>
         </header>
 
@@ -46,7 +46,7 @@ export default function AuthShell({
           {/* Orange horizontal accent band behind lower-right card */}
           <div
             aria-hidden="true"
-            className="hidden lg:flex items-end justify-between absolute right-0 bottom-24 left-[28%] h-44 bg-[#FF6B00] px-4 py-3 z-0"
+            className="hidden lg:flex items-end justify-between absolute right-0 bottom-24 left-[28%] h-44 bg-[#FF7900] px-4 py-3 z-0"
           >
             <span className="text-[9px] font-mono uppercase tracking-[0.22em] text-[#141414]/85 font-semibold">
               {bandLabel}
